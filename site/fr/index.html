@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elo — la batterie de votre Mac s’arrête où vous le décidez</title>
+  <meta name="description" content="Elo arrête la charge de votre MacBook au niveau choisi et garde votre Mac au travail capot fermé. Gratuit pour macOS 14 ou ultérieur.">
+  <link rel="canonical" href="https://elo-remote.pages.dev/fr/">
+  <link rel="alternate" hreflang="en" href="https://elo-remote.pages.dev/en/">
+  <link rel="alternate" hreflang="ar" href="https://elo-remote.pages.dev/ar/">
+  <link rel="alternate" hreflang="bn" href="https://elo-remote.pages.dev/bn/">
+  <link rel="alternate" hreflang="de" href="https://elo-remote.pages.dev/de/">
+  <link rel="alternate" hreflang="es" href="https://elo-remote.pages.dev/es/">
+  <link rel="alternate" hreflang="fr" href="https://elo-remote.pages.dev/fr/">
+  <link rel="alternate" hreflang="hi" href="https://elo-remote.pages.dev/hi/">
+  <link rel="alternate" hreflang="id" href="https://elo-remote.pages.dev/id/">
+  <link rel="alternate" hreflang="ja" href="https://elo-remote.pages.dev/ja/">
+  <link rel="alternate" hreflang="mr" href="https://elo-remote.pages.dev/mr/">
+  <link rel="alternate" hreflang="pt-PT" href="https://elo-remote.pages.dev/pt/">
+  <link rel="alternate" hreflang="pt-BR" href="https://elo-remote.pages.dev/pt-br/">
+  <link rel="alternate" hreflang="ru" href="https://elo-remote.pages.dev/ru/">
+  <link rel="alternate" hreflang="ur" href="https://elo-remote.pages.dev/ur/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://elo-remote.pages.dev/zh-hans/">
+  <link rel="alternate" hreflang="x-default" href="https://elo-remote.pages.dev/en/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#07090c" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Elo">
+  <meta property="og:title" content="Elo — la batterie de votre Mac s’arrête où vous le décidez"><meta property="og:description" content="Elo arrête la charge de votre MacBook au niveau choisi et garde votre Mac au travail capot fermé. Gratuit pour macOS 14 ou ultérieur.">
+  <meta property="og:url" content="https://elo-remote.pages.dev/fr/">
+  <meta property="og:image" content="https://elo-remote.pages.dev/assets/img/elo-256.png">
+  <link rel="icon" href="/assets/img/favicon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/elo-256.png">
+  <link rel="stylesheet" href="/assets/css/elo.css?v=9">
+  <script src="/assets/js/elo.js?v=9" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Elo","operatingSystem":"macOS 14+","applicationCategory":"UtilitiesApplication","url":"https://elo-remote.pages.dev/fr/","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+</head>
+<body>
+  <canvas class="rasto" aria-hidden="true" data-rasto></canvas>
+  <a class="saltar" href="#conteudo">Aller au contenu</a>
+
+  <header class="barra">
+    <a class="marca" href="/fr/" aria-label="Elo — accueil"><img src="/assets/img/favicon-64.png" alt="" width="28" height="28"><span>Elo</span></a>
+    <nav class="barra__nav" aria-label="Principal">
+      <a href="/fr/#mochila">Mode sac à dos</a>
+      <a href="/fr/ajuda/">Aide</a>
+      <a href="/fr/#precos">Tarifs</a>
+    </nav>
+    <a class="botao botao--pequeno iman" href="https://github.com/mozuraa/elo-releases/releases/latest" data-descarregar>Télécharger</a>
+  </header>
+
+  <main id="conteudo">
+    <!-- 1. O anel: o visitante escolhe o limite com o rato -->
+    <section class="palco" aria-labelledby="t-palco">
+      <div class="grelha-pontos" aria-hidden="true"></div>
+      <div class="palco__anel" data-anel>
+        <svg viewBox="0 0 600 600" aria-hidden="true">
+          <defs>
+            <linearGradient id="g-carga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--verde-2)"/><stop offset="1" stop-color="var(--verde)"/></linearGradient>
+          </defs>
+          <circle class="anel-trilho" cx="300" cy="300" r="250"/>
+          <g class="anel-marcas"></g>
+          <circle class="anel-carga" cx="300" cy="300" r="250"/>
+          <g class="anel-ponto"><circle class="anel-ponto__halo" r="34"/><circle class="anel-ponto__dot" r="20"/></g>
+        </svg>
+        <input class="anel-input" type="range" min="20" max="100" step="5" value="80" aria-label="Limite de charge (entre 20 et 100 %)" data-limite-input>
+      </div>
+      <div class="palco__texto">
+        <p class="eyebrow"><span class="led"></span>Pour MacBook · notarisé par Apple</p>
+        <h1 id="t-palco"><span class="h1-linha">La charge s’arrête à</span><span class="h1-linha h1-linha--num"><span class="num" data-limite>80</span><span class="pct">%</span></span><span class="h1-linha h1-linha--fim">parce que vous l’avez dit.</span></h1>
+        <p class="palco__dica"><span class="dica-rato">Déplacez la souris autour de l’anneau pour choisir la limite.</span><span class="dica-toque">Faites glisser le point vert pour choisir la limite.</span></p>
+      </div>
+      <div class="palco__acoes">
+        <a class="botao iman" href="https://github.com/mozuraa/elo-releases/releases/latest" data-descarregar>
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Télécharger pour Mac
+        </a>
+        <span class="palco__versao">v<span data-versao>0.1.2</span> · Gratuit · macOS 14 ou ultérieur · Apple silicon et Intel</span>
+      </div>
+    </section>
+
+    <!-- 2. Frase de transição que se revela palavra a palavra -->
+    <section class="manifesto" aria-label="Ce que fait Elo">
+      <p class="manifesto__texto" data-revelar-palavras>Laissez le câble branché. La batterie *se repose.* Votre Mac continue de *travailler.*</p>
+    </section>
+
+    <!-- 3. Modo mochila: a tampa fecha com o scroll -->
+    <section class="mochila" id="mochila" aria-labelledby="t-mochila">
+      <div class="mochila__fixo">
+        <div class="mochila__cena" data-portatil>
+          <svg viewBox="-50 10 520 320" aria-hidden="true">
+            <defs><radialGradient id="g-feixe" cx="50%" cy="0%" r="75%"><stop offset="0" stop-color="var(--verde-2)" stop-opacity=".9"/><stop offset="1" stop-color="var(--verde-2)" stop-opacity="0"/></radialGradient></defs>
+            <ellipse class="sombra-chao" cx="245" cy="303" rx="215" ry="12"/>
+            <g class="tampa">
+              <ellipse class="feixe" cx="240" cy="330" rx="190" ry="48" fill="url(#g-feixe)"/>
+              <rect class="tampa__ecra" x="86" y="285" width="308" height="6" rx="3"/>
+              <rect class="tampa__corpo" x="70" y="272" width="340" height="14" rx="7"/>
+            </g>
+            <rect class="base" x="62" y="284" width="360" height="17" rx="8.5"/>
+            <rect class="base__frente" x="62" y="296" width="360" height="5" rx="2.5"/>
+            <circle class="base__led" cx="404" cy="292" r="3.6"/>
+          </svg>
+          <div class="hud" aria-hidden="true">
+            <span class="chip" data-chip="0"><b>●</b> Éveillé</span>
+            <span class="chip" data-chip="1">🌡 34 °C</span>
+            <span class="chip" data-chip="2">⏱ 2 h 14 min</span>
+          </div>
+        </div>
+        <div class="mochila__legendas">
+          <h2 id="t-mochila" class="visivel-so-leitor">Mode sac à dos</h2>
+          <p class="legenda" data-legenda="0"><strong>Activez le mode sac à dos.</strong>Un clic à deux doigts sur l’icône d’Elo, ou depuis votre iPhone.</p>
+          <p class="legenda" data-legenda="1"><strong>Fermez le capot.</strong>L’écran s’éteint, mais le Mac ne se met pas en veille : téléchargements, rendus et Claude continuent.</p>
+          <p class="legenda" data-legenda="2"><strong>Emportez-le.</strong>Dans le sac, dans le train, au café — sur une batterie externe ou sur sa batterie. S’il chauffe trop, Elo le met en veille.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Tudo o resto, em cartões vivos -->
+    <section class="tudo" id="tudo" aria-labelledby="t-tudo">
+      <h2 id="t-tudo" class="titulo-secao" data-revelar>Petit dans la barre des menus.</h2>
+      <div class="bento">
+        <article class="cartao cartao--largo" data-revelar data-tilt>
+          <div class="cartao__vivo modos" aria-hidden="true">
+            <div class="modo modo--manter"><span class="barra-bat"><i style="--n:.8"></i></span><small>Maintenir · 80 %</small></div>
+            <div class="modo modo--ciclo"><span class="barra-bat barra-bat--ciclo"><i></i></span><small>Cycle · 90 → 20 %</small></div>
+          </div>
+          <h3>Deux façons de protéger la batterie</h3><p>Maintenir : elle reste au niveau choisi. Cycle : charge jusqu’en haut, décharge jusqu’en bas, et recommence — même branché.</p>
+        </article>
+        <article class="cartao" data-revelar data-tilt>
+          <div class="cartao__vivo barra-menus" aria-hidden="true" data-icones>
+            <span class="relogio">9:41</span><span class="icone-barra" data-icone>🔗</span>
+          </div>
+          <h3>Votre icône</h3><p>Choisissez l’apparence d’Elo dans la barre des menus. En mode sac à dos, elle se remplit.</p>
+        </article>
+        <article class="cartao" data-revelar data-tilt>
+          <div class="cartao__vivo dedos" aria-hidden="true"><span class="trackpad"><i></i><i></i></span><span class="estado-mochila">Activé</span></div>
+          <h3>Deux doigts, sac à dos activé</h3><p>Clic secondaire sur l’icône et le mode sac à dos s’active ou se désactive. Vous sentez un retour sur le trackpad.</p>
+        </article>
+        <article class="cartao" data-revelar data-tilt>
+          <div class="cartao__vivo seta-update" aria-hidden="true"><span>0.1.1</span><b>→</b><span class="novo">0.1.2</span></div>
+          <h3>Toujours à jour</h3><p>Se met à jour tout seul, notarisé par Apple. Vous n’avez jamais à y penser.</p>
+        </article>
+        <article class="cartao" data-revelar data-tilt>
+          <div class="cartao__vivo telefone" aria-hidden="true"><span class="tel"><i></i></span><span class="etiqueta">Bientôt</span></div>
+          <h3>Depuis l’iPhone et l’iPad</h3><p>La batterie de votre Mac, l’écran, le verrouillage et les connexions à distance. Bientôt.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. A app, em leque que segue o rato -->
+    <section class="leque" aria-labelledby="t-leque">
+      <h2 id="t-leque" class="titulo-secao" data-revelar>Simple par défaut. Avancé quand vous voulez.</h2>
+      <div class="leque__palco" data-leque>
+        <picture class="leque__img leque__img--a"><source srcset="/assets/img/mochila-en-escuro.jpg" media="(prefers-color-scheme: dark)"><img src="/assets/img/mochila-en-claro.jpg" width="1200" height="1040" loading="lazy" alt="Réglages d’Elo : carte du mode sac à dos avec l’interrupteur et les protections"></picture>
+        <picture class="leque__img leque__img--b"><source srcset="/assets/img/bateria-en-escuro.jpg" media="(prefers-color-scheme: dark)"><img src="/assets/img/bateria-en-claro.jpg" width="1200" height="1040" loading="lazy" alt="Réglages d’Elo : anneau de batterie avec le point vert de la limite et les options de charge"></picture>
+      </div>
+    </section>
+
+    <!-- 6. Preços -->
+    <section class="precos" id="precos" aria-labelledby="t-precos">
+      <h2 id="t-precos" class="titulo-secao" data-revelar>Gratuit pour l’essentiel.</h2>
+      <div class="precos__grelha">
+        <div class="preco" data-revelar data-tilt>
+          <h3>Gratuit</h3><div class="valor">0 €</div><p class="sub">Pour toujours</p>
+          <ul><li>Limite de charge à 80 %</li><li>Mode sac à dos avec protections</li><li>État de la batterie et température</li><li>Mises à jour automatiques</li></ul>
+          <a class="botao botao--fantasma" href="https://github.com/mozuraa/elo-releases/releases/latest" data-descarregar>Télécharger pour Mac</a>
+        </div>
+        <div class="preco preco--pro" data-revelar data-tilt>
+          <h3>Pro <span class="etiqueta">Bientôt</span></h3><div class="valor">2,99 € <small>/mois</small></div><p class="sub">ou 0,99 €/semaine · 19,99 €/an avec 7 jours d’essai</p>
+          <ul><li>Toute limite de 20 à 100 %</li><li>Mode cycle et horaires de charge</li><li>Mode sac à dos avancé (durée, température)</li><li>Contrôle depuis l’iPhone et l’iPad</li></ul>
+          <span class="botao botao--desligado" aria-disabled="true">Bientôt disponible</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Perguntas -->
+    <section class="perguntas" aria-labelledby="t-faq">
+      <h2 id="t-faq" class="titulo-secao" data-revelar>Questions fréquentes</h2>
+      <div class="perguntas__lista">
+        <details data-revelar><summary>Ma batterie reste à 80 %, est-ce normal ?</summary><p>Oui, c’est la limite qui fonctionne : votre Mac fonctionne directement sur l’adaptateur et la batterie se repose. Pour charger à 100 % avant un voyage, désactivez « Protéger la batterie » dans le menu d’Elo.</p></details>
+        <details data-revelar><summary>Je ferme le capot et l’écran devient noir. Mon Mac est-il en veille ?</summary><p>Non. En mode sac à dos, l’écran s’éteint mais le Mac reste éveillé. En rouvrant le capot, Elo confirme qu’il a continué à travailler.</p></details>
+        <details data-revelar><summary>Est-ce sûr ?</summary><p>Elo est signé et notarisé par Apple. L’assistant n’accepte que les ordres d’Elo lui-même, et si vous quittez Elo, la charge et la veille reviennent à la normale toutes seules.</p></details>
+        <details data-revelar><summary>Collecte-t-il des données ?</summary><p>Non. Ni l’app ni ce site n’ont de traceurs, de publicité ou de comptes.</p></details>
+        <details data-revelar><summary>Fonctionne-t-il sur mon Mac ?</summary><p>Il fonctionne sur les MacBook sous macOS 14 Sonoma ou ultérieur, avec Apple silicon ou Intel.</p></details>
+      </div>
+    </section>
+
+    <section class="fim" aria-labelledby="t-fim">
+      <h2 id="t-fim" data-revelar>Offrez des années de vie à votre batterie.</h2>
+      <a class="botao botao--grande iman" href="https://github.com/mozuraa/elo-releases/releases/latest" data-descarregar data-revelar>Télécharger pour Mac</a>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <span>© 2026 Elo · Fait au Portugal</span>
+    <nav aria-label="Liens">
+      <a href="https://github.com/mozuraa/elo-releases/releases">Nouveautés</a>
+      <a href="/fr/ajuda/">Aide</a>
+      <a href="/fr/privacidade/">Confidentialité</a>
+      <a href="/fr/termos/">Conditions</a>
+      <a href="https://www.livroreclamacoes.pt/" rel="noopener">Livre des réclamations (PT)</a>
+    </nav>
+    <label><span class="visivel-so-leitor">Langue</span><select data-linguas><option value="en">English</option><option value="ar">العربية</option><option value="bn">বাংলা</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr" selected>Français</option><option value="hi">हिन्दी</option><option value="id">Bahasa Indonesia</option><option value="ja">日本語</option><option value="mr">मराठी</option><option value="pt">Português</option><option value="pt-br">Português (Brasil)</option><option value="ru">Русский</option><option value="ur">اردو</option><option value="zh-hans">简体中文</option></select></label>
+  </footer>
+</body>
+</html>

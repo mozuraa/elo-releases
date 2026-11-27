@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://elo-remote.pages.dev/sitemap.xml

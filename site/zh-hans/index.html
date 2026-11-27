@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-Hans" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elo — Mac 电池，充到你说停就停</title>
+  <meta name="description" content="Elo 让 MacBook 在你选择的电量停止充电，并在合盖时让 Mac 继续工作。适用于 macOS 14 或更高版本，免费。">
+  <link rel="canonical" href="https://elo-remote.pages.dev/zh-hans/">
+  <link rel="alternate" hreflang="en" href="https://elo-remote.pages.dev/en/">
+  <link rel="alternate" hreflang="ar" href="https://elo-remote.pages.dev/ar/">
+  <link rel="alternate" hreflang="bn" href="https://elo-remote.pages.dev/bn/">
+  <link rel="alternate" hreflang="de" href="https://elo-remote.pages.dev/de/">
+  <link rel="alternate" hreflang="es" href="https://elo-remote.pages.dev/es/">
+  <link rel="alternate" hreflang="fr" href="https://elo-remote.pages.dev/fr/">
+  <link rel="alternate" hreflang="hi" href="https://elo-remote.pages.dev/hi/">
+  <link rel="alternate" hreflang="id" href="https://elo-remote.pages.dev/id/">
+  <link rel="alternate" hreflang="ja" href="https://elo-remote.pages.dev/ja/">
+  <link rel="alternate" hreflang="mr" href="https://elo-remote.pages.dev/mr/">
+  <link rel="alternate" hreflang="pt-PT" href="https://elo-remote.pages.dev/pt/">
+  <link rel="alternate" hreflang="pt-BR" href="https://elo-remote.pages.dev/pt-br/">
+  <link rel="alternate" hreflang="ru" href="https://elo-remote.pages.dev/ru/">
+  <link rel="alternate" hreflang="ur" href="https://elo-remote.pages.dev/ur/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://elo-remote.pages.dev/zh-hans/">
+  <link rel="alternate" hreflang="x-default" href="https://elo-remote.pages.dev/en/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#07090c" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Elo">
+  <meta property="og:title" content="Elo — Mac 电池，充到你说停就停"><meta property="og:description" content="Elo 让 MacBook 在你选择的电量停止充电，并在合盖时让 Mac 继续工作。适用于 macOS 14 或更高版本，免费。">
+  <meta property="og:url" content="https://elo-remote.pages.dev/zh-hans/">
+  <meta property="og:image" content="https://elo-remote.pages.dev/assets/img/elo-256.png">
+  <link rel="icon" href="/assets/img/favicon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/elo-256.png">
+  <link rel="stylesheet" href="/assets/css/elo.css?v=9">
+  <script src="/assets/js/elo.js?v=9" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Elo","operatingSystem":"macOS 14+","applicationCategory":"UtilitiesApplication","url":"https://elo-remote.pages.dev/zh-hans/","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+</head>
+<body>
+  <canvas class="rasto" aria-hidden="true" data-rasto></canvas>
+  <a class="saltar" href="#conteudo">跳到内容</a>
+
+  <header class="barra">
+    <a class="marca" href="/zh-hans/" aria-label="Elo — 首页"><img src="/assets/img/favicon-64.png" alt="" width="28" height="28"><span>Elo</span></a>
+    <nav class="barra__nav" aria-label="主导航">
+      <a href="/zh-hans/#mochila">背包模式</a>
+      <a href="/zh-hans/ajuda/">帮助</a>
+      <a href="/zh-hans/#precos">价格</a>
+    </nav>
+    <a class="botao botao--pequeno iman" href="https://github.com/mozuraa/elo-releases/releases/latest" data-descarregar>下载</a>
+  </header>
+
+  <main id="conteudo">
+    <!-- 1. O anel: o visitante escolhe o limite com o rato -->
+    <section class="palco" aria-labelledby="t-palco">
+      <div class="grelha-pontos" aria-hidden="true"></div>
+      <div class="palco__anel" data-anel>
+        <svg viewBox="0 0 600 600" aria-hidden="true">
+          <defs>
+            <linearGradient id="g-carga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--verde-2)"/><stop offset="1" stop-color="var(--verde)"/></linearGradient>
+          </defs>
+          <circle class="anel-trilho" cx="300" cy="300" r="250"/>
+          <g class="anel-marcas"></g>
+          <circle class="anel-carga" cx="300" cy="300" r="250"/>
+          <g class="anel-ponto"><circle class="anel-ponto__halo" r="34"/><circle class="anel-ponto__dot" r="20"/></g>
+        </svg>
+        <input class="anel-input" type="range" min="20" max="100" step="5" value="80" aria-label="充电上限（20% 至 100%）" data-limite-input>
+      </div>
+      <div class="palco__texto">
+        <p class="eyebrow"><span class="led"></span>适用于 MacBook · 已通过 Apple 公证</p>
+        <h1 id="t-palco"><span class="h1-linha">充电停在</span><span class="h1-linha h1-linha--num"><span class="num" data-limite>80</span><span class="pct">%</span></span><span class="h1-linha h1-linha--fim">因为你说了算。</span></h1>
+        <p class="palco__dica"><span class="dica-rato">在圆环周围移动鼠标来选择上限。</span><span class="dica-toque">拖动绿点来选择上限。</span></p>
+      </div>
+      <div class="palco__acoes">
+        <a class="botao iman" href="https://github.com/mozuraa/elo-releases/releases/latest" data-descarregar>
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          下载 Mac 版
+        </a>
+        <span class="palco__versao">v<span data-versao>0.1.2</span> · 免费 · macOS 14 或更高版本 · Apple 芯片与 Intel</span>
+      </div>
+    </section>
+
+    <!-- 2. Frase de transição que se revela palavra a palavra -->
+    <section class="manifesto" aria-label="Elo 的作用">
+      <p class="manifesto__texto" data-revelar-palavras>线可以一直插着。电池在*休息。*Mac 在*工作。*</p>
+    </section>
+
+    <!-- 3. Modo mochila: a tampa fecha com o scroll -->
+    <section class="mochila" id="mochila" aria-labelledby="t-mochila">
+      <div class="mochila__fixo">
+        <div class="mochila__cena" data-portatil>
+          <svg viewBox="-50 10 520 320" aria-hidden="true">
+            <defs><radialGradient id="g-feixe" cx="50%" cy="0%" r="75%"><stop offset="0" stop-color="var(--verde-2)" stop-opacity=".9"/><stop offset="1" stop-color="var(--verde-2)" stop-opacity="0"/></radialGradient></defs>
+            <ellipse class="sombra-chao" cx="245" cy="303" rx="215" ry="12"/>
+            <g class="tampa">
+              <ellipse class="feixe" cx="240" cy="330" rx="190" ry="48" fill="url(#g-feixe)"/>
+              <rect class="tampa__ecra" x="86" y="285" width="308" height="6" rx="3"/>
+              <rect class="tampa__corpo" x="70" y="272" width="340" height="14" rx="7"/>
+            </g>
+            <rect class="base" x="62" y="284" width="360" height="17" rx="8.5"/>
+            <rect class="base__frente" x="62" y="296" width="360" height="5" rx="2.5"/>
+            <circle class="base__led" cx="404" cy="292" r="3.6"/>
+          </svg>
+          <div class="hud" aria-hidden="true">
+            <span class="chip" data-chip="0"><b>●</b> 唤醒中</span>
+            <span class="chip" data-chip="1">🌡 34 °C</span>
+            <span class="chip" data-chip="2">⏱ 2 h 14 min</span>
+          </div>
+        </div>
+        <div class="mochila__legendas">
+          <h2 id="t-mochila" class="visivel-so-leitor">背包模式</h2>
+          <p class="legenda" data-legenda="0"><strong>开启背包模式。</strong>在 Elo 图标上双指点按，或在 iPhone 上开启。</p>
+          <p class="legenda" data-legenda="1"><strong>合上盖子。</strong>屏幕会熄灭，但 Mac 不会睡眠：下载、渲染和 Claude 都在继续。</p>
+          <p class="legenda" data-legenda="2"><strong>随身带走。</strong>在背包里、火车上、咖啡馆中——接充电宝或只用电池。温度过高时，Elo 会让它睡眠。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Tudo o resto, em cartões vivos -->
+    <section class="tudo" id="tudo" aria-labelledby="t-tudo">
+      <h2 id="t-tudo" class="titulo-secao" data-revelar>小小一个菜单栏图标。</h2>
+      <div class="bento">
+        <article class="cartao cartao--largo" data-revelar data-tilt>
+          <div class="cartao__vivo modos" aria-hidden="true">
+            <div class="modo modo--manter"><span class="barra-bat"><i style="--n:.8"></i></span><small>保持 · 80 %</small></div>
+            <div class="modo modo--ciclo"><span class="barra-bat barra-bat--ciclo"><i></i></span><small>循环 · 90 → 20 %</small></div>
+          </div>
+          <h3>两种保护电池的方式</h3><p>保持：停在你选的电量。循环：充到上限，用到下限，然后重复——即使插着电。</p>
+        </article>
+        <article class="cartao" data-revelar data-tilt>
+          <div class="cartao__vivo barra-menus" aria-hidden="true" data-icones>
+            <span class="relogio">9:41</span><span class="icone-barra" data-icone>🔗</span>
+          </div>
+          <h3>你的图标</h3><p>选择 Elo 在菜单栏中的样子。开启背包模式时图标会被填满。</p>
+        </article>
+        <article class="cartao" data-revelar data-tilt>
+          <div class="cartao__vivo dedos" aria-hidden="true"><span class="trackpad"><i></i><i></i></span><span class="estado-mochila">已开启</span></div>
+          <h3>双指一点，背包模式</h3><p>辅助点按图标即可开关背包模式，触控板会给你一下轻触反馈。</p>
+        </article>
+        <article class="cartao" data-revelar data-tilt>
+          <div class="cartao__vivo seta-update" aria-hidden="true"><span>0.1.1</span><b>→</b><span class="novo">0.1.2</span></div>
+          <h3>始终最新</h3><p>自动更新，经 Apple 公证。你完全不用操心。</p>
+        </article>
+        <article class="cartao" data-revelar data-tilt>
+          <div class="cartao__vivo telefone" aria-hidden="true"><span class="tel"><i></i></span><span class="etiqueta">即将推出</span></div>
+          <h3>用 iPhone 和 iPad 控制</h3><p>Mac 的电池、屏幕、锁定和远程登录。即将推出。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. A app, em leque que segue o rato -->
+    <section class="leque" aria-labelledby="t-leque">
+      <h2 id="t-leque" class="titulo-secao" data-revelar>默认简单，需要时更强大。</h2>
+      <div class="leque__palco" data-leque>
+        <picture class="leque__img leque__img--a"><source srcset="/assets/img/mochila-en-escuro.jpg" media="(prefers-color-scheme: dark)"><img src="/assets/img/mochila-en-claro.jpg" width="1200" height="1040" loading="lazy" alt="Elo 设置：背包模式卡片，含开关和保护"></picture>
+        <picture class="leque__img leque__img--b"><source srcset="/assets/img/bateria-en-escuro.jpg" media="(prefers-color-scheme: dark)"><img src="/assets/img/bateria-en-claro.jpg" width="1200" height="1040" loading="lazy" alt="Elo 设置：电池圆环、绿色上限点和充电选项"></picture>
+      </div>
+    </section>
+
+    <!-- 6. Preços -->
+    <section class="precos" id="precos" aria-labelledby="t-precos">
+      <h2 id="t-precos" class="titulo-secao" data-revelar>基础功能永久免费。</h2>
+      <div class="precos__grelha">
+        <div class="preco" data-revelar data-tilt>
+          <h3>免费</h3><div class="valor">0 €</div><p class="sub">永久</p>
+          <ul><li>充电上限 80%</li><li>带保护的背包模式</li><li>电池状态与温度</li><li>自动更新</li></ul>
+          <a class="botao botao--fantasma" href="https://github.com/mozuraa/elo-releases/releases/latest" data-descarregar>下载 Mac 版</a>
+        </div>
+        <div class="preco preco--pro" data-revelar data-tilt>
+          <h3>Pro <span class="etiqueta">即将推出</span></h3><div class="valor">2,99 € <small>/月</small></div><p class="sub">或 0.99 €/周 · 19.99 €/年，含 7 天免费试用</p>
+          <ul><li>20% 至 100% 任意上限</li><li>循环模式与充电计划</li><li>高级背包模式（时长、温度）</li><li>用 iPhone 和 iPad 控制</li></ul>
+          <span class="botao botao--desligado" aria-disabled="true">即将推出</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Perguntas -->
+    <section class="perguntas" aria-labelledby="t-faq">
+      <h2 id="t-faq" class="titulo-secao" data-revelar>常见问题</h2>
+      <div class="perguntas__lista">
+        <details data-revelar><summary>电池一直停在 80%，正常吗？</summary><p>正常，这是上限在起作用：Mac 直接用电源供电，电池在休息。出行前想充到 100%，在 Elo 菜单中关闭“保护电池”即可。</p></details>
+        <details data-revelar><summary>合上盖子后屏幕变黑了，Mac 睡着了吗？</summary><p>没有。开启背包模式后屏幕会熄灭，但 Mac 保持唤醒。打开盖子时，Elo 会确认它一直在工作。</p></details>
+        <details data-revelar><summary>安全吗？</summary><p>Elo 经 Apple 签名和公证。辅助程序只接受 Elo 本身的指令；退出 Elo 后，充电和睡眠会自动恢复正常。</p></details>
+        <details data-revelar><summary>会收集数据吗？</summary><p>不会。App 和本网站都没有跟踪器、广告或账户。</p></details>
+        <details data-revelar><summary>我的 Mac 能用吗？</summary><p>适用于运行 macOS 14 Sonoma 或更高版本的 MacBook，Apple 芯片和 Intel 均可。</p></details>
+      </div>
+    </section>
+
+    <section class="fim" aria-labelledby="t-fim">
+      <h2 id="t-fim" data-revelar>让你的电池多用好几年。</h2>
+      <a class="botao botao--grande iman" href="https://github.com/mozuraa/elo-releases/releases/latest" data-descarregar data-revelar>下载 Mac 版</a>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <span>© 2026 Elo · 葡萄牙制作</span>
+    <nav aria-label="链接">
+      <a href="https://github.com/mozuraa/elo-releases/releases">更新内容</a>
+      <a href="/zh-hans/ajuda/">帮助</a>
+      <a href="/zh-hans/privacidade/">隐私</a>
+      <a href="/zh-hans/termos/">条款</a>
+      <a href="https://www.livroreclamacoes.pt/" rel="noopener">投诉簿（葡萄牙）</a>
+    </nav>
+    <label><span class="visivel-so-leitor">语言</span><select data-linguas><option value="en">English</option><option value="ar">العربية</option><option value="bn">বাংলা</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="hi">हिन्दी</option><option value="id">Bahasa Indonesia</option><option value="ja">日本語</option><option value="mr">मराठी</option><option value="pt">Português</option><option value="pt-br">Português (Brasil)</option><option value="ru">Русский</option><option value="ur">اردو</option><option value="zh-hans" selected>简体中文</option></select></label>
+  </footer>
+</body>
+</html>

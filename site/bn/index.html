@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="bn" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elo — আপনার Mac-এর ব্যাটারি থামে যেখানে আপনি বলেন</title>
+  <meta name="description" content="Elo আপনার বেছে নেওয়া স্তরে MacBook-এর চার্জিং থামায় এবং ঢাকনা বন্ধ থাকলেও Mac-কে কাজ করতে দেয়। macOS 14 বা নতুনের জন্য বিনামূল্যে।">
+  <link rel="canonical" href="https://elo-remote.pages.dev/bn/">
+  <link rel="alternate" hreflang="en" href="https://elo-remote.pages.dev/en/">
+  <link rel="alternate" hreflang="ar" href="https://elo-remote.pages.dev/ar/">
+  <link rel="alternate" hreflang="bn" href="https://elo-remote.pages.dev/bn/">
+  <link rel="alternate" hreflang="de" href="https://elo-remote.pages.dev/de/">
+  <link rel="alternate" hreflang="es" href="https://elo-remote.pages.dev/es/">
+  <link rel="alternate" hreflang="fr" href="https://elo-remote.pages.dev/fr/">
+  <link rel="alternate" hreflang="hi" href="https://elo-remote.pages.dev/hi/">
+  <link rel="alternate" hreflang="id" href="https://elo-remote.pages.dev/id/">
+  <link rel="alternate" hreflang="ja" href="https://elo-remote.pages.dev/ja/">
+  <link rel="alternate" hreflang="mr" href="https://elo-remote.pages.dev/mr/">
+  <link rel="alternate" hreflang="pt-PT" href="https://elo-remote.pages.dev/pt/">
+  <link rel="alternate" hreflang="pt-BR" href="https://elo-remote.pages.dev/pt-br/">
+  <link rel="alternate" hreflang="ru" href="https://elo-remote.pages.dev/ru/">
+  <link rel="alternate" hreflang="ur" href="https://elo-remote.pages.dev/ur/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://elo-remote.pages.dev/zh-hans/">
+  <link rel="alternate" hreflang="x-default" href="https://elo-remote.pages.dev/en/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#07090c" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Elo">
+  <meta property="og:title" content="Elo — আপনার Mac-এর ব্যাটারি থামে যেখানে আপনি বলেন"><meta property="og:description" content="Elo আপনার বেছে নেওয়া স্তরে MacBook-এর চার্জিং থামায় এবং ঢাকনা বন্ধ থাকলেও Mac-কে কাজ করতে দেয়। macOS 14 বা নতুনের জন্য বিনামূল্যে।">
+  <meta property="og:url" content="https://elo-remote.pages.dev/bn/">
+  <meta property="og:image" content="https://elo-remote.pages.dev/assets/img/elo-256.png">
+  <link rel="icon" href="/assets/img/favicon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/elo-256.png">
+  <link rel="stylesheet" href="/assets/css/elo.css?v=9">
+  <script src="/assets/js/elo.js?v=9" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Elo","operatingSystem":"macOS 14+","applicationCategory":"UtilitiesApplication","url":"https://elo-remote.pages.dev/bn/","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+</head>
+<body>
+  <canvas class="rasto" aria-hidden="true" data-rasto></canvas>
+  <a class="saltar" href="#conteudo">বিষয়বস্তুতে যান</a>
+
+  <header class="barra">
+    <a class="marca" href="/bn/" aria-label="Elo — হোম"><img src="/assets/img/favicon-64.png" alt="" width="28" height="28"><span>Elo</span></a>
+    <nav class="barra__nav" aria-label="প্রধান">
+      <a href="/bn/#mochila">ব্যাকপ্যাক মোড</a>
+      <a href="/bn/ajuda/">সাহায্য</a>
+      <a href="/bn/#precos">মূল্য</a>
+    </nav>
+    <a class="botao botao--pequeno iman" href="https://github.com/mozuraa/elo-releases/releases/latest" data-descarregar>ডাউনলোড</a>
+  </header>
+
+  <main id="conteudo">
+    <!-- 1. O anel: o visitante escolhe o limite com o rato -->
+    <section class="palco" aria-labelledby="t-palco">
+      <div class="grelha-pontos" aria-hidden="true"></div>
+      <div class="palco__anel" data-anel>
+        <svg viewBox="0 0 600 600" aria-hidden="true">
+          <defs>
+            <linearGradient id="g-carga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--verde-2)"/><stop offset="1" stop-color="var(--verde)"/></linearGradient>
+          </defs>
+          <circle class="anel-trilho" cx="300" cy="300" r="250"/>
+          <g class="anel-marcas"></g>
+          <circle class="anel-carga" cx="300" cy="300" r="250"/>
+          <g class="anel-ponto"><circle class="anel-ponto__halo" r="34"/><circle class="anel-ponto__dot" r="20"/></g>
+        </svg>
+        <input class="anel-input" type="range" min="20" max="100" step="5" value="80" aria-label="চার্জ সীমা (২০ থেকে ১০০ %)" data-limite-input>
+      </div>
+      <div class="palco__texto">
+        <p class="eyebrow"><span class="led"></span>MacBook-এর জন্য · Apple দ্বারা নোটারাইজড</p>
+        <h1 id="t-palco"><span class="h1-linha">চার্জিং থামে</span><span class="h1-linha h1-linha--num"><span class="num" data-limite>80</span><span class="pct">%</span></span><span class="h1-linha h1-linha--fim">-এ, কারণ আপনি বলেছেন।</span></h1>
+        <p class="palco__dica"><span class="dica-rato">সীমা বেছে নিতে রিংয়ের চারপাশে মাউস ঘোরান।</span><span class="dica-toque">সীমা বেছে নিতে সবুজ বিন্দুটি টানুন।</span></p>
+      </div>
+      <div class="palco__acoes">
+        <a class="botao iman" href="https://github.com/mozuraa/elo-releases/releases/latest" data-descarregar>
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Mac-এর জন্য ডাউনলোড
+        </a>
+        <span class="palco__versao">v<span data-versao>0.1.2</span> · বিনামূল্যে · macOS 14 বা নতুন · Apple silicon ও Intel</span>
+      </div>
+    </section>
+
+    <!-- 2. Frase de transição que se revela palavra a palavra -->
+    <section class="manifesto" aria-label="Elo কী করে">
+      <p class="manifesto__texto" data-revelar-palavras>কেবল সবসময় লাগানো থাকুক। ব্যাটারি *বিশ্রাম নেয়।* আপনার Mac *কাজ চালিয়ে যায়।*</p>
+    </section>
+
+    <!-- 3. Modo mochila: a tampa fecha com o scroll -->
+    <section class="mochila" id="mochila" aria-labelledby="t-mochila">
+      <div class="mochila__fixo">
+        <div class="mochila__cena" data-portatil>
+          <svg viewBox="-50 10 520 320" aria-hidden="true">
+            <defs><radialGradient id="g-feixe" cx="50%" cy="0%" r="75%"><stop offset="0" stop-color="var(--verde-2)" stop-opacity=".9"/><stop offset="1" stop-color="var(--verde-2)" stop-opacity="0"/></radialGradient></defs>
+            <ellipse class="sombra-chao" cx="245" cy="303" rx="215" ry="12"/>
+            <g class="tampa">
+              <ellipse class="feixe" cx="240" cy="330" rx="190" ry="48" fill="url(#g-feixe)"/>
+              <rect class="tampa__ecra" x="86" y="285" width="308" height="6" rx="3"/>
+              <rect class="tampa__corpo" x="70" y="272" width="340" height="14" rx="7"/>
+            </g>
+            <rect class="base" x="62" y="284" width="360" height="17" rx="8.5"/>
+            <rect class="base__frente" x="62" y="296" width="360" height="5" rx="2.5"/>
+            <circle class="base__led" cx="404" cy="292" r="3.6"/>
+          </svg>
+          <div class="hud" aria-hidden="true">
+            <span class="chip" data-chip="0"><b>●</b> জাগ্রত</span>
+            <span class="chip" data-chip="1">🌡 34 °C</span>
+            <span class="chip" data-chip="2">⏱ 2 h 14 min</span>
+          </div>
+        </div>
+        <div class="mochila__legendas">
+          <h2 id="t-mochila" class="visivel-so-leitor">ব্যাকপ্যাক মোড</h2>
+          <p class="legenda" data-legenda="0"><strong>ব্যাকপ্যাক মোড চালু করুন।</strong>Elo আইকনে দুই আঙুলে ক্লিক, অথবা iPhone থেকে।</p>
+          <p class="legenda" data-legenda="1"><strong>ঢাকনা বন্ধ করুন।</strong>স্ক্রিন নিভে যায়, কিন্তু Mac ঘুমায় না: ডাউনলোড, রেন্ডার আর Claude চলতে থাকে।</p>
+          <p class="legenda" data-legenda="2"><strong>সাথে নিয়ে যান।</strong>ব্যাগে, ট্রেনে, ক্যাফেতে — পাওয়ার ব্যাংকে বা শুধু ব্যাটারিতে। খুব গরম হলে Elo এটিকে ঘুম পাড়িয়ে দেয়।</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Tudo o resto, em cartões vivos -->
+    <section class="tudo" id="tudo" aria-labelledby="t-tudo">
+      <h2 id="t-tudo" class="titulo-secao" data-revelar>মেনু বারে ছোট্ট।</h2>
+      <div class="bento">
+        <article class="cartao cartao--largo" data-revelar data-tilt>
+          <div class="cartao__vivo modos" aria-hidden="true">
+            <div class="modo modo--manter"><span class="barra-bat"><i style="--n:.8"></i></span><small>ধরে রাখা · 80 %</small></div>
+            <div class="modo modo--ciclo"><span class="barra-bat barra-bat--ciclo"><i></i></span><small>চক্র · 90 → 20 %</small></div>
+          </div>
+          <h3>ব্যাটারি রক্ষার দুটি উপায়</h3><p>ধরে রাখা: বেছে নেওয়া স্তরে থাকে। চক্র: উপর পর্যন্ত চার্জ, নিচ পর্যন্ত ব্যবহার, আবার — কেবল লাগানো থাকলেও।</p>
+        </article>
+        <article class="cartao" data-revelar data-tilt>
+          <div class="cartao__vivo barra-menus" aria-hidden="true" data-icones>
+            <span class="relogio">9:41</span><span class="icone-barra" data-icone>🔗</span>
+          </div>
+          <h3>আপনার আইকন</h3><p>মেনু বারে Elo কেমন দেখাবে বেছে নিন। ব্যাকপ্যাক মোডে এটি ভরাট হয়।</p>
+        </article>
+        <article class="cartao" data-revelar data-tilt>
+          <div class="cartao__vivo dedos" aria-hidden="true"><span class="trackpad"><i></i><i></i></span><span class="estado-mochila">চালু</span></div>
+          <h3>দুই আঙুল, ব্যাকপ্যাক চালু</h3><p>আইকনে সেকেন্ডারি ক্লিক করলে ব্যাকপ্যাক মোড চালু বা বন্ধ হয়। ট্র্যাকপ্যাডে হালকা স্পর্শ টের পাবেন।</p>
+        </article>
+        <article class="cartao" data-revelar data-tilt>
+          <div class="cartao__vivo seta-update" aria-hidden="true"><span>0.1.1</span><b>→</b><span class="novo">0.1.2</span></div>
+          <h3>সবসময় হালনাগাদ</h3><p>Apple দ্বারা নোটারাইজড, নিজে নিজেই আপডেট হয়। আপনাকে ভাবতেই হয় না।</p>
+        </article>
+        <article class="cartao" data-revelar data-tilt>
+          <div class="cartao__vivo telefone" aria-hidden="true"><span class="tel"><i></i></span><span class="etiqueta">শীঘ্রই</span></div>
+          <h3>iPhone ও iPad থেকে</h3><p>আপনার Mac-এর ব্যাটারি, স্ক্রিন, লক ও দূর থেকে লগইন। শীঘ্রই আসছে।</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. A app, em leque que segue o rato -->
+    <section class="leque" aria-labelledby="t-leque">
+      <h2 id="t-leque" class="titulo-secao" data-revelar>শুরুতে সহজ। চাইলে উন্নত।</h2>
+      <div class="leque__palco" data-leque>
+        <picture class="leque__img leque__img--a"><source srcset="/assets/img/mochila-en-escuro.jpg" media="(prefers-color-scheme: dark)"><img src="/assets/img/mochila-en-claro.jpg" width="1200" height="1040" loading="lazy" alt="Elo সেটিংস: সুইচ ও সুরক্ষাসহ ব্যাকপ্যাক মোড কার্ড"></picture>
+        <picture class="leque__img leque__img--b"><source srcset="/assets/img/bateria-en-escuro.jpg" media="(prefers-color-scheme: dark)"><img src="/assets/img/bateria-en-claro.jpg" width="1200" height="1040" loading="lazy" alt="Elo সেটিংস: সবুজ সীমা-বিন্দু ও চার্জিং বিকল্পসহ ব্যাটারি রিং"></picture>
+      </div>
+    </section>
+
+    <!-- 6. Preços -->
+    <section class="precos" id="precos" aria-labelledby="t-precos">
+      <h2 id="t-precos" class="titulo-secao" data-revelar>প্রয়োজনীয় সবকিছু বিনামূল্যে।</h2>
+      <div class="precos__grelha">
+        <div class="preco" data-revelar data-tilt>
+          <h3>বিনামূল্যে</h3><div class="valor">0 €</div><p class="sub">চিরকাল</p>
+          <ul><li>৮০ %-এ চার্জ সীমা</li><li>সুরক্ষাসহ ব্যাকপ্যাক মোড</li><li>ব্যাটারির অবস্থা ও তাপমাত্রা</li><li>স্বয়ংক্রিয় আপডেট</li></ul>
+          <a class="botao botao--fantasma" href="https://github.com/mozuraa/elo-releases/releases/latest" data-descarregar>Mac-এর জন্য ডাউনলোড</a>
+        </div>
+        <div class="preco preco--pro" data-revelar data-tilt>
+          <h3>Pro <span class="etiqueta">শীঘ্রই</span></h3><div class="valor">2,99 € <small>/মাস</small></div><p class="sub">অথবা €0.99/সপ্তাহ · €19.99/বছর, ৭ দিন বিনামূল্যে</p>
+          <ul><li>২০ থেকে ১০০ % যেকোনো সীমা</li><li>চক্র মোড ও চার্জিং সময়সূচি</li><li>উন্নত ব্যাকপ্যাক মোড (সময়, তাপমাত্রা)</li><li>iPhone ও iPad থেকে নিয়ন্ত্রণ</li></ul>
+          <span class="botao botao--desligado" aria-disabled="true">শীঘ্রই পাওয়া যাবে</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Perguntas -->
+    <section class="perguntas" aria-labelledby="t-faq">
+      <h2 id="t-faq" class="titulo-secao" data-revelar>সাধারণ প্রশ্ন</h2>
+      <div class="perguntas__lista">
+        <details data-revelar><summary>আমার ব্যাটারি ৮০ %-এ থেমে আছে — এটা কি স্বাভাবিক?</summary><p>হ্যাঁ, এটাই সীমা কাজ করছে: Mac সরাসরি অ্যাডাপ্টার থেকে চলে আর ব্যাটারি বিশ্রাম নেয়। ভ্রমণের আগে ১০০ % চার্জ করতে Elo মেনুতে “ব্যাটারি সুরক্ষা” বন্ধ করুন।</p></details>
+        <details data-revelar><summary>ঢাকনা বন্ধ করলে স্ক্রিন কালো হয়ে যায়। Mac কি ঘুমিয়ে পড়েছে?</summary><p>না। ব্যাকপ্যাক মোডে স্ক্রিন নেভে কিন্তু Mac জেগে থাকে। ঢাকনা খুললে Elo নিশ্চিত করে যে এটি কাজ করছিল।</p></details>
+        <details data-revelar><summary>এটা কি নিরাপদ?</summary><p>Elo Apple দ্বারা স্বাক্ষরিত ও নোটারাইজড। হেল্পার শুধু Elo-র নির্দেশ মানে, আর Elo বন্ধ করলে চার্জিং ও ঘুম নিজে থেকেই স্বাভাবিক হয়।</p></details>
+        <details data-revelar><summary>এটা কি তথ্য সংগ্রহ করে?</summary><p>না। অ্যাপ বা এই সাইটে কোনো ট্র্যাকার, বিজ্ঞাপন বা অ্যাকাউন্ট নেই।</p></details>
+        <details data-revelar><summary>আমার Mac-এ চলবে?</summary><p>macOS 14 Sonoma বা নতুন সংস্করণের MacBook-এ, Apple silicon বা Intel-এ।</p></details>
+      </div>
+    </section>
+
+    <section class="fim" aria-labelledby="t-fim">
+      <h2 id="t-fim" data-revelar>আপনার ব্যাটারিকে বছরের পর বছর আয়ু দিন।</h2>
+      <a class="botao botao--grande iman" href="https://github.com/mozuraa/elo-releases/releases/latest" data-descarregar data-revelar>Mac-এর জন্য ডাউনলোড</a>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <span>© 2026 Elo · পর্তুগালে তৈরি</span>
+    <nav aria-label="লিংক">
+      <a href="https://github.com/mozuraa/elo-releases/releases">নতুন কী</a>
+      <a href="/bn/ajuda/">সাহায্য</a>
+      <a href="/bn/privacidade/">গোপনীয়তা</a>
+      <a href="/bn/termos/">শর্তাবলি</a>
+      <a href="https://www.livroreclamacoes.pt/" rel="noopener">অভিযোগ বই (PT)</a>
+    </nav>
+    <label><span class="visivel-so-leitor">ভাষা</span><select data-linguas><option value="en">English</option><option value="ar">العربية</option><option value="bn" selected>বাংলা</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="hi">हिन्दी</option><option value="id">Bahasa Indonesia</option><option value="ja">日本語</option><option value="mr">मराठी</option><option value="pt">Português</option><option value="pt-br">Português (Brasil)</option><option value="ru">Русский</option><option value="ur">اردو</option><option value="zh-hans">简体中文</option></select></label>
+  </footer>
+</body>
+</html>
