@@ -256,6 +256,7 @@ h1 { margin: 0; font-family: var(--letra-titulo); font-weight: 700; line-height:
   .legenda { font-size: 17px; }
   .cartao { padding: 22px; border-radius: 22px; }
   .cartao h3 { font-size: 20px; }
+  .modos { height: auto; padding: 18px 0; row-gap: 18px; }
   .leque__palco { height: 74vw; }
   .leque__img { width: 70%; }
   .preco { padding: 26px; }
