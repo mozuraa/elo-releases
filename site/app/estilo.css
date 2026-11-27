@@ -20,9 +20,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- emparelhar ---------- */
-#emparelhar { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px;
+#emparelhar { position: fixed; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 24px; overflow-y: auto;
   background: radial-gradient(1200px 600px at 50% -10%, rgba(48,209,88,.16), transparent 60%), var(--fundo); }
-.cartao-emp { width: min(440px, 100%); text-align: center; }
+.cartao-emp { width: 100%; max-width: 440px; text-align: center; }
+.primario { flex: none; }
+@media (max-width: 480px) { .cartao-emp h1 { font-size: 22px; } .meu-codigo { font-size: 24px; letter-spacing: .08em; } }
 .logo-emp { border-radius: 18px; box-shadow: var(--sombra); }
 .cartao-emp h1 { font-size: 26px; letter-spacing: -.02em; margin: 18px 0 14px; font-weight: 650; }
 .passos { text-align: left; margin: 0 auto 22px; padding-left: 22px; color: var(--sec); line-height: 1.55; max-width: 360px; }
