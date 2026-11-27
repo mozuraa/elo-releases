@@ -17,13 +17,34 @@ async function ler(k) { const d = await bd(); return new Promise((ok) => { const
 async function gravar(k, v) { const d = await bd(); return new Promise((ok, erro) => { const t = d.transaction("cofre", "readwrite"); t.objectStore("cofre").put(v, k); t.oncomplete = () => ok(); t.onerror = () => erro(t.error); }); }
 async function apagar(k) { const d = await bd(); return new Promise((ok) => { const t = d.transaction("cofre", "readwrite"); t.objectStore("cofre").delete(k); t.oncomplete = () => ok(); }); }
 
+let identidadeEmMemoria = null;
+async function abrirIdentidade(g) {
+  if (!g) return null;
+  if (g.formato === "pkcs8") { try { return { ...g, ...(await C.importarPrivadas(g.xPkcs8, g.edPkcs8)) }; } catch { return null; } }
+  return g;
+}
 export async function identidade() {
-  let id = await ler("identidade");
+  if (identidadeEmMemoria) return identidadeEmMemoria;
+  let id = await abrirIdentidade(await ler("identidade"));
+  if (id && !(await C.chavesValidas(id))) id = null;
   if (!id) {
-    const k = await C.novasChaves();
-    id = { telefoneID: "web-" + crypto.randomUUID(), nome: nomeDoNavegador(), ...k };
-    await gravar("identidade", id);
+    await apagar("mac");                          // chaves novas = este navegador tem de ser ligado outra vez
+    const base = { telefoneID: "web-" + crypto.randomUUID(), nome: nomeDoNavegador() };
+    // 1.º: chaves não exportáveis guardadas tal como estão — e confirma já que voltam a ler-se bem.
+    const k = await C.novasChaves(false);
+    let guardou = false;
+    try { await gravar("identidade", { ...base, ...k }); guardou = await C.chavesValidas(await abrirIdentidade(await ler("identidade")) || {}); } catch {}
+    if (guardou) id = { ...base, ...k };
+    else {
+      // 2.º (Safari): guarda a parte privada em PKCS#8 e reimporta-a como não exportável.
+      const e = await C.novasChaves(true);
+      const g = { ...base, formato: "pkcs8", xPub: e.xPub, edPub: e.edPub, ...(await C.exportarPrivadas(e)) };
+      await gravar("identidade", g);
+      id = await abrirIdentidade(await ler("identidade"));
+      if (!id || !(await C.chavesValidas(id))) throw new Error("cofre");
+    }
   }
+  identidadeEmMemoria = id;
   return id;
 }
 export const macGuardado = () => ler("mac");
@@ -32,7 +53,7 @@ export async function esquecerMac() { await apagar("mac"); }
 function nomeDoNavegador() {
   const ua = navigator.userAgent;
   const nav = /Edg\//.test(ua) ? "Edge" : /OPR\//.test(ua) ? "Opera" : /Firefox\//.test(ua) ? "Firefox" : /Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : "Navegador";
-  const so = /Windows/.test(ua) ? "Windows" : /Mac OS X/.test(ua) ? "Mac" : /CrOS/.test(ua) ? "ChromeOS" : /Android/.test(ua) ? "Android" : /Linux/.test(ua) ? "Linux" : /iPhone|iPad/.test(ua) ? "iOS" : "";
+  const so = /Windows/.test(ua) ? "Windows" : /iPhone/.test(ua) ? "iPhone" : /iPad/.test(ua) ? "iPad" : /Mac OS X/.test(ua) ? "Mac" : /CrOS/.test(ua) ? "ChromeOS" : /Android/.test(ua) ? "Android" : /Linux/.test(ua) ? "Linux" : /iPhone|iPad/.test(ua) ? "iOS" : "";
   return so ? `${nav} · ${so}` : nav;
 }
 
@@ -108,12 +129,14 @@ export class Ligacao extends EventTarget {
     this.mudar("a-ligar");
     const url = await urlAssinada(id, mac.a, convite ? convite.c : null);
     const ws = new WebSocket(url); ws.binaryType = "arraybuffer";
+    let abriu = false;
     this.ws = ws; this.canal = null; this.buffer = new Uint8Array(0);
     const nonceTel = C.aleatorio(32);
     return new Promise((resolver) => {
       let acabou = false;
       const fim = (ok, motivo) => { if (!acabou) { acabou = true; resolver({ ok, motivo }); } };
       ws.onopen = async () => {
+        abriu = true; this.recusas = 0;
         const ola = { versao: 1, telefoneID: id.telefoneID, nome: id.nome, chavePublica: C.b64(id.xPub), nonce: C.b64(nonceTel), chaveAssinatura: C.b64(id.edPub) };
         if (convite) ola.prova = C.b64(await C.hmac(convite.s, C.juntar(id.xPub, nonceTel)));
         ws.send(C.embrulhar(C.enc.encode(JSON.stringify(ola))));
@@ -153,6 +176,11 @@ export class Ligacao extends EventTarget {
         if (ev.code === 4003) { this.mudar("recusado", { motivo: "esquecido" }); fim(false, "esquecido"); return; }
         fim(false, "fechou");
         if (this.parado || this.estado === "recusado") return;
+        // O servidor recusa à porta (a ligação nem abre) quem não está autorizado: ao fim de 3 vezes seguidas, com
+        // internet, este navegador já não está ligado ao Mac (foi removido, ou perdeu as chaves) → pede um código novo.
+        if (!abriu && navigator.onLine && !convite && (this.recusas = (this.recusas || 0) + 1) >= 3) {
+          this.recusas = 0; this.mudar("recusado", { motivo: "desconhecido" }); return;
+        }
         this.mudar("desligado");
         const atraso = Math.min(30000, 1000 * 2 ** this.tentativa++);
         clearTimeout(this.relogio); this.relogio = setTimeout(() => this.ligar(), atraso);

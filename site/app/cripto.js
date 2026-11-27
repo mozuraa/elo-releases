@@ -34,14 +34,36 @@ export async function hkdf(ikm, sal, info, n = 32) {
 }
 
 // ---------- chaves (não exportáveis: a parte privada nunca sai do navegador) ----------
-export async function novasChaves() {
-  const x = await sub.generateKey({ name: "X25519" }, false, ["deriveBits"]);
-  const ed = await sub.generateKey({ name: "Ed25519" }, false, ["sign", "verify"]);
+export async function novasChaves(extraivel = false) {
+  const x = await sub.generateKey({ name: "X25519" }, extraivel, ["deriveBits"]);
+  const ed = await sub.generateKey({ name: "Ed25519" }, extraivel, ["sign", "verify"]);
   return {
     x, ed,
     xPub: new Uint8Array(await sub.exportKey("raw", x.publicKey)),
     edPub: new Uint8Array(await sub.exportKey("raw", ed.publicKey)),
   };
+}
+/// Para navegadores que não guardam bem chaves X25519/Ed25519 no IndexedDB (Safari): a parte privada vai em PKCS#8
+/// e volta a ser importada como NÃO exportável sempre que a página abre.
+export async function exportarPrivadas(k) {
+  return { xPkcs8: new Uint8Array(await sub.exportKey("pkcs8", k.x.privateKey)), edPkcs8: new Uint8Array(await sub.exportKey("pkcs8", k.ed.privateKey)) };
+}
+export async function importarPrivadas(xPkcs8, edPkcs8) {
+  return {
+    x: { privateKey: await sub.importKey("pkcs8", xPkcs8, { name: "X25519" }, false, ["deriveBits"]) },
+    ed: { privateKey: await sub.importKey("pkcs8", edPkcs8, { name: "Ed25519" }, false, ["sign"]) },
+  };
+}
+/// A chave guardada ainda serve? (assina e confirma com a chave pública guardada)
+export async function chavesValidas(id) {
+  try {
+    const m = enc.encode("elo-teste");
+    const s = await assinar(id.ed, m);
+    const pub = await sub.importKey("raw", id.edPub, { name: "Ed25519" }, false, ["verify"]);
+    if (!(await sub.verify({ name: "Ed25519" }, pub, s, m))) return false;
+    await segredoPartilhado(id.x, id.xPub);
+    return true;
+  } catch { return false; }
 }
 export async function assinar(ed, dados) { return new Uint8Array(await sub.sign({ name: "Ed25519" }, ed.privateKey, dados)); }
 export async function segredoPartilhado(x, outraPub) {
