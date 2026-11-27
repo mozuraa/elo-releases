@@ -1,0 +1,132 @@
+/* Elo no navegador — preto OLED / branco, vidro discreto, acento verde do Elo. */
+:root {
+  --fundo: #000; --texto: #f5f5f7; --sec: rgba(235,235,245,.6); --ter: rgba(235,235,245,.32);
+  --cartao: rgba(255,255,255,.06); --linha: rgba(255,255,255,.09); --vidro: rgba(28,28,30,.72);
+  --acento: #30d158; --acento-texto: #04210d; --perigo: #ff453a; --menu: 348px;
+  --raio: 14px; --sombra: 0 10px 40px rgba(0,0,0,.45);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root { --fundo: #f2f2f7; --texto: #1d1d1f; --sec: rgba(60,60,67,.6); --ter: rgba(60,60,67,.3);
+    --cartao: #fff; --linha: rgba(60,60,67,.12); --vidro: rgba(255,255,255,.78); --acento: #28a745; --acento-texto: #fff;
+    --sombra: 0 10px 40px rgba(0,0,0,.12); color-scheme: light; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--fundo); color: var(--texto); -webkit-font-smoothing: antialiased; }
+body { overflow: hidden; font-size: 14px; }
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; cursor: pointer; }
+svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- emparelhar ---------- */
+#emparelhar { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px;
+  background: radial-gradient(1200px 600px at 50% -10%, rgba(48,209,88,.16), transparent 60%), var(--fundo); }
+.cartao-emp { width: min(440px, 100%); text-align: center; }
+.logo-emp { border-radius: 18px; box-shadow: var(--sombra); }
+.cartao-emp h1 { font-size: 26px; letter-spacing: -.02em; margin: 18px 0 14px; font-weight: 650; }
+.passos { text-align: left; margin: 0 auto 22px; padding-left: 22px; color: var(--sec); line-height: 1.55; max-width: 360px; }
+.passos li + li { margin-top: 4px; }
+#formCodigo { display: flex; gap: 10px; }
+#codigo { flex: 1; min-width: 0; font: 600 24px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .12em;
+  text-align: center; text-transform: uppercase; padding: 14px; border-radius: var(--raio); border: 1px solid var(--linha);
+  background: var(--cartao); color: var(--texto); outline: none; }
+#codigo:focus { border-color: var(--acento); }
+.primario { border: 0; border-radius: var(--raio); padding: 0 22px; background: var(--acento); color: var(--acento-texto); font-weight: 650; }
+.primario:disabled { opacity: .5; cursor: default; }
+.erro { color: var(--perigo); min-height: 20px; margin: 12px 0 0; }
+.nota { color: var(--ter); font-size: 12.5px; line-height: 1.5; margin-top: 18px; }
+
+/* ---------- app ---------- */
+#app { position: fixed; inset: 0; display: grid; grid-template-columns: 0 1fr; transition: grid-template-columns .32s cubic-bezier(.2,.8,.2,1); }
+#app.menu-aberto { grid-template-columns: var(--menu) 1fr; }
+#menu { overflow: hidden; border-right: 1px solid var(--linha); background: var(--fundo); display: flex; flex-direction: column; min-width: 0; }
+#app:not(.menu-aberto) #menu { border-right-color: transparent; }
+.topo-menu { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 16px 14px 10px 70px; min-width: var(--menu); }
+.titulo-menu { display: flex; flex-direction: column; min-width: 0; padding-top: 2px; }
+.nome-mac { font-weight: 650; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sub { color: var(--sec); font-size: 12px; margin-top: 2px; }
+.opcoes-menu { display: flex; align-items: center; gap: 6px; flex: none; }
+.segmentado { display: flex; background: var(--cartao); border-radius: 9px; padding: 2px; }
+.segmentado button { border: 0; background: none; padding: 5px 9px; border-radius: 7px; font-size: 12px; color: var(--sec); }
+.segmentado button.ativo { background: rgba(255,255,255,.14); color: var(--texto); }
+@media (prefers-color-scheme: light) { .segmentado button.ativo { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.12); } }
+.icone { width: 30px; height: 30px; display: grid; place-items: center; border: 0; border-radius: 8px; background: none; color: var(--sec); }
+.icone svg { width: 17px; height: 17px; }
+.icone[aria-pressed="true"] { color: var(--acento); background: var(--cartao); }
+.conteudo-menu { overflow-y: auto; padding: 4px 14px 28px; min-width: var(--menu); flex: 1; scrollbar-width: thin; }
+
+.grupo { margin-top: 18px; }
+.grupo > h2 { font-size: 12px; font-weight: 600; color: var(--sec); text-transform: uppercase; letter-spacing: .04em; margin: 0 4px 8px; }
+.lista { background: var(--cartao); border-radius: var(--raio); overflow: hidden; }
+.linha { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 12px; position: relative; }
+.linha + .linha::before { content: ""; position: absolute; top: 0; left: 44px; right: 0; height: 1px; background: var(--linha); }
+.linha .rotulo { flex: 1; min-width: 0; }
+.linha .rotulo small { display: block; color: var(--sec); font-size: 12px; margin-top: 2px; line-height: 1.35; }
+.linha .ic { width: 22px; display: grid; place-items: center; color: var(--acento); flex: none; }
+.linha .valor { color: var(--sec); font-variant-numeric: tabular-nums; }
+button.linha { width: 100%; border: 0; background: none; text-align: left; }
+button.linha:hover { background: rgba(127,127,127,.08); }
+button.linha:active { background: rgba(127,127,127,.16); }
+button.linha.perigo .rotulo { color: var(--perigo); }
+button.linha.confirmar .rotulo { color: var(--perigo); font-weight: 600; }
+
+/* interruptor como o do iOS */
+.interruptor { appearance: none; width: 46px; height: 28px; border-radius: 14px; background: rgba(120,120,128,.32); position: relative; flex: none; cursor: pointer; transition: background .2s; margin: 0; }
+.interruptor::after { content: ""; position: absolute; top: 2px; left: 2px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.25); transition: transform .2s; }
+.interruptor:checked { background: var(--acento); }
+.interruptor:checked::after { transform: translateX(18px); }
+input[type=range] { width: 100%; accent-color: var(--acento); }
+select { font: inherit; color: var(--sec); background: none; border: 0; text-align: right; cursor: pointer; }
+
+/* cabeçalho de bateria */
+.bateria { display: flex; align-items: center; gap: 16px; padding: 14px; background: var(--cartao); border-radius: var(--raio); margin-top: 8px; }
+.anel { width: 64px; height: 64px; flex: none; }
+.anel svg { width: 64px; height: 64px; stroke-width: 6; transform: rotate(-90deg); }
+.anel .fundo-anel { stroke: rgba(127,127,127,.22); }
+.anel .frente { stroke: var(--acento); transition: stroke-dashoffset .6s; }
+.pct { font-size: 30px; font-weight: 650; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.pct small { font-size: 15px; color: var(--sec); font-weight: 500; }
+.det { color: var(--sec); font-size: 12.5px; margin-top: 2px; }
+
+.botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.botao-acao { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px; border-radius: var(--raio); border: 0;
+  background: var(--cartao); text-align: left; min-height: 74px; transition: background .15s; }
+.botao-acao svg { color: var(--acento); }
+.botao-acao span { font-weight: 600; font-size: 13px; }
+.botao-acao small { color: var(--sec); font-size: 11.5px; margin-top: -8px; }
+.botao-acao.ligado { background: color-mix(in srgb, var(--acento) 22%, transparent); }
+.botao-acao.confirmar span { color: var(--perigo); }
+
+.pesquisa { width: 100%; padding: 9px 12px; border-radius: 10px; border: 0; background: var(--cartao); color: var(--texto); font: inherit; outline: none; margin-bottom: 8px; }
+.apps { max-height: 300px; overflow-y: auto; }
+
+/* ---------- palco (o ecrã do Mac) ---------- */
+#palco { position: relative; overflow: hidden; outline: none; display: grid; place-items: center; background: #000; min-width: 0; }
+#ecra { display: block; user-select: none; -webkit-user-drag: none; border-radius: 10px; box-shadow: 0 0 0 1px rgba(255,255,255,.06), var(--sombra);
+  background: #0b0b0c; cursor: default; image-rendering: auto; }
+#ecra:not([src]) { visibility: hidden; }
+.botao-flutuante { position: fixed; top: 14px; left: 14px; z-index: 20; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+  border: 1px solid var(--linha); background: var(--vidro); backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6); color: var(--texto); }
+.botao-flutuante:hover { background: rgba(60,60,64,.8); }
+.pilula { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); z-index: 4; display: flex; align-items: center; gap: 8px; padding: 6px 12px;
+  border-radius: 999px; background: var(--vidro); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--linha);
+  font-size: 12.5px; color: var(--sec); transition: opacity .4s; }
+.pilula .ponto { width: 7px; height: 7px; border-radius: 50%; background: #ff9f0a; }
+.pilula.ligado .ponto { background: var(--acento); }
+#palco:hover .pilula.ligado, .pilula.ligado.calma { opacity: 0; }
+#palco:hover .pilula.ligado:hover { opacity: 1; }
+.teclado-ativo { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 4; font-size: 12px; color: var(--sec);
+  padding: 5px 11px; border-radius: 999px; background: var(--vidro); border: 1px solid var(--linha); opacity: 0; transition: opacity .3s; pointer-events: none; }
+#palco:focus .teclado-ativo { opacity: 1; animation: some 2.4s 1.2s forwards; }
+@keyframes some { to { opacity: 0; } }
+.aviso-ecra { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 40px; color: var(--sec); line-height: 1.6; z-index: 3; }
+.aviso-ecra strong { display: block; color: var(--texto); font-size: 17px; margin-bottom: 6px; }
+.aviso-ecra .roda { width: 28px; height: 28px; border-radius: 50%; border: 3px solid rgba(127,127,127,.3); border-top-color: var(--acento); animation: roda 1s linear infinite; margin: 0 auto 14px; }
+@keyframes roda { to { transform: rotate(360deg); } }
+
+[dir="rtl"] .topo-menu { padding: 16px 70px 10px 14px; }
+[dir="rtl"] .botao-flutuante { left: auto; right: 14px; }
+[dir="rtl"] #menu { border-right: 0; border-left: 1px solid var(--linha); }
+@media (max-width: 720px) { :root { --menu: 300px; } #app.menu-aberto { grid-template-columns: var(--menu) 0; } }
+@media (prefers-reduced-motion: reduce) { #app, .anel .frente { transition: none; } }
