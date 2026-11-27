@@ -29,8 +29,11 @@ async function arrancar() {
     history.replaceState(null, "", location.pathname);
     if (c) { mostrarApp(); const r = await ligacao.emparelhar(c); if (!r.ok) mostrarEmparelhar(t("emp.erro.recusado")); return; }
   }
-  if (await macGuardado()) { mostrarApp(); ligacao.ligar(); } else mostrarEmparelhar();
+  if (await macGuardado()) { mostrarApp(); ligacao.ligar().catch(falhou); } else mostrarEmparelhar();
 }
+// Nada pode ficar preso em silêncio: um erro inesperado volta ao ecrã de ligar, com o motivo.
+function falhou(e) { console.error(e); mostrarEmparelhar(t("emp.erro.cofre") + (e?.message ? ` (${e.name || ""}: ${e.message})` : "")); }
+window.addEventListener("unhandledrejection", (ev) => falhou(ev.reason));
 
 function mostrarEmparelhar(erro) {
   $("#app").hidden = true; $("#emparelhar").hidden = false;
@@ -56,7 +59,7 @@ async function esperarIphone() {
     let c = null;
     try { c = await conviteDoCodigo(codigo); } catch { continue; }
     $("#erroEmp").textContent = t("emp.a.ligar");
-    const r = await ligacao.emparelhar(c);
+    let r; try { r = await ligacao.emparelhar(c); } catch (e) { falhou(e); return; }
     if (r.ok) { esperaAtiva++; mostrarApp(); return; }
     $("#erroEmp").textContent = t("emp.erro.recusado"); codigo = novo(); criado = Date.now(); mostrar();
   }
