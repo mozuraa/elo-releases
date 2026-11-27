@@ -31,8 +31,8 @@
   <meta property="og:image" content="https://elo-remote.pages.dev/assets/img/elo-256.png">
   <link rel="icon" href="/assets/img/favicon-64.png" type="image/png">
   <link rel="apple-touch-icon" href="/assets/img/elo-256.png">
-  <link rel="stylesheet" href="/assets/css/elo.css?v=9">
-  <script src="/assets/js/elo.js?v=9" defer></script>
+  <link rel="stylesheet" href="/assets/css/elo.css?v=10">
+  <script src="/assets/js/elo.js?v=10" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Elo","operatingSystem":"macOS 14+","applicationCategory":"UtilitiesApplication","url":"https://elo-remote.pages.dev/es/","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
 </head>
 <body>
@@ -41,7 +41,8 @@
 
   <header class="barra">
     <a class="marca" href="/es/" aria-label="Elo — inicio"><img src="/assets/img/favicon-64.png" alt="" width="28" height="28"><span>Elo</span></a>
-    <nav class="barra__nav" aria-label="Principal">
+    <button class="barra__menu" type="button" aria-expanded="false" aria-controls="nav-principal" aria-label="Principal" data-menu><span></span><span></span></button>
+    <nav class="barra__nav" id="nav-principal" aria-label="Principal">
       <a href="/es/#mochila">Modo mochila</a>
       <a href="/es/ajuda/">Ayuda</a>
       <a href="/es/#precos">Precios</a>

@@ -40,7 +40,26 @@ main, .barra, .rodape { position: relative; z-index: 1; }
 .barra__nav { display: flex; gap: 4px; margin-inline-start: auto; }
 .barra__nav a { text-decoration: none; color: var(--suave); font-size: 15px; padding: 6px 12px; border-radius: 999px; transition: color .15s, background .15s; }
 .barra__nav a:hover { color: var(--texto); background: color-mix(in srgb, var(--linha) 70%, transparent); }
-@media (max-width: 640px) { .barra__nav { display: none; } .barra .botao { margin-inline-start: auto; } }
+.barra__menu { display: none; }
+@media (max-width: 640px) {
+  .barra { gap: 8px; }
+  .barra .botao { margin-inline-start: auto; }
+  /* Botão de menu (44 pt) com duas linhas que se cruzam ao abrir */
+  .barra__menu { display: grid; place-content: center; gap: 5px; order: 3; width: 44px; height: 44px; border: 0; border-radius: 50%;
+    background: transparent; color: var(--texto); cursor: pointer; transition: background .15s; }
+  .barra__menu:active { background: color-mix(in srgb, var(--linha) 70%, transparent); }
+  .barra__menu span { display: block; width: 18px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .25s var(--ease-out); }
+  .barra.aberta .barra__menu span:first-child { transform: translateY(3.5px) rotate(45deg); }
+  .barra.aberta .barra__menu span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+  /* O menu desce da barra, com o mesmo vidro */
+  .barra__nav { position: absolute; top: calc(100% + 8px); inset-inline: 0; display: grid; gap: 2px; padding: 8px; margin: 0; border-radius: 24px;
+    background: color-mix(in srgb, var(--superficie) 88%, transparent); backdrop-filter: blur(20px) saturate(1.7); -webkit-backdrop-filter: blur(20px) saturate(1.7);
+    border: 1px solid color-mix(in srgb, var(--linha) 80%, transparent); box-shadow: 0 18px 40px rgb(0 0 0 / .18);
+    opacity: 0; transform: translateY(-6px) scale(.98); transform-origin: top right; pointer-events: none; visibility: hidden;
+    transition: opacity .18s var(--ease-out), transform .22s var(--ease-out), visibility 0s .22s; }
+  .barra.aberta .barra__nav { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition: opacity .18s var(--ease-out), transform .22s var(--ease-out); }
+  .barra__nav a { font-size: 17px; color: var(--texto); padding: 13px 14px; border-radius: 16px; }
+}
 
 /* Botões (com efeito íman no JS) */
 .botao { display: inline-flex; align-items: center; gap: 9px; justify-content: center; min-height: 48px; padding: 0 26px; border-radius: 999px;
@@ -55,13 +74,15 @@ main, .barra, .rodape { position: relative; z-index: 1; }
 .botao--desligado { opacity: .5; pointer-events: none; }
 
 /* 1. Palco: anel gigante interativo */
-.palco { min-height: 100svh; display: grid; place-items: center; position: relative; padding: 110px 20px 40px; overflow: clip; isolation: isolate; }
+.palco { --anel: min(62vmin, 620px); min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  position: relative; padding: 100px 20px 36px; overflow: clip; isolation: isolate; }
+.palco__nucleo { position: relative; width: var(--anel); aspect-ratio: 1; container-type: inline-size; flex: none; }
 .grelha-pontos { position: absolute; inset: -10%; z-index: -1; opacity: .55;
   background-image: radial-gradient(color-mix(in srgb, var(--texto) 16%, transparent) 1px, transparent 1.4px); background-size: 26px 26px;
   mask-image: radial-gradient(ellipse 60% 55% at 50% 50%, #000 30%, transparent 75%);
   transform: translate3d(calc((var(--px, 0)) * -14px), calc((var(--py, 0)) * -14px), 0); transition: transform .6s var(--ease-out); }
-.palco__anel { position: absolute; width: min(80vmin, 720px); aspect-ratio: 1; top: 47%; left: 50%;
-  transform: translate(-50%, -50%) perspective(1200px) rotateX(calc(var(--py, 0) * 6deg)) rotateY(calc(var(--px, 0) * -6deg));
+.palco__anel { position: absolute; inset: 0;
+  transform: perspective(1200px) rotateX(calc(var(--py, 0) * 6deg)) rotateY(calc(var(--px, 0) * -6deg));
   transition: transform .5s var(--ease-out); touch-action: none; }
 .palco__anel svg { width: 100%; height: 100%; overflow: visible; }
 .anel-trilho { fill: none; stroke: color-mix(in srgb, var(--texto) 7%, transparent); stroke-width: 44; }
@@ -76,21 +97,22 @@ main, .barra, .rodape { position: relative; z-index: 1; }
 .anel-input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: grab; }
 .anel-input:focus-visible + * { outline: none; }
 .palco__anel:has(.anel-input:focus-visible) .anel-ponto__dot { stroke: var(--texto); }
-.palco__texto { text-align: center; pointer-events: none; z-index: 2; width: min(58vmin, 520px); margin-top: -6vh; }
-.eyebrow { display: inline-flex; gap: 8px; align-items: center; margin: 0 0 10px; white-space: nowrap; font-size: 14px; color: var(--suave); letter-spacing: .02em; }
+.palco__texto { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; pointer-events: none; z-index: 2; }
+.eyebrow { display: inline-flex; gap: 8px; align-items: center; margin: 0; font-size: 14px; color: var(--suave); letter-spacing: .01em; text-align: center; }
 .led { width: 8px; height: 8px; border-radius: 50%; background: var(--verde); box-shadow: 0 0 0 0 var(--verde); animation: led 2s infinite; }
 @keyframes led { 0% { box-shadow: 0 0 0 0 var(--brilho) } 70% { box-shadow: 0 0 0 10px transparent } 100% { box-shadow: 0 0 0 0 transparent } }
-h1 { margin: 0; font-family: var(--letra-titulo); font-weight: 700; letter-spacing: -.035em; line-height: .98; display: grid; justify-items: center; }
-.h1-linha { font-size: clamp(20px, 3.6vmin, 40px); color: var(--suave); white-space: nowrap; }
-.h1-linha--num { font-size: clamp(88px, 18vmin, 190px); color: var(--texto); line-height: .9; font-variant-numeric: tabular-nums; display: flex; align-items: baseline; }
+h1 { margin: 0; font-family: var(--letra-titulo); font-weight: 700; line-height: 1; display: grid; justify-items: center; }
+/* Tamanhos relativos ao anel (cqi): o texto cabe sempre dentro do círculo */
+.h1-linha { font-size: 6.4cqi; color: var(--suave); white-space: nowrap; letter-spacing: -.01em; }
+.h1-linha--num { font-size: 30cqi; color: var(--texto); line-height: .92; letter-spacing: -.04em; font-variant-numeric: tabular-nums; display: flex; align-items: baseline; }
 .h1-linha--num .pct { font-size: .34em; color: var(--suave); margin-inline-start: .04em; }
 .h1-linha--num .num { display: inline-block; transition: transform .2s var(--ease-out); }
 .h1-linha--num .num.bump { transform: translateY(-4px) scale(1.03); }
 .h1-linha--fim { color: var(--texto); }
-.palco__dica { margin: 16px auto 0; font-size: 14px; color: var(--suave); max-width: 30ch; }
+.palco__dica { margin: 0; font-size: 14px; color: var(--suave); max-width: 34ch; text-align: center; }
 .dica-toque { display: none; }
 @media (hover: none) { .dica-rato { display: none; } .dica-toque { display: inline; } }
-.palco__acoes { position: absolute; bottom: 34px; left: 0; right: 0; display: grid; justify-items: center; gap: 10px; z-index: 3; }
+.palco__acoes { display: grid; justify-items: center; gap: 10px; z-index: 3; margin-top: 6px; text-align: center; }
 .palco__versao { font-size: 13px; color: var(--suave); }
 
 /* 2. Manifesto: palavras acendem com o scroll */
@@ -121,10 +143,10 @@ h1 { margin: 0; font-family: var(--letra-titulo); font-weight: 700; letter-spaci
 .chip b { color: var(--verde); font-weight: 900; }
 .chip.on { opacity: 1; transform: none; }
 .mochila__legendas { position: relative; min-height: 220px; }
-.legenda { position: absolute; inset: 0; margin: 0; font-size: clamp(19px, 2vw, 23px); color: var(--suave); opacity: 0; transform: translateY(24px);
-  transition: opacity .4s, transform .6s var(--ease-out); }
+.legenda { position: absolute; inset: 0; margin: 0; font-size: clamp(19px, 2vw, 23px); color: var(--suave); opacity: 0; transform: translateY(16px);
+  transition: opacity .15s var(--ease-out), transform .15s var(--ease-out); }
 .legenda strong { display: block; color: var(--texto); font: 700 clamp(34px, 4.6vw, 60px)/1.02 var(--letra-titulo); letter-spacing: -.03em; margin-bottom: 14px; }
-.legenda.on { opacity: 1; transform: none; }
+.legenda.on { opacity: 1; transform: none; transition: opacity .35s var(--ease-out) .12s, transform .5s var(--ease-out) .12s; }
 
 /* 4. Bento */
 .tudo, .leque, .precos, .perguntas { padding: 16vh 20px; }
@@ -214,14 +236,39 @@ h1 { margin: 0; font-family: var(--letra-titulo); font-weight: 700; letter-spaci
 [data-revelar].visto { opacity: 1; transform: none; }
 .cartao[data-revelar].visto, .preco[data-revelar].visto { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
 
+/* Telemóvel */
 @media (max-width: 600px) {
-  .palco__anel { width: 96vw; top: 44%; }
-  .palco__texto { width: 72vw; margin-top: -10vh; }
-  .eyebrow { font-size: 11.5px; white-space: normal; justify-content: center; }
-  .h1-linha { font-size: 17px; }
-  .h1-linha--num { font-size: 26vw; }
+  body { font-size: 16px; }
+  .palco { --anel: min(86vw, 52svh); gap: 14px; padding: 92px 16px 28px; }
+  .eyebrow { font-size: 12.5px; }
   .palco__dica { font-size: 13px; }
-  .palco__acoes { padding: 0 20px; text-align: center; }
+  .botao { min-height: 50px; }
+  .manifesto { padding: 12vh 20px; }
+  .manifesto__texto, .titulo-secao, .legenda strong { letter-spacing: -.02em; }
+  .titulo-secao { margin-bottom: 36px; }
+  .tudo, .leque, .precos, .perguntas { padding: 11vh 16px; }
+  /* Mochila: a cena em cima, as etiquetas por baixo dela, o texto no fim */
+  .mochila { height: 280vh; }
+  .mochila__fixo { grid-template-rows: auto auto; align-content: center; gap: 28px; padding: 84px 20px 32px; }
+  .hud { position: static; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
+  .chip { font-size: 13px; }
+  .mochila__legendas { min-height: 190px; }
+  .legenda { font-size: 17px; }
+  .cartao { padding: 22px; border-radius: 22px; }
+  .cartao h3 { font-size: 20px; }
+  .leque__palco { height: 74vw; }
+  .leque__img { width: 70%; }
+  .preco { padding: 26px; }
+  .fim { min-height: 56vh; }
+  .rodape { padding: 26px 20px 36px; }
+}
+/* Sem rato (telemóvel/tablet): as mini-animações dos cartões correm quando aparecem, em vez de no hover */
+@media (hover: none) {
+  .cartao.visto .modo--manter i { animation: encher 1.6s var(--ease-out); }
+  .cartao.visto .trackpad i { animation: toque 1.6s var(--ease-out) infinite; }
+  .cartao.visto .seta-update b { animation: seta .8s var(--ease-io) infinite alternate; }
+  .botao:active { transform: scale(.96); }
+}
 }
 
 /* Páginas interiores (ajuda, privacidade, termos) */

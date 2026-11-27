@@ -179,11 +179,25 @@
     if (!calmo) setInterval(() => { if (!document.hidden) trocar(); }, 1800);
   }
 
+  // ── Menu do telemóvel ──────────────────────────────────────
+  const barra = document.querySelector('.barra'), botaoMenu = document.querySelector('[data-menu]');
+  if (barra && botaoMenu) {
+    const abrir = on => { barra.classList.toggle('aberta', on); botaoMenu.setAttribute('aria-expanded', String(on)); };
+    botaoMenu.addEventListener('click', e => { e.stopPropagation(); abrir(!barra.classList.contains('aberta')); });
+    barra.querySelectorAll('.barra__nav a').forEach(a => a.addEventListener('click', () => abrir(false)));
+    document.addEventListener('click', e => { if (!barra.contains(e.target)) abrir(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && barra.classList.contains('aberta')) { abrir(false); botaoMenu.focus(); } });
+    addEventListener('scroll', () => { if (barra.classList.contains('aberta')) abrir(false); }, { passive: true });
+  }
+
   // ── Versão mais recente e língua ───────────────────────────
   fetch('/versao.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(v => {
     if (!v) return;
     document.querySelectorAll('[data-descarregar]').forEach(a => { if (v.dmg) a.href = v.dmg; });
     document.querySelectorAll('[data-versao]').forEach(e => { e.textContent = v.versao; });
+    // Cartão "sempre na última versão": a versão anterior → a atual
+    const [ma, mi] = String(v.versao).split('.').map(Number);
+    document.querySelectorAll('[data-versao-antes]').forEach(e => { e.textContent = `${ma}.${Math.max(0, mi - 1)}`; });
   }).catch(() => {});
   const sel = document.querySelector('[data-linguas]');
   if (sel) sel.addEventListener('change', () => { try { localStorage.setItem('elo-lingua', sel.value); } catch {} location.href = '/' + sel.value + '/'; });
