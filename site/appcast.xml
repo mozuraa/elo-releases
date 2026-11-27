@@ -4,11 +4,11 @@
         <title>Elo</title>
         <item>
             <title>0.1.1</title>
-            <pubDate>Fri, 27 Nov 2026 02:09:18 +0000</pubDate>
+            <pubDate>Fri, 27 Nov 2026 02:14:01 +0000</pubDate>
             <sparkle:version>2</sparkle:version>
             <sparkle:shortVersionString>0.1.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://elo-remote.pages.dev/downloads/Elo-0.1.1.zip" length="4599564" type="application/octet-stream" sparkle:edSignature="59vsVqSvRO4ZLnV9m4X1MePhWwbs5RLJydaBidWN1V5H95+/m+V9TNmmyPJF1Wd6Ia9pm8Yg6ogjAFQzKsjWAg=="/>
+            <enclosure url="https://github.com/mozuraa/elo-releases/releases/download/v0.1.1/Elo-0.1.1.zip" length="4599564" type="application/octet-stream" sparkle:edSignature="59vsVqSvRO4ZLnV9m4X1MePhWwbs5RLJydaBidWN1V5H95+/m+V9TNmmyPJF1Wd6Ia9pm8Yg6ogjAFQzKsjWAg=="/>
         </item>
     </channel>
 </rss>
