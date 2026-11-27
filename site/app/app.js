@@ -19,6 +19,7 @@ let apps = null, filtroApps = "";
 const pref = {
   get modo() { return localStorage.getItem("elo.modo") || "simples"; }, set modo(v) { localStorage.setItem("elo.modo", v); },
   get fixo() { return localStorage.getItem("elo.fixo") === "1"; }, set fixo(v) { localStorage.setItem("elo.fixo", v ? "1" : "0"); },
+  get qualidade() { return localStorage.getItem("elo.qualidade") || "auto"; }, set qualidade(v) { localStorage.setItem("elo.qualidade", v); },
 };
 
 // ---------- arranque ----------
@@ -94,7 +95,7 @@ ligacao.addEventListener("estado", (e) => {
   $("#pilulaTexto").textContent = s === "ligado" ? (nome || estado?.nome || "Mac") : t(s === "a-ligar" ? "estado.a.ligar" : "estado.desligado");
   if (s === "ligado") {
     if (nome) $("#nomeMac").textContent = nome;
-    ligacao.enviar(A.ecra(E.iniciar()));
+    imagemPedida = false; comecarImagem();
     clearTimeout(p.calma); p.classList.remove("calma"); p.calma = setTimeout(() => p.classList.add("calma"), 2500);
   } else if (s === "recusado") {
     if (motivo === "esquecido" || motivo === "desconhecido") { esquecerMac(); mostrarEmparelhar(t("estado.esquecido")); }
@@ -103,30 +104,110 @@ ligacao.addEventListener("estado", (e) => {
 
 ligacao.addEventListener("resposta", (e) => {
   const r = e.detail;
-  if (r.estado) { estado = r.estado; $("#nomeMac").textContent = estado.nome; atualizarMenu(); }
+  if (r.estado) { estado = r.estado; $("#nomeMac").textContent = estado.nome; atualizarMenu(); if (!imagemPedida && ligacao.estado === "ligado") comecarImagem(); }
   if (r.apps) { apps = r.apps; desenharApps(); }
   if (r.ecraMac) mostrarImagem(r.ecraMac);
+  if (r.video) mostrarVideo(r.video);
 });
 
 // ---------- o ecrã do Mac ----------
+// Vídeo H.264 (descodificado pelo hardware deste computador, via WebCodecs) quando o navegador o suporta;
+// senão, imagens JPEG. Cada imagem mostrada é confirmada ao Mac, que nunca deixa acumular atraso na rede.
 const img = $("#ecra");
-let urlAtual = null;
+const ctx = img.getContext("2d", { alpha: false, desynchronized: true });
+const temImagem = () => img.classList.contains("com-imagem");
+let formato = "VideoDecoder" in window ? "video" : "jpeg";
+let decoder = null, configAtual = "";
+const confirmarImagem = (n) => ligacao.enviarSo(A.ecra(E.recebi(n)));
+// Macs com Elo anterior a 0.3.0 não conhecem "comecar": usam o pedido antigo (JPEG).
+const versaoMin = (v, min) => { const a = String(v || "0").split(".").map(Number), b = min.split(".").map(Number); for (let i = 0; i < 3; i++) { if ((a[i] || 0) !== b[i]) return (a[i] || 0) > b[i]; } return true; };
+let imagemPedida = false;
+function comecarImagem() {
+  if (!estado) return;                                        // espera pelo primeiro estado (traz a versão do Elo no Mac)
+  imagemPedida = true;
+  if (versaoMin(estado.versao, "0.3.0")) ligacao.enviar(A.ecra(E.comecar(formato, pref.qualidade)));
+  else ligacao.enviar(A.ecra(E.iniciar()));
+}
+
+// Medidor (no menu): formato, imagens por segundo e dados por segundo.
+const medida = { imagens: 0, bytes: 0, fps: 0, kbs: 0, formatoVisto: "", atrasos: [], atraso: null };
+const tempos = new Map();     // contador → hora de captura no Mac
+setInterval(() => {
+  medida.fps = medida.imagens; medida.kbs = Math.round(medida.bytes / 1024); medida.imagens = 0; medida.bytes = 0;
+  const el = document.getElementById("medidor");
+  if (medida.atrasos.length) { const a = medida.atrasos.sort((x, y) => x - y); medida.atraso = a[Math.floor(a.length / 2)]; medida.atrasos = []; }
+  const ms = medida.atraso != null && medida.atraso >= 0 && medida.atraso < 5000 ? ` · ${Math.round(medida.atraso)} ms` : "";
+  if (el) el.textContent = medida.formatoVisto ? `${medida.formatoVisto} · ${medida.fps} ${t("q.ips")} · ${medida.kbs} KB/s${ms}` : "—";
+}, 1000);
+
+function desenhar(fonte, w, h) {
+  medida.imagens++;
+  if (img.width !== w || img.height !== h) { img.width = w; img.height = h; ajustar(); }
+  ctx.drawImage(fonte, 0, 0, w, h);
+  if (!temImagem()) { img.classList.add("com-imagem"); ajustar(); }
+}
+
 function mostrarImagem(m) {
   ecraInfo = { largura: m.largura, altura: m.altura, erro: m.erro, toques: m.toques };
   if (m.erro === "gravacao") { avisoEcra("gravacao"); return; }
   if (!m.imagem) return;
+  medida.bytes += m.imagem.length * 0.75; medida.formatoVisto = "JPEG " + m.largura + "×" + m.altura;
   const bin = atob(m.imagem), u8 = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
-  const url = URL.createObjectURL(new Blob([u8], { type: "image/jpeg" }));
-  img.onload = () => { if (urlAtual && urlAtual !== url) URL.revokeObjectURL(urlAtual); urlAtual = url; ajustar(); };
-  img.src = url;
-  avisoEcra(m.toques === false ? "acess" : null);
+  createImageBitmap(new Blob([u8], { type: "image/jpeg" })).then((bmp) => {
+    desenhar(bmp, bmp.width, bmp.height); bmp.close(); confirmarImagem(m.contador);
+    avisoEcra(m.toques === false ? "acess" : null);
+  }).catch(() => confirmarImagem(m.contador));
+}
+
+async function prepararDecoder(cfg) {
+  const chave = cfg.join(",");
+  if (decoder && chave === configAtual && decoder.state === "configured") return true;
+  const h = (n) => n.toString(16).padStart(2, "0");
+  const config = { codec: `avc1.${h(cfg[1])}${h(cfg[2])}${h(cfg[3])}`, description: cfg, optimizeForLatency: true, hardwareAcceleration: "prefer-hardware" };
+  try {
+    const sup = await VideoDecoder.isConfigSupported(config);
+    if (!sup.supported) { delete config.hardwareAcceleration; if (!(await VideoDecoder.isConfigSupported(config)).supported) throw new Error("h264"); }
+  } catch {
+    formato = "jpeg"; comecarImagem(); return false;                  // sem H.264 neste navegador → JPEG
+  }
+  try { decoder?.close(); } catch {}
+  decoder = new VideoDecoder({
+    output: (frame) => {
+      const n = frame.timestamp; desenhar(frame, frame.displayWidth, frame.displayHeight); frame.close(); confirmarImagem(n);
+      const t0 = tempos.get(n); if (t0) { medida.atrasos.push(Date.now() - t0); tempos.delete(n); }
+      if (tempos.size > 100) tempos.clear();
+    },
+    error: () => { decoder = null; configAtual = ""; comecarImagem(); },   // pede outra imagem-chave
+  });
+  decoder.configure(config); configAtual = chave;
+  return true;
+}
+
+let filaVideo = Promise.resolve();
+function mostrarVideo(v) {
+  ecraInfo = { largura: v.largura, altura: v.altura, toques: v.toques };
+  medida.bytes += v.dados.length * 0.75; medida.formatoVisto = "H.264 " + v.largura + "×" + v.altura;
+  filaVideo = filaVideo.then(async () => {
+    const bin = atob(v.dados), dados = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) dados[i] = bin.charCodeAt(i);
+    if (v.config) {
+      const c = atob(v.config), cfg = new Uint8Array(c.length);
+      for (let i = 0; i < c.length; i++) cfg[i] = c.charCodeAt(i);
+      if (!(await prepararDecoder(cfg))) return;
+    }
+    if (!decoder || decoder.state !== "configured") { confirmarImagem(v.contador); return; }
+    if (!v.chave && decoder.decodeQueueSize > 3) { confirmarImagem(v.contador); return; }
+    if (v.tempo) tempos.set(v.contador, v.tempo);
+    decoder.decode(new EncodedVideoChunk({ type: v.chave ? "key" : "delta", timestamp: v.contador, data: dados }));
+    avisoEcra(v.toques === false ? "acess" : null);
+  }).catch(() => {});
 }
 
 /// A imagem ocupa o maior tamanho possível no palco, sem cortar (muda quando o menu abre ou fecha).
 function ajustar() {
   const palco = $("#palco").getBoundingClientRect();
-  const w = img.naturalWidth || ecraInfo?.largura || 16, h = img.naturalHeight || ecraInfo?.altura || 10;
+  const w = img.width || 16, h = img.height || 10;
   const margem = 16, cima = 64;
   const s = Math.min((palco.width - margem * 2) / w, (palco.height - cima - margem) / h);
   img.style.width = Math.max(0, Math.floor(w * s)) + "px";
@@ -139,7 +220,7 @@ function avisoEcra(tipo) {
   const a = $("#avisoEcra");
   img.title = tipo === "acess" ? t("ecra.acess") : "";
   if (!tipo || tipo === "acess") { a.hidden = true; return; }
-  if (tipo === "a-ligar" && img.getAttribute("src")) return;
+  if (tipo === "a-ligar" && temImagem()) return;
   const html = {
     "a-ligar": `<div><div class="roda"></div>${t("ecra.a.ligar")}</div>`,
     desligado: `<div><strong>${t("ecra.sem.ligacao.t")}</strong>${t("ecra.sem.ligacao")}</div>`,
@@ -153,7 +234,7 @@ function coords(ev) {
   const r = img.getBoundingClientRect();
   return [Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width)), Math.min(1, Math.max(0, (ev.clientY - r.top) / r.height))];
 }
-const enviarEcra = (e) => ligacao.enviar(A.ecra(e));
+const enviarEcra = (e) => ligacao.enviarSo(A.ecra(e));
 
 let premido = null, arrastar = false, ultimoMover = 0, moverPendente = null;
 img.addEventListener("mousedown", (ev) => {
@@ -162,7 +243,7 @@ img.addEventListener("mousedown", (ev) => {
   premido = { x: ev.clientX, y: ev.clientY, c: coords(ev) }; arrastar = false;
 });
 window.addEventListener("mousemove", (ev) => {
-  if (!img.getAttribute("src")) return;
+  if (!temImagem()) return;
   const dentro = ev.target === img;
   if (premido && !arrastar && Math.hypot(ev.clientX - premido.x, ev.clientY - premido.y) > 4) {
     arrastar = true; enviarEcra(E.premir(...premido.c));
@@ -275,6 +356,13 @@ function desenharMenu() {
         <button class="botao-acao" id="bPoupanca">${svg("folha")}<span>${t("a.poupanca")}</span><small id="sPoupanca"></small></button>
       </div>
     </section>
+    <section class="grupo"><h2>${t("g.imagem")}</h2><div class="lista">
+      <div class="linha"><span class="rotulo">${t("q.qualidade")}</span>
+        <div class="segmentado" id="segQualidade">
+          ${["auto", "nitida", "rapida"].map((q) => `<button data-q="${q}" class="${pref.qualidade === q ? "ativo" : ""}">${t("q." + q)}</button>`).join("")}
+        </div></div>
+      <div class="linha"><span class="rotulo"><small id="medidor">—</small></span></div>
+    </div></section>
     <section class="grupo"><h2>${t("g.som")}</h2><div class="lista">
       <div class="linha"><button class="icone" id="bSom" title="${t("s.silenciar")}">${svg("som")}</button><input type="range" id="rVolume" min="0" max="1" step="0.02" aria-label="${t("s.volume")}"></div>
       <div class="linha"><span class="ic">${svg("sol")}</span><input type="range" id="rBrilho" min="0" max="1" step="0.02" aria-label="${t("s.brilho")}"></div>
@@ -283,6 +371,13 @@ function desenharMenu() {
       <button class="botao-acao" data-tecla="espaco" data-mods="cmd">${svg("procurar")}<span>${t("t.spotlight")}</span></button>
       <button class="botao-acao" data-tecla="tab" data-mods="cmd">${svg("app")}<span>${t("t.apps")}</span></button>
     </div></section>
+    <section class="grupo"><h2>${t("g.link")}</h2>
+      <form id="formLink" class="linha-link" autocomplete="off">
+        <input class="pesquisa" id="campoLink" type="text" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="${t("l.placeholder")}">
+        <button class="primario" type="submit">${t("l.abrir")}</button>
+      </form>
+      <p class="nota-link" id="notaLink">${t("l.nota")}</p>
+    </section>
     <section class="grupo"><h2>${t("g.apps")}</h2>
       <input class="pesquisa" id="pApps" placeholder="${t("apps.procurar")}" value="${esc(filtroApps)}">
       <div class="lista apps" id="listaApps"><div class="linha"><span class="rotulo" style="color:var(--sec)">${t("apps.carregar")}</span></div></div>
@@ -363,6 +458,18 @@ function ligarMenu() {
   $("#rBrilho").oninput = (e) => { clearTimeout(rb); rb = setTimeout(() => ligacao.enviar(A.brilho(+e.target.value)), 120); };
   for (const b of c.querySelectorAll("[data-tecla]")) b.onclick = () => { enviarEcra(E.tecla(b.dataset.tecla, b.dataset.mods.split(","))); $("#palco").focus(); };
   $("#pApps").oninput = (e) => { filtroApps = e.target.value; desenharApps(); };
+  $("#formLink").onsubmit = async (e) => {
+    e.preventDefault();
+    const campo = $("#campoLink"), url = campo.value.trim(); if (!url) return;
+    const r = await ligacao.enviar(A.abrirLink(url));
+    $("#notaLink").textContent = r && r.ok ? t("l.aberto") : t("l.erro");
+    if (r && r.ok) { campo.value = ""; if (!pref.fixo) aplicarMenu(false); $("#palco").focus(); }
+  };
+  for (const b of c.querySelectorAll("[data-q]")) b.onclick = () => {
+    pref.qualidade = b.dataset.q;
+    for (const o of c.querySelectorAll("[data-q]")) o.classList.toggle("ativo", o === b);
+    comecarImagem();
+  };
   for (const el of c.querySelectorAll("[data-def]")) {
     const k = el.dataset.def;
     el.addEventListener(el.type === "range" ? "input" : "change", () => {
@@ -409,7 +516,7 @@ function desenharApps() {
 // Ao voltar a esta página, retoma a imagem; ao sair, pára-a (poupa a bateria do Mac).
 document.addEventListener("visibilitychange", () => {
   if (ligacao.estado !== "ligado") return;
-  ligacao.enviar(A.ecra(document.hidden ? E.parar() : E.iniciar()));
+  if (document.hidden) ligacao.enviar(A.ecra(E.parar())); else comecarImagem();
 });
 window.addEventListener("pagehide", () => { if (ligacao.estado === "ligado") ligacao.enviar(A.ecra(E.parar())); });
 
@@ -424,5 +531,5 @@ if (location.hostname === "localhost" && location.hash === "#demo") {
   apps = ["Calculator", "Calendar", "Notes", "Safari", "Xcode"].map((n) => ({ nome: n, caminho: "/Applications/" + n + ".app" }));
   $("#nomeMac").textContent = estado.nome; desenharMenu();
   $("#pilula").classList.add("ligado"); $("#pilulaTexto").textContent = estado.nome;
-  img.onload = () => { avisoEcra(null); ajustar(); }; img.src = "/assets/img/mochila-pt-escuro.jpg";
+  const demo = new Image(); demo.onload = () => { desenhar(demo, demo.naturalWidth, demo.naturalHeight); avisoEcra(null); }; demo.src = "/assets/img/mochila-pt-escuro.jpg";
 } else arrancar();

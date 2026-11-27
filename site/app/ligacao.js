@@ -2,8 +2,10 @@
 // mesmo olá, mesma prova do convite, mesmo canal cifrado. As chaves privadas ficam no IndexedDB, não exportáveis.
 import * as C from "./cripto.js";
 
-const BASE = "wss://elo-remote.pages.dev/v1/s/";
-const ENCONTRO = "https://elo-remote.pages.dev/v1/p/";
+// O próprio site (elo-remote.pages.dev ou uma pré-visualização *.elo-remote.pages.dev); em testes locais, o site publicado.
+const ORIGEM = /(^|\.)(login-)?elo-remote\.pages\.dev$/.test(location.hostname) ? location.host : "elo-remote.pages.dev";
+const BASE = `wss://${ORIGEM}/v1/s/`;
+const ENCONTRO = `https://${ORIGEM}/v1/p/`;
 
 // ---------- cofre (IndexedDB) ----------
 function bd() {
@@ -196,6 +198,12 @@ export class Ligacao extends EventTarget {
     return new Promise((ok) => { this.pendentes.set(id, ok); setTimeout(() => { if (this.pendentes.delete(id)) ok(null); }, 15000); });
   }
 
+  /// Envia sem esperar resposta (rato, teclado, confirmações de imagens: dezenas por segundo).
+  enviarSo(acao) {
+    if (!this.ws || !this.canal || this.ws.readyState !== 1) return;
+    this.ws.send(C.embrulhar(this.canal.cifrar({ id: this.proximoID++, acao })));
+  }
+
   fechar(silencioso) {
     this.parado = true; clearTimeout(this.relogio);
     if (this.ws) { const w = this.ws; this.ws = null; try { w.close(); } catch {} }
@@ -211,7 +219,7 @@ export const A = {
   estado: () => ({ estado: {} }),
   volume: (v) => um("volume", v), silenciar: (b) => um("silenciar", b), brilho: (v) => um("brilho", v),
   dormir: () => ({ dormir: {} }), bloquear: () => ({ bloquear: {} }), apagarEcra: () => ({ apagarEcra: {} }),
-  mochila: (b) => um("mochila", b), protegerBateria: (b) => um("protegerBateria", b),
+  mochila: (b) => um("mochila", b), protegerBateria: (b) => um("protegerBateria", b), abrirLink: (s) => um("abrirLink", s),
   definicoes: (d) => um("definicoes", d), poupanca: (b) => um("poupanca", b),
   ecra: (e) => um("ecra", e),
 };
@@ -221,4 +229,5 @@ export const E = {
   rolar: (dx, dy) => dois("rolar", dx, dy), texto: (s) => um("texto", s), tecla: (n, m) => dois("tecla", n, m),
   listarApps: () => ({ listarApps: {} }), abrirApp: (c) => um("abrirApp", c),
   mover: (x, y) => dois("mover", x, y), premir: (x, y) => dois("premir", x, y), largar: (x, y) => dois("largar", x, y),
+  comecar: (formato, qualidade) => dois("comecar", formato, qualidade), recebi: (n) => um("recebi", n),
 };
