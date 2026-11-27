@@ -17,24 +17,15 @@
   <div class="cartao-emp">
     <img src="/assets/img/elo-256.png" alt="" class="logo-emp" width="72" height="72">
     <h1 data-t="emp.titulo"></h1>
-    <div id="viaIphone">
-      <p class="sub-emp" data-t="emp.iphone"></p>
-      <div id="meuCodigo" class="meu-codigo" aria-live="polite">····-····</div>
-      <p class="espera"><span class="roda-peq"></span><span data-t="emp.espera"></span></p>
-      <button type="button" class="ligacao-texto" id="usarMac" data-t="emp.usar.mac"></button>
-    </div>
-    <div id="viaMac" hidden>
-    <ol class="passos">
-      <li data-t="emp.p1"></li>
-      <li data-t="emp.p2"></li>
-      <li data-t="emp.p3"></li>
-    </ol>
+    <p class="sub-emp" data-t="emp.iphone"></p>
     <form id="formCodigo" autocomplete="off">
       <input id="codigo" inputmode="text" maxlength="9" spellcheck="false" autocapitalize="characters" placeholder="XXXX-XXXX" aria-label="">
       <button type="submit" class="primario" data-t="emp.ligar"></button>
     </form>
-    <button type="button" class="ligacao-texto" id="usarIphone" data-t="emp.usar.iphone"></button>
-    </div>
+    <div class="ou"><span data-t="emp.ou"></span></div>
+    <p class="sub-emp pequeno" data-t="emp.computador"></p>
+    <div id="meuCodigo" class="meu-codigo" aria-live="polite">····-····</div>
+    <p class="espera"><span class="roda-peq"></span><span data-t="emp.espera"></span></p>
     <p id="erroEmp" class="erro" role="alert"></p>
     <p class="nota" data-t="emp.seguro"></p>
   </div>

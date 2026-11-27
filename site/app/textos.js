@@ -2,7 +2,9 @@
 export const TEXTOS = {
   pt: {
     "emp.titulo": "Liga este computador ao teu Mac",
-    "emp.iphone": "Na app Elo do iPhone, vai a Ajustes › Ligar um computador e escreve este código.",
+    "emp.iphone": "Na app Elo do iPhone, abre Ajustes › Abrir no navegador e escreve aqui o código que aparece.",
+    "emp.ou": "ou",
+    "emp.computador": "Escreve este código no iPhone, em Ajustes › Abrir no navegador:",
     "emp.espera": "À espera do iPhone…",
     "emp.usar.mac": "Prefiro um código mostrado no Mac",
     "emp.usar.iphone": "Usar o iPhone em vez disso",
@@ -48,7 +50,9 @@ export const TEXTOS = {
   },
   en: {
     "emp.titulo": "Connect this computer to your Mac",
-    "emp.iphone": "In the Elo app on your iPhone, go to Settings › Connect a Computer and type this code.",
+    "emp.iphone": "In the Elo app on your iPhone, open Settings › Open in Browser and type the code it shows here.",
+    "emp.ou": "or",
+    "emp.computador": "Type this code on your iPhone, in Settings › Open in Browser:",
     "emp.espera": "Waiting for your iPhone…",
     "emp.usar.mac": "Use a code shown on the Mac instead",
     "emp.usar.iphone": "Use the iPhone instead",

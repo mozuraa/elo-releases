@@ -42,6 +42,10 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
   border-radius: 18px; background: var(--cartao); user-select: all; }
 .espera { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--sec); font-size: 13px; margin: 16px 0 6px; }
 .roda-peq { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(127,127,127,.3); border-top-color: var(--acento); animation: roda 1s linear infinite; }
+.ou { display: flex; align-items: center; gap: 12px; color: var(--ter); font-size: 12px; margin: 26px 0 14px; }
+.ou::before, .ou::after { content: ""; flex: 1; height: 1px; background: var(--linha); }
+.sub-emp.pequeno { font-size: 13px; margin-bottom: 12px; }
+.meu-codigo { font-size: 28px; padding: 14px 10px; }
 .ligacao-texto { border: 0; background: none; color: var(--acento); font-size: 13px; margin-top: 14px; padding: 6px; }
 
 /* ---------- app ---------- */

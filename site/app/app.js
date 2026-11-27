@@ -36,6 +36,7 @@ function mostrarEmparelhar(erro) {
   $("#app").hidden = true; $("#emparelhar").hidden = false;
   $("#erroEmp").textContent = erro || "";
   esperarIphone();
+  setTimeout(() => $("#codigo").focus(), 50);
 }
 
 // O computador mostra um código; no iPhone (Ajustes › Ligar um computador) escreve-se esse código e o iPhone
@@ -50,7 +51,7 @@ async function esperarIphone() {
   mostrar();
   while (vez === esperaAtiva && !$("#emparelhar").hidden) {
     await new Promise((r) => setTimeout(r, 2000));
-    if (vez !== esperaAtiva || $("#viaIphone").hidden || document.hidden) continue;
+    if (vez !== esperaAtiva || document.hidden) continue;
     if (Date.now() - criado > 4.5 * 60000) { codigo = novo(); criado = Date.now(); mostrar(); }
     let c = null;
     try { c = await conviteDoCodigo(codigo); } catch { continue; }
@@ -60,8 +61,6 @@ async function esperarIphone() {
     $("#erroEmp").textContent = t("emp.erro.recusado"); codigo = novo(); criado = Date.now(); mostrar();
   }
 }
-$("#usarMac").addEventListener("click", () => { $("#viaIphone").hidden = true; $("#viaMac").hidden = false; $("#erroEmp").textContent = ""; setTimeout(() => $("#codigo").focus(), 50); });
-$("#usarIphone").addEventListener("click", () => { $("#viaMac").hidden = true; $("#viaIphone").hidden = false; $("#erroEmp").textContent = ""; });
 function mostrarApp() {
   $("#emparelhar").hidden = true; $("#app").hidden = false;
   aplicarMenu(pref.fixo); desenharMenu(); avisoEcra("a-ligar");
