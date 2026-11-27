@@ -37,6 +37,13 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .erro { color: var(--perigo); min-height: 20px; margin: 12px 0 0; }
 .nota { color: var(--ter); font-size: 12.5px; line-height: 1.5; margin-top: 18px; }
 
+.sub-emp { color: var(--sec); line-height: 1.55; margin: 0 auto 20px; max-width: 380px; }
+.meu-codigo { font: 650 40px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .14em; padding: 22px 10px;
+  border-radius: 18px; background: var(--cartao); user-select: all; }
+.espera { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--sec); font-size: 13px; margin: 16px 0 6px; }
+.roda-peq { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(127,127,127,.3); border-top-color: var(--acento); animation: roda 1s linear infinite; }
+.ligacao-texto { border: 0; background: none; color: var(--acento); font-size: 13px; margin-top: 14px; padding: 6px; }
+
 /* ---------- app ---------- */
 #app { position: fixed; inset: 0; display: grid; grid-template-columns: 0 1fr; transition: grid-template-columns .32s cubic-bezier(.2,.8,.2,1); }
 #app.menu-aberto { grid-template-columns: var(--menu) 1fr; }

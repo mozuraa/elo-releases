@@ -35,8 +35,33 @@ async function arrancar() {
 function mostrarEmparelhar(erro) {
   $("#app").hidden = true; $("#emparelhar").hidden = false;
   $("#erroEmp").textContent = erro || "";
-  setTimeout(() => $("#codigo").focus(), 50);
+  esperarIphone();
 }
+
+// O computador mostra um código; no iPhone (Ajustes › Ligar um computador) escreve-se esse código e o iPhone
+// deixa o convite do Mac no ponto de encontro, cifrado com ele. Aqui vai-se buscar de 2 em 2 segundos.
+let esperaAtiva = 0;
+async function esperarIphone() {
+  const vez = ++esperaAtiva;
+  const ALF = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const novo = () => [...crypto.getRandomValues(new Uint8Array(8))].map((b) => ALF[b % 32]).join("");
+  let codigo = novo(), criado = Date.now();
+  const mostrar = () => { $("#meuCodigo").textContent = codigo.slice(0, 4) + "-" + codigo.slice(4); };
+  mostrar();
+  while (vez === esperaAtiva && !$("#emparelhar").hidden) {
+    await new Promise((r) => setTimeout(r, 2000));
+    if (vez !== esperaAtiva || $("#viaIphone").hidden || document.hidden) continue;
+    if (Date.now() - criado > 4.5 * 60000) { codigo = novo(); criado = Date.now(); mostrar(); }
+    let c = null;
+    try { c = await conviteDoCodigo(codigo); } catch { continue; }
+    $("#erroEmp").textContent = t("emp.a.ligar");
+    const r = await ligacao.emparelhar(c);
+    if (r.ok) { esperaAtiva++; mostrarApp(); return; }
+    $("#erroEmp").textContent = t("emp.erro.recusado"); codigo = novo(); criado = Date.now(); mostrar();
+  }
+}
+$("#usarMac").addEventListener("click", () => { $("#viaIphone").hidden = true; $("#viaMac").hidden = false; $("#erroEmp").textContent = ""; setTimeout(() => $("#codigo").focus(), 50); });
+$("#usarIphone").addEventListener("click", () => { $("#viaMac").hidden = true; $("#viaIphone").hidden = false; $("#erroEmp").textContent = ""; });
 function mostrarApp() {
   $("#emparelhar").hidden = true; $("#app").hidden = false;
   aplicarMenu(pref.fixo); desenharMenu(); avisoEcra("a-ligar");
