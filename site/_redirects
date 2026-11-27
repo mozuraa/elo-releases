@@ -1,0 +1,2 @@
+/app https://login-elo-remote.pages.dev/ 301
+/app/* https://login-elo-remote.pages.dev/:splat 301
