@@ -3,13 +3,13 @@
     <channel>
         <title>Elo</title>
         <item>
-            <title>0.5.1</title>
-            <pubDate>Tue, 01 Dec 2026 03:00:54 +0000</pubDate>
-            <sparkle:version>21</sparkle:version>
-            <sparkle:shortVersionString>0.5.1</sparkle:shortVersionString>
+            <title>0.5.2</title>
+            <pubDate>Tue, 01 Dec 2026 03:07:39 +0000</pubDate>
+            <sparkle:version>22</sparkle:version>
+            <sparkle:shortVersionString>0.5.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://elo-remote.pages.dev/Elo-0.5.1.txt</sparkle:releaseNotesLink>
-            <enclosure url="https://github.com/mozuraa/elo-releases/releases/download/v0.5.1/Elo-0.5.1.zip" length="5553971" type="application/octet-stream" sparkle:edSignature="mwm2u8wrz2iROggsgIV7HnOtm1YygmTS26hstrjabFEnjL9rnxJMyLdeqOQ0zmSZt787V3vstA60E7jrLosuCg=="/>
+            <sparkle:releaseNotesLink>https://elo-remote.pages.dev/Elo-0.5.2.txt</sparkle:releaseNotesLink>
+            <enclosure url="https://github.com/mozuraa/elo-releases/releases/download/v0.5.2/Elo-0.5.2.zip" length="5544475" type="application/octet-stream" sparkle:edSignature="5PuB1Pnz4CDvEi5Oyv2isgzJxrP7EBfHMy57OfjzEFWgRowHduyw62WjoAHo8uaB4+Ji3b0yggyuu4wegCpsCA=="/>
         </item>
     </channel>
 </rss>
