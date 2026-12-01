@@ -31,8 +31,8 @@
   <meta property="og:image" content="https://elo-remote.pages.dev/assets/img/elo-256.png">
   <link rel="icon" href="/assets/img/favicon-64.png" type="image/png">
   <link rel="apple-touch-icon" href="/assets/img/elo-256.png">
-  <link rel="stylesheet" href="/assets/css/elo.css?v=11">
-  <script src="/assets/js/elo.js?v=10" defer></script>
+  <link rel="stylesheet" href="/assets/css/elo.css?v=13">
+  <script src="/assets/js/elo.js?v=11" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Elo","operatingSystem":"macOS 14+","applicationCategory":"UtilitiesApplication","url":"https://elo-remote.pages.dev/en/","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
 </head>
 <body>
@@ -43,8 +43,8 @@
     <a class="marca" href="/en/" aria-label="Elo — home"><img src="/assets/img/favicon-64.png" alt="" width="28" height="28"><span>Elo</span></a>
     <button class="barra__menu" type="button" aria-expanded="false" aria-controls="nav-principal" aria-label="Main" data-menu><span></span><span></span></button>
     <nav class="barra__nav" id="nav-principal" aria-label="Main">
-      <a href="/en/#mochila">Backpack mode</a>
-      <a href="/en/ajuda/">Help</a>
+      <a href="/en/#remoto">Remote control</a>
+      <a href="/en/contacto/">Contact</a>
       <a href="/en/#precos">Pricing</a>
       <a href="https://login-elo-remote.pages.dev/">Open in Browser</a>
     </nav>
@@ -52,40 +52,59 @@
   </header>
 
   <main id="conteudo">
-    <!-- 1. O anel: o visitante escolhe o limite com o rato -->
-    <section class="palco" aria-labelledby="t-palco">
+    <!-- 1. O foco: controlar o Mac à distância. O ecrã do Mac ao centro, os aparelhos à volta; tudo reage ao rato. -->
+    <section class="remoto" aria-labelledby="t-remoto">
       <div class="grelha-pontos" aria-hidden="true"></div>
-      <p class="eyebrow"><span class="led"></span>For MacBook · notarized by Apple</p>
-      <div class="palco__nucleo">
-      <div class="palco__anel" data-anel>
-        <svg viewBox="0 0 600 600" aria-hidden="true">
-          <defs>
-            <linearGradient id="g-carga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--verde-2)"/><stop offset="1" stop-color="var(--verde)"/></linearGradient>
-          </defs>
-          <circle class="anel-trilho" cx="300" cy="300" r="250"/>
-          <g class="anel-marcas"></g>
-          <circle class="anel-carga" cx="300" cy="300" r="250"/>
-          <g class="anel-ponto"><circle class="anel-ponto__halo" r="34"/><circle class="anel-ponto__dot" r="20"/></g>
+      <p class="eyebrow"><span class="led"></span>Remote control for Mac</p>
+      <h1 id="t-remoto" class="remoto__titulo">Your Mac, wherever you are.</h1>
+      <p class="remoto__lead">See and use your Mac’s screen from your iPhone, iPad or any browser. At home or away.</p>
+      <div class="remoto__cena" data-cena aria-hidden="true">
+        <svg class="remoto__fios" viewBox="0 0 1000 520" preserveAspectRatio="none">
+          <path d="M120 400 C 260 380, 330 300, 500 260"/><path d="M880 150 C 760 170, 680 220, 500 260"/><path d="M860 440 C 740 420, 650 340, 500 260"/>
         </svg>
-        <input class="anel-input" type="range" min="20" max="100" step="5" value="80" aria-label="Charge limit (choose from 20 to 100 %)" data-limite-input>
+        <div class="ecra-mac" data-ecra>
+          <div class="ecra-mac__barra"><b></b><i></i><i></i><i></i><span>9:41</span></div>
+          <div class="ecra-mac__janela" data-janela><div class="ecra-mac__luzes"><i></i><i></i><i></i></div><p></p><p></p><p></p><div class="ecra-mac__grafico"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="ecra-mac__dock"><i></i><i></i><i></i><i></i><i></i></div>
+          <span class="ecra-mac__cursor" data-cursor></span>
+          <span class="ecra-mac__toque" data-toque></span>
+        </div>
+        <div class="ecra-mac__pe"></div>
+        <div class="aparelho aparelho--iphone" data-prof="26"><div class="aparelho__mini"><i></i><i></i><i></i></div></div>
+        <div class="aparelho aparelho--ipad" data-prof="16"><div class="aparelho__mini"><i></i><i></i><i></i></div></div>
+        <div class="aparelho aparelho--browser" data-prof="20"><div class="aparelho__abas"><i></i><i></i><i></i></div><div class="aparelho__mini"><i></i><i></i><i></i></div></div>
       </div>
-      <div class="palco__texto">
-        <h1 id="t-palco"><span class="h1-linha">Charging stops at</span><span class="h1-linha h1-linha--num"><span class="num" data-limite>80</span><span class="pct">%</span></span><span class="h1-linha h1-linha--fim">because you said so.</span></h1>
-      </div>
-      </div>
-      <p class="palco__dica"><span class="dica-rato">Move your mouse around the ring to choose the limit.</span><span class="dica-toque">Drag the green dot to choose the limit.</span></p>
       <div class="palco__acoes">
         <a class="botao iman" href="https://github.com/mozuraa/elo-releases/releases/latest" data-descarregar>
           <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
           Download for Mac
         </a>
+        <span class="botao botao--fantasma botao--desligado" aria-disabled="true"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.2 1-4 2.5-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-4zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>Coming soon to the App Store</span>
         <span class="palco__versao">v<span data-versao>0.1.2</span> · Free · macOS 14 or later · Apple silicon and Intel</span>
       </div>
     </section>
 
-    <!-- 2. Frase de transição que se revela palavra a palavra -->
-    <section class="manifesto" aria-label="What Elo does">
-      <p class="manifesto__texto" data-revelar-palavras>Keep the cable plugged in. The battery *rests.* Your Mac keeps *working.*</p>
+    <!-- 2. Controlar à distância -->
+    <section class="tudo" id="remoto" aria-labelledby="t-tudo-r">
+      <h2 id="t-tudo-r" class="titulo-secao" data-revelar>Control everything remotely.</h2>
+      <div class="bento bento--remoto">
+        <article class="cartao cartao--largo" data-revelar data-tilt>
+          <div class="cartao__vivo vivo-ecra" aria-hidden="true"><span class="mini-ecra"><i></i><i></i><i></i></span><span class="mini-ponto"></span></div>
+          <h3>Live screen</h3><p>Tap, type and use apps as if you were at your Mac. Quality adjusts to your network on its own.</p>
+        </article>
+        <article class="cartao" data-revelar data-tilt>
+          <div class="cartao__vivo telefone" aria-hidden="true"><span class="tel"><i></i></span></div>
+          <h3>iPhone and iPad</h3><p>Pair once with the Mac’s QR code. Then it connects on its own.</p>
+        </article>
+        <article class="cartao" data-revelar data-tilt>
+          <div class="cartao__vivo vivo-browser" aria-hidden="true"><span class="mini-browser"><i></i></span></div>
+          <h3>In any browser</h3><p>On a work or a friend’s computer, with nothing to install.</p>
+        </article>
+        <article class="cartao cartao--largo" data-revelar data-tilt>
+          <div class="cartao__vivo vivo-rede" aria-hidden="true"><span class="no">⌂</span><span class="onda"></span><span class="no">◉</span></div>
+          <h3>At home or away</h3><p>On the same network it connects directly. Away from home it goes over the internet, end-to-end encrypted.</p>
+        </article>
+      </div>
     </section>
 
     <!-- 3. Modo mochila: a tampa fecha com o scroll -->
@@ -119,36 +138,36 @@
       </div>
     </section>
 
-    <!-- 4. Tudo o resto, em cartões vivos -->
-    <section class="tudo" id="tudo" aria-labelledby="t-tudo">
-      <h2 id="t-tudo" class="titulo-secao" data-revelar>Small in the menu bar.</h2>
-      <div class="bento">
-        <article class="cartao cartao--largo" data-revelar data-tilt>
-          <div class="cartao__vivo modos" aria-hidden="true">
-            <div class="modo modo--manter"><span class="barra-bat"><i style="--n:.8"></i></span><small>Always Plugged In · 80 %</small></div>
-            <div class="modo modo--ciclo"><span class="barra-bat barra-bat--ciclo"><i></i></span><small>Cycle · 90 → 20 %</small></div>
-          </div>
-          <h3>Four power modes</h3><p>Always Plugged In (recommended): the battery rests at 80% while the Mac runs on power, pausing if it gets warm. Or a fixed limit, cycle, or no limit.</p>
-        </article>
-        <article class="cartao" data-revelar data-tilt>
-          <div class="cartao__vivo barra-menus" aria-hidden="true" data-icones>
-            <span class="relogio">9:41</span><span class="icone-barra" data-icone>🔗</span>
-          </div>
-          <h3>Your icon</h3><p>Choose how Elo looks in the menu bar. With backpack mode on, it’s filled.</p>
-        </article>
-        <article class="cartao" data-revelar data-tilt>
-          <div class="cartao__vivo dedos" aria-hidden="true"><span class="trackpad"><i></i><i></i></span><span class="estado-mochila">On</span></div>
-          <h3>Two fingers, backpack on</h3><p>Secondary-click the icon and backpack mode turns on or off. You feel a tap on the trackpad.</p>
-        </article>
-        <article class="cartao" data-revelar data-tilt>
-          <div class="cartao__vivo seta-update" aria-hidden="true"><span data-versao-antes>0.3.0</span><b>→</b><span class="novo" data-versao>0.3.1</span></div>
-          <h3>Always up to date</h3><p>Updates itself, notarized by Apple. You never have to think about it.</p>
-        </article>
-        <article class="cartao" data-revelar data-tilt>
-          <div class="cartao__vivo telefone" aria-hidden="true"><span class="tel"><i></i></span><span class="etiqueta">Soon</span></div>
-          <h3>From iPhone and iPad</h3><p>Your Mac’s battery, display, lock and remote logins. On its way.</p>
-        </article>
+    <!-- 4. Bateria: o anel que o visitante mexe com o rato -->
+    <section class="palco palco--secao" id="bateria" aria-labelledby="t-palco">
+      <div class="grelha-pontos" aria-hidden="true"></div>
+      <div class="palco__nucleo">
+      <div class="palco__anel" data-anel>
+        <svg viewBox="0 0 600 600" aria-hidden="true">
+          <defs>
+            <linearGradient id="g-carga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--verde-2)"/><stop offset="1" stop-color="var(--verde)"/></linearGradient>
+          </defs>
+          <circle class="anel-trilho" cx="300" cy="300" r="250"/>
+          <g class="anel-marcas"></g>
+          <circle class="anel-carga" cx="300" cy="300" r="250"/>
+          <g class="anel-ponto"><circle class="anel-ponto__halo" r="34"/><circle class="anel-ponto__dot" r="20"/></g>
+        </svg>
+        <input class="anel-input" type="range" min="20" max="100" step="5" value="80" aria-label="Charge limit (choose from 20 to 100 %)" data-limite-input>
       </div>
+      <div class="palco__texto">
+        <h2 id="t-palco" class="palco__h"><span class="h1-linha">Charging stops at</span><span class="h1-linha h1-linha--num"><span class="num" data-limite>80</span><span class="pct">%</span></span><span class="h1-linha h1-linha--fim">because you said so.</span></h2>
+      </div>
+      </div>
+      <p class="palco__dica"><span class="dica-rato">Move your mouse around the ring to choose the limit.</span><span class="dica-toque">Drag the green dot to choose the limit.</span></p>
+    </section>
+
+    <!-- 5. Todos os Macs -->
+    <section class="macs" aria-labelledby="t-macs">
+      <h2 id="t-macs" class="titulo-secao" data-revelar>Works on every Mac.</h2>
+      <div class="macs__fila" data-revelar aria-hidden="true">
+        <span class="mac mac--macbook"><i></i><b></b></span><span class="mac mac--imac"><i></i><b></b></span><span class="mac mac--mini"><i></i></span><span class="mac mac--studio"><i></i></span>
+      </div>
+      <p class="macs__x" data-revelar>On a MacBook it protects the battery. On an iMac, Mac mini or Mac Studio it keeps your Mac always on and reachable.</p>
     </section>
 
     <!-- 5. A app, em leque que segue o rato -->
@@ -200,6 +219,9 @@
     <nav aria-label="Links">
       <a href="https://github.com/mozuraa/elo-releases/releases">What’s new</a>
       <a href="/en/ajuda/">Help</a>
+      <a href="/en/guia/">Guide</a>
+      <a href="/en/contacto/">Contact</a>
+      <a href="/en/conta/">Account</a>
       <a href="/en/privacidade/">Privacy</a>
       <a href="/en/termos/">Terms</a>
       <a href="https://www.livroreclamacoes.pt/" rel="noopener">Complaints Book</a>

@@ -1,3 +1,3 @@
 (()=>{const m={"en":"en","ar":"ar","bn":"bn","de":"de","es":"es","fr":"fr","hi":"hi","id":"id","ja":"ja","mr":"mr","pt-pt":"pt","pt-br":"pt-br","ru":"ru","ur":"ur","zh-hans":"zh-hans"},ls=["en","ar","bn","de","es","fr","hi","id","ja","mr","pt","pt-br","ru","ur","zh-hans"];let e;try{e=localStorage.getItem('elo-lingua')}catch{}
 if(!ls.includes(e)){for(const p of navigator.languages||[navigator.language]){const q=p.toLowerCase();e=m[q]||ls.find(x=>x===q)||m[q.split('-')[0]]||ls.find(x=>q.split('-')[0]===x);if(e)break}}
-location.replace('/'+(e||'en')+'/')})();
+const d=(document.currentScript&&document.currentScript.dataset.depois)||'';location.replace('/'+(e||'en')+'/'+d+location.search+location.hash)})();

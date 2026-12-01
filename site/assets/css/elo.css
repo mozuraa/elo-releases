@@ -22,8 +22,8 @@ body { margin: 0; background: var(--fundo); color: var(--texto); font: 17px/1.55
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--verde); outline-offset: 4px; border-radius: 8px; }
-.saltar { position: absolute; left: -999px; top: 8px; background: var(--superficie); padding: 8px 14px; border-radius: 8px; z-index: 50; }
-.saltar:focus { left: 8px; }
+.saltar { position: absolute; inset-inline-start: 8px; top: 8px; transform: translateY(-300%); background: var(--superficie); padding: 8px 14px; border-radius: 8px; z-index: 50; }
+.saltar:focus { transform: none; }
 .visivel-so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Rasto do rato (canvas por cima do fundo, por baixo do conteúdo) */
@@ -270,7 +270,6 @@ h1 { margin: 0; font-family: var(--letra-titulo); font-weight: 700; line-height:
   .cartao.visto .seta-update b { animation: seta .8s var(--ease-io) infinite alternate; }
   .botao:active { transform: scale(.96); }
 }
-}
 
 /* Páginas interiores (ajuda, privacidade, termos) */
 .pagina { padding: 130px 20px 12vh; }
@@ -285,3 +284,133 @@ h1 { margin: 0; font-family: var(--letra-titulo); font-weight: 700; line-height:
 .guia-sec { background: var(--superficie); border: 1px solid var(--linha); border-radius: 22px; padding: 6px 26px 18px; margin: 16px 0; }
 .guia-sec h2 { display: flex; gap: 12px; align-items: center; }
 .guia-sec h2 span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--verde); color: var(--fundo); font-size: 16px; flex: none; }
+
+/* A minha conta */
+.conta { display: grid; gap: 16px; margin-top: 24px; }
+.conta [hidden] { display: none !important; }
+.conta-cartao { background: var(--superficie); border: 1px solid var(--linha); border-radius: 22px; padding: 22px 26px 26px; margin: 0 0 16px; }
+.pagina__corpo .conta-cartao h2 { margin: 0 0 6px; font-size: 22px; }
+.conta-cartao > p { margin: 0 0 16px; }
+.campo { display: grid; gap: 6px; margin: 0 0 14px; font-size: 14px; color: var(--suave); }
+.campo input, .campo select { font: inherit; font-size: 17px; color: var(--texto); background: var(--fundo); border: 1px solid var(--linha); border-radius: 12px; padding: 12px 14px; min-height: 48px; width: 100%; box-sizing: border-box; transition: border-color .2s; }
+.campo input:focus, .campo select:focus { outline: none; border-color: var(--acao); }
+.campo input[aria-invalid=true] { border-color: #d93a3a; }
+.campo__codigo { letter-spacing: .4em; font-variant-numeric: tabular-nums; font-size: 24px !important; text-align: center; }
+.conta-acoes { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.conta-grelha { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; }
+.conta-grelha__largo { grid-column: 1 / -1; }
+@media (max-width: 560px) { .conta-grelha { grid-template-columns: 1fr; } .conta-cartao { padding: 18px 18px 22px; } }
+.conta-erro { color: #d93a3a; min-height: 1em; margin: 8px 0 0; }
+.conta-ok { color: var(--acao); font-size: 15px; }
+.conta-nota { font-size: 15px; }
+.conta-sessao { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; margin: 0 0 8px; }
+.conta-plano { font-size: 18px; margin: 0; }
+.conta-plano strong { color: var(--texto); }
+.conta-link { font: inherit; font-size: 15px; background: none; border: 0; padding: 4px 6px; border-radius: 8px; color: var(--acao); cursor: pointer; }
+.conta-link:hover { background: var(--fundo-2); }
+.conta-link--perigo, .conta-perigo { color: #d93a3a; }
+.conta-perigo--cheio { background: #d93a3a; color: #fff; }
+.conta-perigo--cheio:hover { background: #b82f2f; }
+.conta-lista { list-style: none; padding: 0; margin: 0; }
+.conta-lista li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--linha); }
+.conta-lista li:first-child { border-top: 0; }
+.conta-aparelho { display: grid; gap: 2px; min-width: 0; }
+.conta-aparelho strong { color: var(--texto); font-weight: 600; }
+.conta-aparelho span { font-size: 14px; color: var(--suave); overflow-wrap: anywhere; }
+.conta .botao { font: inherit; font-weight: 650; font-size: 17px; }
+.conta .botao:disabled { opacity: .55; cursor: default; }
+.campo select { appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--suave) 50%), linear-gradient(135deg, var(--suave) 50%, transparent 50%);
+  background-position: calc(100% - 20px) 52%, calc(100% - 14px) 52%; background-size: 6px 6px; background-repeat: no-repeat; padding-inline-end: 36px; }
+[dir=rtl] .campo select { background-position: 14px 52%, 20px 52%; }
+.conta-cartao .conta-plano { margin: 0; }
+
+/* ===== Página de download: controlar o Mac à distância ===== */
+.remoto { position: relative; min-height: 100svh; display: flex; flex-direction: column; align-items: center; padding: 118px 20px 40px; gap: 14px; overflow: clip; isolation: isolate; text-align: center; }
+.remoto__titulo { font: 800 clamp(44px, 8vw, 96px)/.98 var(--letra-titulo); letter-spacing: -.045em; margin: 4px 0 0; max-width: 14ch; text-wrap: balance; }
+.remoto__lead { color: var(--suave); font-size: clamp(17px, 2vw, 21px); max-width: 36ch; margin: 0; text-wrap: balance; }
+.remoto__cena { --rx: 0deg; --ry: 0deg; position: relative; width: min(1000px, 100%); aspect-ratio: 1000 / 520; margin: 18px 0 6px; perspective: 1400px; }
+.remoto__fios { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.remoto__fios path { fill: none; stroke: var(--verde); stroke-width: 1.6; stroke-dasharray: 3 9; opacity: .55; animation: fio 1.4s linear infinite; }
+@keyframes fio { to { stroke-dashoffset: -24; } }
+.ecra-mac { position: absolute; left: 27%; top: 6%; width: 46%; aspect-ratio: 16 / 10; border-radius: 14px; background: linear-gradient(160deg, #1c2a24, #0b1210 70%);
+  border: 8px solid #101215; box-shadow: 0 40px 80px -30px rgb(0 0 0 / .55), 0 0 0 1px var(--linha), 0 0 80px var(--brilho);
+  transform: rotateX(var(--rx)) rotateY(var(--ry)); transform-style: preserve-3d; transition: transform .25s var(--ease-out); overflow: hidden; }
+.ecra-mac__pe { position: absolute; left: 44%; top: calc(6% + 46% * 10 / 16 * 1000 / 520 - 1%); width: 12%; height: 7%; background: linear-gradient(#c9ced6, #9aa2ad); clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%); opacity: .8; }
+.ecra-mac__barra { display: flex; align-items: center; gap: 6%; height: 7%; padding: 0 3%; background: rgb(255 255 255 / .08); color: #cfe9dc; font-size: clamp(7px, 1vw, 11px); }
+.ecra-mac__barra b { width: 2.2%; aspect-ratio: 1; border-radius: 50%; background: var(--verde); }
+.ecra-mac__barra i { width: 8%; height: 30%; border-radius: 3px; background: rgb(255 255 255 / .18); }
+.ecra-mac__barra span { margin-inline-start: auto; }
+.ecra-mac__janela { position: absolute; left: 10%; top: 16%; width: 58%; height: 58%; border-radius: 8px; background: rgb(255 255 255 / .92); padding: 4% 5%; transition: transform .5s var(--ease-out); }
+@media (prefers-color-scheme: dark) { .ecra-mac__janela { background: rgb(40 44 48 / .95); } }
+.ecra-mac__luzes { display: flex; gap: 3%; margin-bottom: 6%; }
+.ecra-mac__luzes i { width: 4%; aspect-ratio: 1; border-radius: 50%; background: #ff5f57; } .ecra-mac__luzes i:nth-child(2) { background: #febc2e; } .ecra-mac__luzes i:nth-child(3) { background: #28c840; }
+.ecra-mac__janela p { height: 6%; margin: 0 0 5%; border-radius: 4px; background: color-mix(in srgb, var(--texto) 14%, transparent); } .ecra-mac__janela p:nth-of-type(2) { width: 70%; } .ecra-mac__janela p:nth-of-type(3) { width: 45%; }
+.ecra-mac__grafico { display: flex; align-items: end; gap: 4%; height: 38%; } .ecra-mac__grafico i { flex: 1; border-radius: 3px 3px 0 0; background: var(--verde); animation: barra 2.4s var(--ease-io) infinite alternate; }
+.ecra-mac__grafico i:nth-child(1) { height: 40%; } .ecra-mac__grafico i:nth-child(2) { height: 70%; animation-delay: .2s; } .ecra-mac__grafico i:nth-child(3) { height: 55%; animation-delay: .4s; }
+.ecra-mac__grafico i:nth-child(4) { height: 90%; animation-delay: .6s; } .ecra-mac__grafico i:nth-child(5) { height: 65%; animation-delay: .8s; } .ecra-mac__grafico i:nth-child(6) { height: 80%; animation-delay: 1s; }
+@keyframes barra { to { transform: scaleY(.55); } } .ecra-mac__grafico i { transform-origin: bottom; }
+.ecra-mac__dock { position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); display: flex; gap: 6px; padding: 5px 8px; border-radius: 10px; background: rgb(255 255 255 / .16); backdrop-filter: blur(6px); }
+.ecra-mac__dock i { width: clamp(8px, 1.6vw, 18px); aspect-ratio: 1; border-radius: 4px; background: linear-gradient(135deg, #7ee8ad, #16b862); } .ecra-mac__dock i:nth-child(2) { background: linear-gradient(135deg, #7cc4ff, #2f7cf6); }
+.ecra-mac__dock i:nth-child(3) { background: linear-gradient(135deg, #ffd36e, #f59f0b); } .ecra-mac__dock i:nth-child(4) { background: linear-gradient(135deg, #f8a3c6, #e0457b); } .ecra-mac__dock i:nth-child(5) { background: linear-gradient(135deg, #c8b3ff, #7c5cf6); }
+.ecra-mac__cursor { position: absolute; left: var(--cx, 60%); top: var(--cy, 55%); width: clamp(10px, 1.4vw, 16px); aspect-ratio: 1 / 1.4; background: #fff; clip-path: polygon(0 0, 100% 62%, 56% 66%, 74% 100%, 58% 100%, 42% 70%, 0 92%);
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / .6)); transition: left .12s linear, top .12s linear; }
+.ecra-mac__toque { position: absolute; left: var(--cx, 60%); top: var(--cy, 55%); width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; border: 2px solid var(--verde-2); opacity: 0; pointer-events: none; }
+.ecra-mac__toque.vivo { animation: toqueEcra .6s var(--ease-out); } @keyframes toqueEcra { from { opacity: 1; transform: scale(.4); } to { opacity: 0; transform: scale(1.6); } }
+.aparelho { --px: 0px; --py: 0px; position: absolute; border-radius: 14px; background: var(--superficie); border: 1px solid var(--linha); box-shadow: 0 24px 50px -24px rgb(0 0 0 / .45);
+  transform: translate(var(--px), var(--py)); transition: transform .3s var(--ease-out); padding: 6px; }
+.aparelho__mini { height: 100%; border-radius: 9px; background: linear-gradient(160deg, #1c2a24, #0b1210); display: grid; align-content: center; gap: 8%; padding: 12%; }
+.aparelho__mini i { height: 7px; border-radius: 4px; background: rgb(126 232 173 / .55); } .aparelho__mini i:nth-child(2) { width: 70%; } .aparelho__mini i:nth-child(3) { width: 45%; background: rgb(255 255 255 / .2); }
+.aparelho--iphone { left: 4%; top: 48%; width: 11%; aspect-ratio: 9 / 19; border-radius: 22px; }
+.aparelho--iphone .aparelho__mini { border-radius: 16px; }
+.aparelho--ipad { right: 3%; top: 4%; width: 17%; aspect-ratio: 4 / 3; }
+.aparelho--browser { right: 4%; top: 64%; width: 19%; aspect-ratio: 16 / 10; padding-top: 4px; }
+.aparelho--browser .aparelho__mini { height: calc(100% - 14px); }
+.aparelho__abas { display: flex; gap: 4px; height: 10px; align-items: center; padding: 0 4px; } .aparelho__abas i { width: 6px; height: 6px; border-radius: 50%; background: var(--linha); }
+@media (max-width: 700px) {
+  .remoto { padding-top: 96px; }
+  .remoto__cena { aspect-ratio: 1000 / 640; }
+  .ecra-mac { left: 12%; width: 76%; top: 4%; }
+  .ecra-mac__pe { display: none; }
+  .aparelho--iphone { left: 2%; top: 56%; width: 17%; } .aparelho--ipad { display: none; } .aparelho--browser { right: 2%; top: 66%; width: 32%; }
+  .remoto__fios { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .remoto__fios path, .ecra-mac__grafico i { animation: none; } .ecra-mac { transition: none; } }
+
+/* Cartões do controlo remoto */
+.vivo-ecra .mini-ecra { width: 46%; aspect-ratio: 16 / 10; border-radius: 8px; background: linear-gradient(160deg, #1c2a24, #0b1210); border: 4px solid #101215; display: grid; align-content: center; gap: 8px; padding: 0 12%; }
+.vivo-ecra .mini-ecra i { height: 6px; border-radius: 3px; background: rgb(126 232 173 / .6); } .vivo-ecra .mini-ecra i:nth-child(2) { width: 60%; } .vivo-ecra .mini-ecra i:nth-child(3) { width: 35%; }
+.vivo-ecra .mini-ponto { position: absolute; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--verde); left: 48%; top: 44%; animation: toqueEcra 1.8s var(--ease-out) infinite; }
+.vivo-browser .mini-browser { width: 62%; aspect-ratio: 16 / 10; border-radius: 8px; border: 1px solid var(--linha); background: var(--superficie); padding: 12px 8px 8px; position: relative; }
+.vivo-browser .mini-browser::before { content: ""; position: absolute; top: 4px; left: 6px; width: 24px; height: 4px; border-radius: 2px; background: var(--linha); }
+.vivo-browser .mini-browser i { display: block; height: 100%; border-radius: 5px; background: linear-gradient(160deg, #1c2a24, #0b1210); }
+.vivo-rede { gap: 14px; font-size: 26px; color: var(--verde); }
+.vivo-rede .onda { width: 40%; height: 2px; background: repeating-linear-gradient(90deg, var(--verde) 0 6px, transparent 6px 14px); animation: fio-h 1.2s linear infinite; background-size: 28px 2px; }
+@keyframes fio-h { to { background-position: 28px 0; } }
+
+/* Bateria como secção (o anel que se mexe com o rato) */
+.palco--secao { min-height: auto; padding: 8vh 20px 10vh; }
+.palco__h { margin: 0; font: inherit; }
+
+/* Todos os Macs */
+.macs { padding: 8vh 20px 10vh; text-align: center; }
+.macs__fila { display: flex; justify-content: center; align-items: end; gap: clamp(18px, 5vw, 56px); margin: 34px auto 22px; }
+.mac i { display: block; background: linear-gradient(160deg, #1c2a24, #0b1210); border: 3px solid #26292e; border-radius: 6px; }
+.mac b { display: block; margin: 0 auto; background: linear-gradient(#c9ced6, #9aa2ad); }
+.mac--macbook i { width: 110px; height: 70px; } .mac--macbook b { width: 140px; height: 7px; border-radius: 0 0 6px 6px; margin-left: -15px; }
+.mac--imac i { width: 120px; height: 80px; border-bottom-width: 14px; border-color: #dfe3e8; } .mac--imac b { width: 26px; height: 22px; clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%); }
+.mac--mini i { width: 74px; height: 18px; border-radius: 8px; background: linear-gradient(#d9dde2, #aeb4bc); border: 0; }
+.mac--studio i { width: 64px; height: 38px; border-radius: 9px; background: linear-gradient(#d9dde2, #aeb4bc); border: 0; }
+.macs__x { color: var(--suave); max-width: 46ch; margin: 0 auto; font-size: 18px; text-wrap: balance; }
+/* Contacto */
+.contacto-lead { font-size: 19px; }
+.contacto textarea { font: inherit; font-size: 17px; color: var(--texto); background: var(--fundo); border: 1px solid var(--linha); border-radius: 12px; padding: 12px 14px; resize: vertical; width: 100%; box-sizing: border-box; }
+.contacto textarea:focus { outline: none; border-color: var(--acao); }
+.contacto .botao { font: inherit; font-weight: 650; font-size: 17px; }
+.contacto [aria-invalid=true] { border-color: #d93a3a; }
+.ct-mel { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.barra__nav a { white-space: nowrap; }
+@media (max-width: 1180px) and (min-width: 641px) { .barra__nav a { padding: 6px 9px; font-size: 14px; } }
+.macs__fila { flex-wrap: wrap; row-gap: 22px; }
+@media (max-width: 560px) { .mac--macbook i { width: 84px; height: 54px; } .mac--macbook b { width: 106px; margin-left: -11px; } .mac--imac i { width: 90px; height: 60px; } .mac--mini i { width: 58px; } .mac--studio i { width: 50px; height: 30px; } }
+.barra__nav { margin-inline-start: 14px; }
+.vivo-ecra .mini-ecra, .vivo-browser .mini-browser { width: auto; height: 82%; }

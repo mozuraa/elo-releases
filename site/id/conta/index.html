@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="id" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Akun saya — Elo</title>
+  <meta name="description" content="Akun saya — Elo">
+  <link rel="canonical" href="https://elo-remote.pages.dev/id/conta/">
+  <link rel="alternate" hreflang="en" href="https://elo-remote.pages.dev/en/conta/">
+  <link rel="alternate" hreflang="ar" href="https://elo-remote.pages.dev/ar/conta/">
+  <link rel="alternate" hreflang="bn" href="https://elo-remote.pages.dev/bn/conta/">
+  <link rel="alternate" hreflang="de" href="https://elo-remote.pages.dev/de/conta/">
+  <link rel="alternate" hreflang="es" href="https://elo-remote.pages.dev/es/conta/">
+  <link rel="alternate" hreflang="fr" href="https://elo-remote.pages.dev/fr/conta/">
+  <link rel="alternate" hreflang="hi" href="https://elo-remote.pages.dev/hi/conta/">
+  <link rel="alternate" hreflang="id" href="https://elo-remote.pages.dev/id/conta/">
+  <link rel="alternate" hreflang="ja" href="https://elo-remote.pages.dev/ja/conta/">
+  <link rel="alternate" hreflang="mr" href="https://elo-remote.pages.dev/mr/conta/">
+  <link rel="alternate" hreflang="pt-PT" href="https://elo-remote.pages.dev/pt/conta/">
+  <link rel="alternate" hreflang="pt-BR" href="https://elo-remote.pages.dev/pt-br/conta/">
+  <link rel="alternate" hreflang="ru" href="https://elo-remote.pages.dev/ru/conta/">
+  <link rel="alternate" hreflang="ur" href="https://elo-remote.pages.dev/ur/conta/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://elo-remote.pages.dev/zh-hans/conta/">
+  <link rel="alternate" hreflang="x-default" href="https://elo-remote.pages.dev/en/conta/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#07090c" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Elo">
+  <meta property="og:title" content="Elo — baterai Mac kamu berhenti di angka yang kamu mau"><meta property="og:description" content="Elo menghentikan pengisian MacBook di level pilihanmu dan membuat Mac tetap bekerja saat penutup ditutup. Gratis untuk macOS 14 atau lebih baru.">
+  <meta property="og:url" content="https://elo-remote.pages.dev/id/">
+  <meta property="og:image" content="https://elo-remote.pages.dev/assets/img/elo-256.png">
+  <link rel="icon" href="/assets/img/favicon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/elo-256.png">
+  <link rel="stylesheet" href="/assets/css/elo.css?v=13">
+  <script src="/assets/js/elo.js?v=11" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Elo","operatingSystem":"macOS 14+","applicationCategory":"UtilitiesApplication","url":"https://elo-remote.pages.dev/id/","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+</head>
+<body>
+  <canvas class="rasto" aria-hidden="true" data-rasto></canvas>
+  <a class="saltar" href="#conteudo">Lompat ke konten</a>
+
+  <header class="barra">
+    <a class="marca" href="/id/" aria-label="Elo — beranda"><img src="/assets/img/favicon-64.png" alt="" width="28" height="28"><span>Elo</span></a>
+    <button class="barra__menu" type="button" aria-expanded="false" aria-controls="nav-principal" aria-label="Utama" data-menu><span></span><span></span></button>
+    <nav class="barra__nav" id="nav-principal" aria-label="Utama">
+      <a href="/id/#remoto">Kendali jarak jauh</a>
+      <a href="/id/contacto/">Kontak</a>
+      <a href="/id/#precos">Harga</a>
+      <a href="https://login-elo-remote.pages.dev/">Buka di Browser</a>
+    </nav>
+    <a class="botao botao--pequeno iman" href="https://github.com/mozuraa/elo-releases/releases/latest" data-descarregar>Unduh</a>
+  </header>
+
+  <main id="conteudo" class="pagina">
+    <article class="pagina__corpo">
+      <h1 class="pagina__titulo">Akun saya</h1>
+      
+      <div class="conta" data-conta>
+  <!-- Entrar -->
+  <section class="conta-cartao" data-vista="entrar" hidden>
+    <h2>Masuk ke akunmu</h2>
+    <p>Tulis email-mu. Kami kirim kode untuk masuk — tanpa kata sandi.</p>
+    <form data-form="email" novalidate>
+      <label class="campo"><span>Email</span>
+        <input type="email" name="email" autocomplete="email" inputmode="email" required maxlength="200"></label>
+      <button class="botao" type="submit">Kirim kode</button>
+    </form>
+    <form data-form="codigo" hidden novalidate>
+      <p data-codigo-texto></p>
+      <label class="campo"><span>Kode</span>
+        <input class="campo__codigo" type="text" name="codigo" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6,8}" maxlength="8" required></label>
+      <div class="conta-acoes">
+        <button class="botao" type="submit">Masuk</button>
+        <button class="botao botao--fantasma" type="button" data-outro-email>Pakai email lain</button>
+      </div>
+    </form>
+    <p class="conta-erro" data-erro role="alert"></p>
+  </section>
+
+  <!-- Com sessão -->
+  <div data-vista="conta" hidden>
+    <p class="conta-sessao"><span>Masuk sebagai</span> <strong data-email></strong>
+      <button class="conta-link" type="button" data-sair>Keluar</button></p>
+
+    <section class="conta-cartao">
+      <h2>Paket</h2>
+      <p class="conta-plano"><strong data-plano></strong> <span data-plano-ate></span></p>
+    </section>
+
+    <section class="conta-cartao" data-pagamento>
+      <h2>Pembayaran dan faktur</h2>
+      <p>Ubah metode pembayaran, lihat dan unduh faktur, atau ganti paket.</p>
+      <button class="botao" type="button" data-portal>Kelola pembayaran</button>
+      <p class="conta-nota" data-portal-nota hidden>Pembayaran segera hadir. Untuk saat ini tidak ada yang perlu dibayar.</p>
+    </section>
+
+    <section class="conta-cartao">
+      <h2>Perangkat</h2>
+      <p>Perangkat yang masuk ke akun ini. Menghapus satu perangkat akan mengeluarkannya.</p>
+      <ul class="conta-lista" data-aparelhos></ul>
+      <p class="conta-nota" data-aparelhos-vazio hidden>Belum ada perangkat. Masuk ke Elo di Mac, iPhone, atau iPad-mu.</p>
+    </section>
+
+    <section class="conta-cartao">
+      <h2>Data penagihan</h2>
+      <p>Muncul di fakturmu.</p>
+      <form class="conta-grelha" data-form="dados" novalidate>
+        <label class="campo"><span>Nama</span><input name="nome" autocomplete="name" maxlength="120"></label>
+        <label class="campo"><span>Perusahaan (opsional)</span><input name="empresa" autocomplete="organization" maxlength="120"></label>
+        <label class="campo"><span>NPWP / nomor pajak</span><input name="nif" maxlength="32" autocomplete="off"></label>
+        <label class="campo"><span>Negara</span><select name="pais" autocomplete="country" data-paises></select></label>
+        <label class="campo conta-grelha__largo"><span>Alamat</span><input name="morada" autocomplete="street-address" maxlength="200"></label>
+        <label class="campo"><span>Kode pos</span><input name="codigo_postal" autocomplete="postal-code" maxlength="20"></label>
+        <label class="campo"><span>Kota</span><input name="cidade" autocomplete="address-level2" maxlength="80"></label>
+        <div class="conta-acoes conta-grelha__largo">
+          <button class="botao" type="submit">Simpan</button>
+          <span class="conta-ok" data-guardado role="status"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="conta-cartao">
+      <h2>Email akun</h2>
+      <form data-form="mudar-email" novalidate>
+        <label class="campo"><span>Email</span><input type="email" name="email" autocomplete="email" maxlength="200" required></label>
+        <div class="conta-acoes">
+          <button class="botao botao--fantasma" type="submit">Ganti email</button>
+          <span class="conta-ok" data-email-ok role="status"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="conta-cartao conta-cartao--perigo">
+      <h2>Hapus akun</h2>
+      <p>Menghapus akun, data penagihan, dan daftar perangkat. Langganan aktif dibatalkan. Tidak bisa dibatalkan.</p>
+      <button class="botao botao--fantasma conta-perigo" type="button" data-apagar>Hapus akun</button>
+      <form data-form="apagar" hidden novalidate>
+        <label class="campo"><span>Untuk konfirmasi, tulis email-mu:</span><input type="email" name="email" autocomplete="off" required></label>
+        <div class="conta-acoes">
+          <button class="botao conta-perigo--cheio" type="submit">Hapus akun</button>
+          <button class="botao botao--fantasma" type="button" data-apagar-cancelar>Batal</button>
+        </div>
+      </form>
+    </section>
+    <p class="conta-erro" data-erro-conta role="alert"></p>
+  </div>
+  <p class="conta-nota" data-a-carregar>Memuat…</p>
+</div>
+<script type="application/json" id="conta-t">{"conta_titulo":"Akun saya","conta_nav":"Akun","conta_entrar_t":"Masuk ke akunmu","conta_entrar_x":"Tulis email-mu. Kami kirim kode untuk masuk — tanpa kata sandi.","conta_email":"Email","conta_enviar":"Kirim kode","conta_codigo":"Kode","conta_codigo_x":"Kami mengirim kode ke %s. Jika tidak ketemu, cek folder spam.","conta_confirmar":"Masuk","conta_outro_email":"Pakai email lain","conta_sessao":"Masuk sebagai","conta_sair":"Keluar","conta_plano_t":"Paket","conta_gratis":"Gratis","conta_pro":"Pro","conta_pro_ate":"aktif sampai %s","conta_pag_t":"Pembayaran dan faktur","conta_pag_x":"Ubah metode pembayaran, lihat dan unduh faktur, atau ganti paket.","conta_pag_botao":"Kelola pembayaran","conta_pag_breve":"Pembayaran segera hadir. Untuk saat ini tidak ada yang perlu dibayar.","conta_aparelhos_t":"Perangkat","conta_aparelhos_x":"Perangkat yang masuk ke akun ini. Menghapus satu perangkat akan mengeluarkannya.","conta_aparelhos_vazio":"Belum ada perangkat. Masuk ke Elo di Mac, iPhone, atau iPad-mu.","conta_este":"perangkat ini","conta_remover":"Hapus","conta_visto":"terakhir dipakai: %s","conta_dados_t":"Data penagihan","conta_dados_x":"Muncul di fakturmu.","conta_nome":"Nama","conta_empresa":"Perusahaan (opsional)","conta_nif":"NPWP / nomor pajak","conta_morada":"Alamat","conta_cp":"Kode pos","conta_cidade":"Kota","conta_pais":"Negara","conta_guardar":"Simpan","conta_guardado":"Tersimpan","conta_email_t":"Email akun","conta_email_mudar":"Ganti email","conta_email_enviado":"Kami mengirim konfirmasi ke email baru. Perubahan baru terjadi setelah kamu mengonfirmasi.","conta_apagar_t":"Hapus akun","conta_apagar_x":"Menghapus akun, data penagihan, dan daftar perangkat. Langganan aktif dibatalkan. Tidak bisa dibatalkan.","conta_apagar_botao":"Hapus akun","conta_apagar_confirmar":"Untuk konfirmasi, tulis email-mu:","conta_cancelar":"Batal","conta_erro":"Ada yang salah. Coba lagi.","conta_erro_codigo":"Kode salah atau kedaluwarsa.","conta_erro_espera":"Terlalu banyak permintaan. Tunggu semenit lalu coba lagi.","conta_a_carregar":"Memuat…"}</script>
+<script src="/assets/js/conta.js?v=2" defer></script>
+
+    </article>
+  </main>
+
+  <footer class="rodape">
+    <span>© 2026 Elo · Dibuat di Portugal</span>
+    <nav aria-label="Tautan">
+      <a href="https://github.com/mozuraa/elo-releases/releases">Yang baru</a>
+      <a href="/id/ajuda/">Bantuan</a>
+      <a href="/id/guia/">Panduan</a>
+      <a href="/id/contacto/">Kontak</a>
+      <a href="/id/conta/">Akun</a>
+      <a href="/id/privacidade/">Privasi</a>
+      <a href="/id/termos/">Ketentuan</a>
+      <a href="https://www.livroreclamacoes.pt/" rel="noopener">Buku Keluhan (PT)</a>
+    </nav>
+    <label><span class="visivel-so-leitor">Bahasa</span><select data-linguas><option value="en">English</option><option value="ar">العربية</option><option value="bn">বাংলা</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="hi">हिन्दी</option><option value="id" selected>Bahasa Indonesia</option><option value="ja">日本語</option><option value="mr">मराठी</option><option value="pt">Português</option><option value="pt-br">Português (Brasil)</option><option value="ru">Русский</option><option value="ur">اردو</option><option value="zh-hans">简体中文</option></select></label>
+  </footer>
+</body>
+</html>

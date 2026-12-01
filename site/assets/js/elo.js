@@ -202,3 +202,31 @@
   const sel = document.querySelector('[data-linguas]');
   if (sel) sel.addEventListener('change', () => { try { localStorage.setItem('elo-lingua', sel.value); } catch {} location.href = '/' + sel.value + '/'; });
 })();
+
+// Ecrã do Mac ao centro: inclina-se com o rato, o cursor do Mac segue o teu, os aparelhos à volta mexem-se em profundidade.
+// Sem rato (telemóvel), o cursor passeia sozinho e "toca" de vez em quando.
+(() => {
+  const cena = document.querySelector('[data-cena]'); if (!cena) return;
+  const ecra = cena.querySelector('[data-ecra]'), toque = cena.querySelector('[data-toque]');
+  const aparelhos = [...cena.querySelectorAll('[data-prof]')];
+  const semMov = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pos = (x, y) => { ecra.style.setProperty('--cx', (8 + x * 84).toFixed(1) + '%'); ecra.style.setProperty('--cy', (10 + y * 80).toFixed(1) + '%'); };
+  const tocar = () => { toque.classList.remove('vivo'); void toque.offsetWidth; toque.classList.add('vivo'); };
+  let auto = null;
+  const passear = () => {
+    if (semMov || auto) return;
+    let t = 0; auto = setInterval(() => { t += 1; pos(.5 + .35 * Math.sin(t / 9), .5 + .3 * Math.sin(t / 6)); if (t % 28 === 0) tocar(); }, 120);
+  };
+  cena.closest('section').addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || semMov) return;
+    if (auto) { clearInterval(auto); auto = null; }
+    const r = cena.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width, ny = (e.clientY - r.top) / r.height;
+    ecra.style.setProperty('--ry', ((nx - .5) * 10).toFixed(2) + 'deg'); ecra.style.setProperty('--rx', ((.5 - ny) * 8).toFixed(2) + 'deg');
+    const er = ecra.getBoundingClientRect();
+    pos(Math.min(1, Math.max(0, (e.clientX - er.left) / er.width)), Math.min(1, Math.max(0, (e.clientY - er.top) / er.height)));
+    for (const a of aparelhos) { const k = +a.dataset.prof; a.style.setProperty('--px', ((nx - .5) * -k).toFixed(1) + 'px'); a.style.setProperty('--py', ((ny - .5) * -k).toFixed(1) + 'px'); }
+  });
+  cena.closest('section').addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') tocar(); });
+  cena.closest('section').addEventListener('pointerleave', () => { ecra.style.setProperty('--rx', '0deg'); ecra.style.setProperty('--ry', '0deg'); passear(); });
+  passear();
+})();

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-PT" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A minha conta — Elo</title>
+  <meta name="description" content="A minha conta — Elo">
+  <link rel="canonical" href="https://elo-remote.pages.dev/pt/conta/">
+  <link rel="alternate" hreflang="en" href="https://elo-remote.pages.dev/en/conta/">
+  <link rel="alternate" hreflang="ar" href="https://elo-remote.pages.dev/ar/conta/">
+  <link rel="alternate" hreflang="bn" href="https://elo-remote.pages.dev/bn/conta/">
+  <link rel="alternate" hreflang="de" href="https://elo-remote.pages.dev/de/conta/">
+  <link rel="alternate" hreflang="es" href="https://elo-remote.pages.dev/es/conta/">
+  <link rel="alternate" hreflang="fr" href="https://elo-remote.pages.dev/fr/conta/">
+  <link rel="alternate" hreflang="hi" href="https://elo-remote.pages.dev/hi/conta/">
+  <link rel="alternate" hreflang="id" href="https://elo-remote.pages.dev/id/conta/">
+  <link rel="alternate" hreflang="ja" href="https://elo-remote.pages.dev/ja/conta/">
+  <link rel="alternate" hreflang="mr" href="https://elo-remote.pages.dev/mr/conta/">
+  <link rel="alternate" hreflang="pt-PT" href="https://elo-remote.pages.dev/pt/conta/">
+  <link rel="alternate" hreflang="pt-BR" href="https://elo-remote.pages.dev/pt-br/conta/">
+  <link rel="alternate" hreflang="ru" href="https://elo-remote.pages.dev/ru/conta/">
+  <link rel="alternate" hreflang="ur" href="https://elo-remote.pages.dev/ur/conta/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://elo-remote.pages.dev/zh-hans/conta/">
+  <link rel="alternate" hreflang="x-default" href="https://elo-remote.pages.dev/en/conta/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#07090c" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Elo">
+  <meta property="og:title" content="Elo — a bateria do teu Mac pára onde tu disseres"><meta property="og:description" content="O Elo pára a carga do MacBook no valor que escolhes e mantém o Mac a trabalhar de tampa fechada. Grátis para macOS 14 ou mais recente.">
+  <meta property="og:url" content="https://elo-remote.pages.dev/pt/">
+  <meta property="og:image" content="https://elo-remote.pages.dev/assets/img/elo-256.png">
+  <link rel="icon" href="/assets/img/favicon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/elo-256.png">
+  <link rel="stylesheet" href="/assets/css/elo.css?v=13">
+  <script src="/assets/js/elo.js?v=11" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Elo","operatingSystem":"macOS 14+","applicationCategory":"UtilitiesApplication","url":"https://elo-remote.pages.dev/pt/","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+</head>
+<body>
+  <canvas class="rasto" aria-hidden="true" data-rasto></canvas>
+  <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
+
+  <header class="barra">
+    <a class="marca" href="/pt/" aria-label="Elo — página inicial"><img src="/assets/img/favicon-64.png" alt="" width="28" height="28"><span>Elo</span></a>
+    <button class="barra__menu" type="button" aria-expanded="false" aria-controls="nav-principal" aria-label="Principal" data-menu><span></span><span></span></button>
+    <nav class="barra__nav" id="nav-principal" aria-label="Principal">
+      <a href="/pt/#remoto">Controlo remoto</a>
+      <a href="/pt/contacto/">Contacto</a>
+      <a href="/pt/#precos">Preços</a>
+      <a href="https://login-elo-remote.pages.dev/">Abrir no navegador</a>
+    </nav>
+    <a class="botao botao--pequeno iman" href="https://github.com/mozuraa/elo-releases/releases/latest" data-descarregar>Descarregar</a>
+  </header>
+
+  <main id="conteudo" class="pagina">
+    <article class="pagina__corpo">
+      <h1 class="pagina__titulo">A minha conta</h1>
+      
+      <div class="conta" data-conta>
+  <!-- Entrar -->
+  <section class="conta-cartao" data-vista="entrar" hidden>
+    <h2>Entra na tua conta</h2>
+    <p>Escreve o teu email. Enviamos-te um código para entrares, sem palavra-passe.</p>
+    <form data-form="email" novalidate>
+      <label class="campo"><span>Email</span>
+        <input type="email" name="email" autocomplete="email" inputmode="email" required maxlength="200"></label>
+      <button class="botao" type="submit">Enviar código</button>
+    </form>
+    <form data-form="codigo" hidden novalidate>
+      <p data-codigo-texto></p>
+      <label class="campo"><span>Código</span>
+        <input class="campo__codigo" type="text" name="codigo" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6,8}" maxlength="8" required></label>
+      <div class="conta-acoes">
+        <button class="botao" type="submit">Entrar</button>
+        <button class="botao botao--fantasma" type="button" data-outro-email>Usar outro email</button>
+      </div>
+    </form>
+    <p class="conta-erro" data-erro role="alert"></p>
+  </section>
+
+  <!-- Com sessão -->
+  <div data-vista="conta" hidden>
+    <p class="conta-sessao"><span>Sessão iniciada como</span> <strong data-email></strong>
+      <button class="conta-link" type="button" data-sair>Terminar sessão</button></p>
+
+    <section class="conta-cartao">
+      <h2>Plano</h2>
+      <p class="conta-plano"><strong data-plano></strong> <span data-plano-ate></span></p>
+    </section>
+
+    <section class="conta-cartao" data-pagamento>
+      <h2>Pagamento e faturas</h2>
+      <p>Muda a forma de pagamento, vê e descarrega as faturas ou muda de plano.</p>
+      <button class="botao" type="button" data-portal>Gerir pagamento</button>
+      <p class="conta-nota" data-portal-nota hidden>Os pagamentos chegam em breve. Por agora não há nada a pagar.</p>
+    </section>
+
+    <section class="conta-cartao">
+      <h2>Aparelhos</h2>
+      <p>Aparelhos com sessão iniciada nesta conta. Ao remover um, a sessão desse aparelho termina.</p>
+      <ul class="conta-lista" data-aparelhos></ul>
+      <p class="conta-nota" data-aparelhos-vazio hidden>Ainda não há aparelhos. Inicia sessão no Elo do Mac, do iPhone ou do iPad.</p>
+    </section>
+
+    <section class="conta-cartao">
+      <h2>Dados de faturação</h2>
+      <p>Aparecem nas tuas faturas.</p>
+      <form class="conta-grelha" data-form="dados" novalidate>
+        <label class="campo"><span>Nome</span><input name="nome" autocomplete="name" maxlength="120"></label>
+        <label class="campo"><span>Empresa (opcional)</span><input name="empresa" autocomplete="organization" maxlength="120"></label>
+        <label class="campo"><span>NIF</span><input name="nif" maxlength="32" autocomplete="off"></label>
+        <label class="campo"><span>País</span><select name="pais" autocomplete="country" data-paises></select></label>
+        <label class="campo conta-grelha__largo"><span>Morada</span><input name="morada" autocomplete="street-address" maxlength="200"></label>
+        <label class="campo"><span>Código postal</span><input name="codigo_postal" autocomplete="postal-code" maxlength="20"></label>
+        <label class="campo"><span>Cidade</span><input name="cidade" autocomplete="address-level2" maxlength="80"></label>
+        <div class="conta-acoes conta-grelha__largo">
+          <button class="botao" type="submit">Guardar</button>
+          <span class="conta-ok" data-guardado role="status"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="conta-cartao">
+      <h2>Email da conta</h2>
+      <form data-form="mudar-email" novalidate>
+        <label class="campo"><span>Email</span><input type="email" name="email" autocomplete="email" maxlength="200" required></label>
+        <div class="conta-acoes">
+          <button class="botao botao--fantasma" type="submit">Mudar email</button>
+          <span class="conta-ok" data-email-ok role="status"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="conta-cartao conta-cartao--perigo">
+      <h2>Apagar conta</h2>
+      <p>Apaga a conta, os dados de faturação e a lista de aparelhos. As subscrições ativas são canceladas. Não dá para desfazer.</p>
+      <button class="botao botao--fantasma conta-perigo" type="button" data-apagar>Apagar conta</button>
+      <form data-form="apagar" hidden novalidate>
+        <label class="campo"><span>Para confirmar, escreve o teu email:</span><input type="email" name="email" autocomplete="off" required></label>
+        <div class="conta-acoes">
+          <button class="botao conta-perigo--cheio" type="submit">Apagar conta</button>
+          <button class="botao botao--fantasma" type="button" data-apagar-cancelar>Cancelar</button>
+        </div>
+      </form>
+    </section>
+    <p class="conta-erro" data-erro-conta role="alert"></p>
+  </div>
+  <p class="conta-nota" data-a-carregar>A carregar…</p>
+</div>
+<script type="application/json" id="conta-t">{"conta_titulo":"A minha conta","conta_nav":"Conta","conta_entrar_t":"Entra na tua conta","conta_entrar_x":"Escreve o teu email. Enviamos-te um código para entrares, sem palavra-passe.","conta_email":"Email","conta_enviar":"Enviar código","conta_codigo":"Código","conta_codigo_x":"Enviámos um código para %s. Se não o encontrares, vê no spam.","conta_confirmar":"Entrar","conta_outro_email":"Usar outro email","conta_sessao":"Sessão iniciada como","conta_sair":"Terminar sessão","conta_plano_t":"Plano","conta_gratis":"Grátis","conta_pro":"Pro","conta_pro_ate":"ativo até %s","conta_pag_t":"Pagamento e faturas","conta_pag_x":"Muda a forma de pagamento, vê e descarrega as faturas ou muda de plano.","conta_pag_botao":"Gerir pagamento","conta_pag_breve":"Os pagamentos chegam em breve. Por agora não há nada a pagar.","conta_aparelhos_t":"Aparelhos","conta_aparelhos_x":"Aparelhos com sessão iniciada nesta conta. Ao remover um, a sessão desse aparelho termina.","conta_aparelhos_vazio":"Ainda não há aparelhos. Inicia sessão no Elo do Mac, do iPhone ou do iPad.","conta_este":"este aparelho","conta_remover":"Remover","conta_visto":"último uso: %s","conta_dados_t":"Dados de faturação","conta_dados_x":"Aparecem nas tuas faturas.","conta_nome":"Nome","conta_empresa":"Empresa (opcional)","conta_nif":"NIF","conta_morada":"Morada","conta_cp":"Código postal","conta_cidade":"Cidade","conta_pais":"País","conta_guardar":"Guardar","conta_guardado":"Guardado","conta_email_t":"Email da conta","conta_email_mudar":"Mudar email","conta_email_enviado":"Enviámos uma confirmação para o novo email. A mudança só acontece depois de a confirmares.","conta_apagar_t":"Apagar conta","conta_apagar_x":"Apaga a conta, os dados de faturação e a lista de aparelhos. As subscrições ativas são canceladas. Não dá para desfazer.","conta_apagar_botao":"Apagar conta","conta_apagar_confirmar":"Para confirmar, escreve o teu email:","conta_cancelar":"Cancelar","conta_erro":"Algo correu mal. Tenta outra vez.","conta_erro_codigo":"Código errado ou expirado.","conta_erro_espera":"Demasiados pedidos. Espera um minuto e tenta outra vez.","conta_a_carregar":"A carregar…"}</script>
+<script src="/assets/js/conta.js?v=2" defer></script>
+
+    </article>
+  </main>
+
+  <footer class="rodape">
+    <span>© 2026 Elo · Feito em Portugal</span>
+    <nav aria-label="Ligações">
+      <a href="https://github.com/mozuraa/elo-releases/releases">Novidades</a>
+      <a href="/pt/ajuda/">Ajuda</a>
+      <a href="/pt/guia/">Guia</a>
+      <a href="/pt/contacto/">Contacto</a>
+      <a href="/pt/conta/">Conta</a>
+      <a href="/pt/privacidade/">Privacidade</a>
+      <a href="/pt/termos/">Termos</a>
+      <a href="https://www.livroreclamacoes.pt/" rel="noopener">Livro de Reclamações</a>
+    </nav>
+    <label><span class="visivel-so-leitor">Língua</span><select data-linguas><option value="en">English</option><option value="ar">العربية</option><option value="bn">বাংলা</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="hi">हिन्दी</option><option value="id">Bahasa Indonesia</option><option value="ja">日本語</option><option value="mr">मराठी</option><option value="pt" selected>Português</option><option value="pt-br">Português (Brasil)</option><option value="ru">Русский</option><option value="ur">اردو</option><option value="zh-hans">简体中文</option></select></label>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="mr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>माझे खाते — Elo</title>
+  <meta name="description" content="माझे खाते — Elo">
+  <link rel="canonical" href="https://elo-remote.pages.dev/mr/conta/">
+  <link rel="alternate" hreflang="en" href="https://elo-remote.pages.dev/en/conta/">
+  <link rel="alternate" hreflang="ar" href="https://elo-remote.pages.dev/ar/conta/">
+  <link rel="alternate" hreflang="bn" href="https://elo-remote.pages.dev/bn/conta/">
+  <link rel="alternate" hreflang="de" href="https://elo-remote.pages.dev/de/conta/">
+  <link rel="alternate" hreflang="es" href="https://elo-remote.pages.dev/es/conta/">
+  <link rel="alternate" hreflang="fr" href="https://elo-remote.pages.dev/fr/conta/">
+  <link rel="alternate" hreflang="hi" href="https://elo-remote.pages.dev/hi/conta/">
+  <link rel="alternate" hreflang="id" href="https://elo-remote.pages.dev/id/conta/">
+  <link rel="alternate" hreflang="ja" href="https://elo-remote.pages.dev/ja/conta/">
+  <link rel="alternate" hreflang="mr" href="https://elo-remote.pages.dev/mr/conta/">
+  <link rel="alternate" hreflang="pt-PT" href="https://elo-remote.pages.dev/pt/conta/">
+  <link rel="alternate" hreflang="pt-BR" href="https://elo-remote.pages.dev/pt-br/conta/">
+  <link rel="alternate" hreflang="ru" href="https://elo-remote.pages.dev/ru/conta/">
+  <link rel="alternate" hreflang="ur" href="https://elo-remote.pages.dev/ur/conta/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://elo-remote.pages.dev/zh-hans/conta/">
+  <link rel="alternate" hreflang="x-default" href="https://elo-remote.pages.dev/en/conta/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#07090c" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Elo">
+  <meta property="og:title" content="Elo — तुमच्या Mac ची बॅटरी तुम्ही म्हणाल तिथेच थांबते"><meta property="og:description" content="Elo तुमच्या MacBook चे चार्जिंग तुम्ही निवडलेल्या पातळीवर थांबवते आणि झाकण बंद असतानाही Mac काम करत ठेवते. macOS 14 किंवा नव्यासाठी मोफत.">
+  <meta property="og:url" content="https://elo-remote.pages.dev/mr/">
+  <meta property="og:image" content="https://elo-remote.pages.dev/assets/img/elo-256.png">
+  <link rel="icon" href="/assets/img/favicon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/elo-256.png">
+  <link rel="stylesheet" href="/assets/css/elo.css?v=13">
+  <script src="/assets/js/elo.js?v=11" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Elo","operatingSystem":"macOS 14+","applicationCategory":"UtilitiesApplication","url":"https://elo-remote.pages.dev/mr/","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+</head>
+<body>
+  <canvas class="rasto" aria-hidden="true" data-rasto></canvas>
+  <a class="saltar" href="#conteudo">मजकुराकडे जा</a>
+
+  <header class="barra">
+    <a class="marca" href="/mr/" aria-label="Elo — मुख्यपृष्ठ"><img src="/assets/img/favicon-64.png" alt="" width="28" height="28"><span>Elo</span></a>
+    <button class="barra__menu" type="button" aria-expanded="false" aria-controls="nav-principal" aria-label="मुख्य" data-menu><span></span><span></span></button>
+    <nav class="barra__nav" id="nav-principal" aria-label="मुख्य">
+      <a href="/mr/#remoto">रिमोट कंट्रोल</a>
+      <a href="/mr/contacto/">संपर्क</a>
+      <a href="/mr/#precos">किंमती</a>
+      <a href="https://login-elo-remote.pages.dev/">ब्राउझरमध्ये उघडा</a>
+    </nav>
+    <a class="botao botao--pequeno iman" href="https://github.com/mozuraa/elo-releases/releases/latest" data-descarregar>डाउनलोड</a>
+  </header>
+
+  <main id="conteudo" class="pagina">
+    <article class="pagina__corpo">
+      <h1 class="pagina__titulo">माझे खाते</h1>
+      
+      <div class="conta" data-conta>
+  <!-- Entrar -->
+  <section class="conta-cartao" data-vista="entrar" hidden>
+    <h2>तुमच्या खात्यात साइन इन करा</h2>
+    <p>तुमचा ईमेल लिहा. साइन इनसाठी आम्ही कोड पाठवू — पासवर्डची गरज नाही.</p>
+    <form data-form="email" novalidate>
+      <label class="campo"><span>ईमेल</span>
+        <input type="email" name="email" autocomplete="email" inputmode="email" required maxlength="200"></label>
+      <button class="botao" type="submit">कोड पाठवा</button>
+    </form>
+    <form data-form="codigo" hidden novalidate>
+      <p data-codigo-texto></p>
+      <label class="campo"><span>कोड</span>
+        <input class="campo__codigo" type="text" name="codigo" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6,8}" maxlength="8" required></label>
+      <div class="conta-acoes">
+        <button class="botao" type="submit">साइन इन</button>
+        <button class="botao botao--fantasma" type="button" data-outro-email>दुसरा ईमेल वापरा</button>
+      </div>
+    </form>
+    <p class="conta-erro" data-erro role="alert"></p>
+  </section>
+
+  <!-- Com sessão -->
+  <div data-vista="conta" hidden>
+    <p class="conta-sessao"><span>यानुसार साइन इन:</span> <strong data-email></strong>
+      <button class="conta-link" type="button" data-sair>साइन आउट</button></p>
+
+    <section class="conta-cartao">
+      <h2>प्लॅन</h2>
+      <p class="conta-plano"><strong data-plano></strong> <span data-plano-ate></span></p>
+    </section>
+
+    <section class="conta-cartao" data-pagamento>
+      <h2>पेमेंट आणि इनव्हॉइस</h2>
+      <p>पेमेंटची पद्धत बदला, इनव्हॉइस पाहा व डाउनलोड करा, किंवा प्लॅन बदला.</p>
+      <button class="botao" type="button" data-portal>पेमेंट व्यवस्थापित करा</button>
+      <p class="conta-nota" data-portal-nota hidden>पेमेंट लवकरच येत आहे. सध्या काहीही भरायचे नाही.</p>
+    </section>
+
+    <section class="conta-cartao">
+      <h2>डिव्हाइस</h2>
+      <p>या खात्यात साइन इन केलेली डिव्हाइस. एखादे काढल्यास ते डिव्हाइस साइन आउट होते.</p>
+      <ul class="conta-lista" data-aparelhos></ul>
+      <p class="conta-nota" data-aparelhos-vazio hidden>अजून कोणतेही डिव्हाइस नाही. तुमच्या Mac, iPhone किंवा iPad वरील Elo मध्ये साइन इन करा.</p>
+    </section>
+
+    <section class="conta-cartao">
+      <h2>बिलिंग तपशील</h2>
+      <p>हे तुमच्या इनव्हॉइसवर दिसतात.</p>
+      <form class="conta-grelha" data-form="dados" novalidate>
+        <label class="campo"><span>नाव</span><input name="nome" autocomplete="name" maxlength="120"></label>
+        <label class="campo"><span>कंपनी (ऐच्छिक)</span><input name="empresa" autocomplete="organization" maxlength="120"></label>
+        <label class="campo"><span>कर क्रमांक / GSTIN</span><input name="nif" maxlength="32" autocomplete="off"></label>
+        <label class="campo"><span>देश</span><select name="pais" autocomplete="country" data-paises></select></label>
+        <label class="campo conta-grelha__largo"><span>पत्ता</span><input name="morada" autocomplete="street-address" maxlength="200"></label>
+        <label class="campo"><span>पिन कोड</span><input name="codigo_postal" autocomplete="postal-code" maxlength="20"></label>
+        <label class="campo"><span>शहर</span><input name="cidade" autocomplete="address-level2" maxlength="80"></label>
+        <div class="conta-acoes conta-grelha__largo">
+          <button class="botao" type="submit">जतन करा</button>
+          <span class="conta-ok" data-guardado role="status"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="conta-cartao">
+      <h2>खात्याचा ईमेल</h2>
+      <form data-form="mudar-email" novalidate>
+        <label class="campo"><span>ईमेल</span><input type="email" name="email" autocomplete="email" maxlength="200" required></label>
+        <div class="conta-acoes">
+          <button class="botao botao--fantasma" type="submit">ईमेल बदला</button>
+          <span class="conta-ok" data-email-ok role="status"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="conta-cartao conta-cartao--perigo">
+      <h2>खाते हटवा</h2>
+      <p>खाते, बिलिंग तपशील आणि डिव्हाइस यादी हटवली जाते. सक्रिय सदस्यता रद्द होतात. हे पूर्ववत करता येत नाही.</p>
+      <button class="botao botao--fantasma conta-perigo" type="button" data-apagar>खाते हटवा</button>
+      <form data-form="apagar" hidden novalidate>
+        <label class="campo"><span>पुष्टी करण्यासाठी तुमचा ईमेल लिहा:</span><input type="email" name="email" autocomplete="off" required></label>
+        <div class="conta-acoes">
+          <button class="botao conta-perigo--cheio" type="submit">खाते हटवा</button>
+          <button class="botao botao--fantasma" type="button" data-apagar-cancelar>रद्द करा</button>
+        </div>
+      </form>
+    </section>
+    <p class="conta-erro" data-erro-conta role="alert"></p>
+  </div>
+  <p class="conta-nota" data-a-carregar>लोड होत आहे…</p>
+</div>
+<script type="application/json" id="conta-t">{"conta_titulo":"माझे खाते","conta_nav":"खाते","conta_entrar_t":"तुमच्या खात्यात साइन इन करा","conta_entrar_x":"तुमचा ईमेल लिहा. साइन इनसाठी आम्ही कोड पाठवू — पासवर्डची गरज नाही.","conta_email":"ईमेल","conta_enviar":"कोड पाठवा","conta_codigo":"कोड","conta_codigo_x":"आम्ही %s वर कोड पाठवला आहे. सापडला नाही तर स्पॅम पाहा.","conta_confirmar":"साइन इन","conta_outro_email":"दुसरा ईमेल वापरा","conta_sessao":"यानुसार साइन इन:","conta_sair":"साइन आउट","conta_plano_t":"प्लॅन","conta_gratis":"मोफत","conta_pro":"Pro","conta_pro_ate":"%s पर्यंत सक्रिय","conta_pag_t":"पेमेंट आणि इनव्हॉइस","conta_pag_x":"पेमेंटची पद्धत बदला, इनव्हॉइस पाहा व डाउनलोड करा, किंवा प्लॅन बदला.","conta_pag_botao":"पेमेंट व्यवस्थापित करा","conta_pag_breve":"पेमेंट लवकरच येत आहे. सध्या काहीही भरायचे नाही.","conta_aparelhos_t":"डिव्हाइस","conta_aparelhos_x":"या खात्यात साइन इन केलेली डिव्हाइस. एखादे काढल्यास ते डिव्हाइस साइन आउट होते.","conta_aparelhos_vazio":"अजून कोणतेही डिव्हाइस नाही. तुमच्या Mac, iPhone किंवा iPad वरील Elo मध्ये साइन इन करा.","conta_este":"हे डिव्हाइस","conta_remover":"काढा","conta_visto":"शेवटचा वापर: %s","conta_dados_t":"बिलिंग तपशील","conta_dados_x":"हे तुमच्या इनव्हॉइसवर दिसतात.","conta_nome":"नाव","conta_empresa":"कंपनी (ऐच्छिक)","conta_nif":"कर क्रमांक / GSTIN","conta_morada":"पत्ता","conta_cp":"पिन कोड","conta_cidade":"शहर","conta_pais":"देश","conta_guardar":"जतन करा","conta_guardado":"जतन केले","conta_email_t":"खात्याचा ईमेल","conta_email_mudar":"ईमेल बदला","conta_email_enviado":"आम्ही नवीन ईमेलवर पुष्टीकरण पाठवले आहे. पुष्टी केल्यानंतरच बदल होईल.","conta_apagar_t":"खाते हटवा","conta_apagar_x":"खाते, बिलिंग तपशील आणि डिव्हाइस यादी हटवली जाते. सक्रिय सदस्यता रद्द होतात. हे पूर्ववत करता येत नाही.","conta_apagar_botao":"खाते हटवा","conta_apagar_confirmar":"पुष्टी करण्यासाठी तुमचा ईमेल लिहा:","conta_cancelar":"रद्द करा","conta_erro":"काहीतरी चुकले. पुन्हा प्रयत्न करा.","conta_erro_codigo":"कोड चुकीचा आहे किंवा कालबाह्य झाला आहे.","conta_erro_espera":"खूप जास्त विनंत्या. एक मिनिट थांबून पुन्हा प्रयत्न करा.","conta_a_carregar":"लोड होत आहे…"}</script>
+<script src="/assets/js/conta.js?v=2" defer></script>
+
+    </article>
+  </main>
+
+  <footer class="rodape">
+    <span>© 2026 Elo · पोर्तुगालमध्ये बनवले</span>
+    <nav aria-label="दुवे">
+      <a href="https://github.com/mozuraa/elo-releases/releases">नवीन काय</a>
+      <a href="/mr/ajuda/">मदत</a>
+      <a href="/mr/guia/">मार्गदर्शक</a>
+      <a href="/mr/contacto/">संपर्क</a>
+      <a href="/mr/conta/">खाते</a>
+      <a href="/mr/privacidade/">गोपनीयता</a>
+      <a href="/mr/termos/">अटी</a>
+      <a href="https://www.livroreclamacoes.pt/" rel="noopener">तक्रार पुस्तिका (PT)</a>
+    </nav>
+    <label><span class="visivel-so-leitor">भाषा</span><select data-linguas><option value="en">English</option><option value="ar">العربية</option><option value="bn">বাংলা</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="hi">हिन्दी</option><option value="id">Bahasa Indonesia</option><option value="ja">日本語</option><option value="mr" selected>मराठी</option><option value="pt">Português</option><option value="pt-br">Português (Brasil)</option><option value="ru">Русский</option><option value="ur">اردو</option><option value="zh-hans">简体中文</option></select></label>
+  </footer>
+</body>
+</html>

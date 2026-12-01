@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>حسابي — Elo</title>
+  <meta name="description" content="حسابي — Elo">
+  <link rel="canonical" href="https://elo-remote.pages.dev/ar/conta/">
+  <link rel="alternate" hreflang="en" href="https://elo-remote.pages.dev/en/conta/">
+  <link rel="alternate" hreflang="ar" href="https://elo-remote.pages.dev/ar/conta/">
+  <link rel="alternate" hreflang="bn" href="https://elo-remote.pages.dev/bn/conta/">
+  <link rel="alternate" hreflang="de" href="https://elo-remote.pages.dev/de/conta/">
+  <link rel="alternate" hreflang="es" href="https://elo-remote.pages.dev/es/conta/">
+  <link rel="alternate" hreflang="fr" href="https://elo-remote.pages.dev/fr/conta/">
+  <link rel="alternate" hreflang="hi" href="https://elo-remote.pages.dev/hi/conta/">
+  <link rel="alternate" hreflang="id" href="https://elo-remote.pages.dev/id/conta/">
+  <link rel="alternate" hreflang="ja" href="https://elo-remote.pages.dev/ja/conta/">
+  <link rel="alternate" hreflang="mr" href="https://elo-remote.pages.dev/mr/conta/">
+  <link rel="alternate" hreflang="pt-PT" href="https://elo-remote.pages.dev/pt/conta/">
+  <link rel="alternate" hreflang="pt-BR" href="https://elo-remote.pages.dev/pt-br/conta/">
+  <link rel="alternate" hreflang="ru" href="https://elo-remote.pages.dev/ru/conta/">
+  <link rel="alternate" hreflang="ur" href="https://elo-remote.pages.dev/ur/conta/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://elo-remote.pages.dev/zh-hans/conta/">
+  <link rel="alternate" hreflang="x-default" href="https://elo-remote.pages.dev/en/conta/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#07090c" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Elo">
+  <meta property="og:title" content="Elo — بطارية جهاز Mac تتوقف حيث تقول أنت"><meta property="og:description" content="يوقف Elo شحن MacBook عند المستوى الذي تختاره ويُبقي جهاز Mac يعمل والغطاء مغلق. مجاني لنظام macOS 14 أو أحدث.">
+  <meta property="og:url" content="https://elo-remote.pages.dev/ar/">
+  <meta property="og:image" content="https://elo-remote.pages.dev/assets/img/elo-256.png">
+  <link rel="icon" href="/assets/img/favicon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/elo-256.png">
+  <link rel="stylesheet" href="/assets/css/elo.css?v=13">
+  <script src="/assets/js/elo.js?v=11" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Elo","operatingSystem":"macOS 14+","applicationCategory":"UtilitiesApplication","url":"https://elo-remote.pages.dev/ar/","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+</head>
+<body>
+  <canvas class="rasto" aria-hidden="true" data-rasto></canvas>
+  <a class="saltar" href="#conteudo">انتقل إلى المحتوى</a>
+
+  <header class="barra">
+    <a class="marca" href="/ar/" aria-label="Elo — الصفحة الرئيسية"><img src="/assets/img/favicon-64.png" alt="" width="28" height="28"><span>Elo</span></a>
+    <button class="barra__menu" type="button" aria-expanded="false" aria-controls="nav-principal" aria-label="الرئيسية" data-menu><span></span><span></span></button>
+    <nav class="barra__nav" id="nav-principal" aria-label="الرئيسية">
+      <a href="/ar/#remoto">التحكم عن بُعد</a>
+      <a href="/ar/contacto/">تواصل</a>
+      <a href="/ar/#precos">الأسعار</a>
+      <a href="https://login-elo-remote.pages.dev/">فتح في المتصفح</a>
+    </nav>
+    <a class="botao botao--pequeno iman" href="https://github.com/mozuraa/elo-releases/releases/latest" data-descarregar>تنزيل</a>
+  </header>
+
+  <main id="conteudo" class="pagina">
+    <article class="pagina__corpo">
+      <h1 class="pagina__titulo">حسابي</h1>
+      
+      <div class="conta" data-conta>
+  <!-- Entrar -->
+  <section class="conta-cartao" data-vista="entrar" hidden>
+    <h2>سجّل الدخول إلى حسابك</h2>
+    <p>اكتب بريدك الإلكتروني. سنرسل لك رمزًا لتسجيل الدخول، بدون كلمة مرور.</p>
+    <form data-form="email" novalidate>
+      <label class="campo"><span>البريد الإلكتروني</span>
+        <input type="email" name="email" autocomplete="email" inputmode="email" required maxlength="200"></label>
+      <button class="botao" type="submit">إرسال الرمز</button>
+    </form>
+    <form data-form="codigo" hidden novalidate>
+      <p data-codigo-texto></p>
+      <label class="campo"><span>الرمز</span>
+        <input class="campo__codigo" type="text" name="codigo" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6,8}" maxlength="8" required></label>
+      <div class="conta-acoes">
+        <button class="botao" type="submit">تسجيل الدخول</button>
+        <button class="botao botao--fantasma" type="button" data-outro-email>استخدام بريد آخر</button>
+      </div>
+    </form>
+    <p class="conta-erro" data-erro role="alert"></p>
+  </section>
+
+  <!-- Com sessão -->
+  <div data-vista="conta" hidden>
+    <p class="conta-sessao"><span>مسجّل الدخول باسم</span> <strong data-email></strong>
+      <button class="conta-link" type="button" data-sair>تسجيل الخروج</button></p>
+
+    <section class="conta-cartao">
+      <h2>الخطة</h2>
+      <p class="conta-plano"><strong data-plano></strong> <span data-plano-ate></span></p>
+    </section>
+
+    <section class="conta-cartao" data-pagamento>
+      <h2>الدفع والفواتير</h2>
+      <p>غيّر طريقة الدفع، واعرض الفواتير ونزّلها، أو غيّر الخطة.</p>
+      <button class="botao" type="button" data-portal>إدارة الدفع</button>
+      <p class="conta-nota" data-portal-nota hidden>الدفع قادم قريبًا. لا يوجد ما تدفعه حاليًا.</p>
+    </section>
+
+    <section class="conta-cartao">
+      <h2>الأجهزة</h2>
+      <p>الأجهزة المسجّل دخولها في هذا الحساب. عند إزالة جهاز يُسجَّل خروجه.</p>
+      <ul class="conta-lista" data-aparelhos></ul>
+      <p class="conta-nota" data-aparelhos-vazio hidden>لا توجد أجهزة بعد. سجّل الدخول إلى Elo على جهاز Mac أو iPhone أو iPad.</p>
+    </section>
+
+    <section class="conta-cartao">
+      <h2>بيانات الفوترة</h2>
+      <p>تظهر في فواتيرك.</p>
+      <form class="conta-grelha" data-form="dados" novalidate>
+        <label class="campo"><span>الاسم</span><input name="nome" autocomplete="name" maxlength="120"></label>
+        <label class="campo"><span>الشركة (اختياري)</span><input name="empresa" autocomplete="organization" maxlength="120"></label>
+        <label class="campo"><span>الرقم الضريبي</span><input name="nif" maxlength="32" autocomplete="off"></label>
+        <label class="campo"><span>البلد</span><select name="pais" autocomplete="country" data-paises></select></label>
+        <label class="campo conta-grelha__largo"><span>العنوان</span><input name="morada" autocomplete="street-address" maxlength="200"></label>
+        <label class="campo"><span>الرمز البريدي</span><input name="codigo_postal" autocomplete="postal-code" maxlength="20"></label>
+        <label class="campo"><span>المدينة</span><input name="cidade" autocomplete="address-level2" maxlength="80"></label>
+        <div class="conta-acoes conta-grelha__largo">
+          <button class="botao" type="submit">حفظ</button>
+          <span class="conta-ok" data-guardado role="status"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="conta-cartao">
+      <h2>بريد الحساب</h2>
+      <form data-form="mudar-email" novalidate>
+        <label class="campo"><span>البريد الإلكتروني</span><input type="email" name="email" autocomplete="email" maxlength="200" required></label>
+        <div class="conta-acoes">
+          <button class="botao botao--fantasma" type="submit">تغيير البريد</button>
+          <span class="conta-ok" data-email-ok role="status"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="conta-cartao conta-cartao--perigo">
+      <h2>حذف الحساب</h2>
+      <p>يحذف الحساب وبيانات الفوترة وقائمة الأجهزة. تُلغى الاشتراكات النشطة. لا يمكن التراجع عن ذلك.</p>
+      <button class="botao botao--fantasma conta-perigo" type="button" data-apagar>حذف الحساب</button>
+      <form data-form="apagar" hidden novalidate>
+        <label class="campo"><span>للتأكيد، اكتب بريدك الإلكتروني:</span><input type="email" name="email" autocomplete="off" required></label>
+        <div class="conta-acoes">
+          <button class="botao conta-perigo--cheio" type="submit">حذف الحساب</button>
+          <button class="botao botao--fantasma" type="button" data-apagar-cancelar>إلغاء</button>
+        </div>
+      </form>
+    </section>
+    <p class="conta-erro" data-erro-conta role="alert"></p>
+  </div>
+  <p class="conta-nota" data-a-carregar>جارٍ التحميل…</p>
+</div>
+<script type="application/json" id="conta-t">{"conta_titulo":"حسابي","conta_nav":"الحساب","conta_entrar_t":"سجّل الدخول إلى حسابك","conta_entrar_x":"اكتب بريدك الإلكتروني. سنرسل لك رمزًا لتسجيل الدخول، بدون كلمة مرور.","conta_email":"البريد الإلكتروني","conta_enviar":"إرسال الرمز","conta_codigo":"الرمز","conta_codigo_x":"أرسلنا رمزًا إلى %s. إن لم تجده، فتحقق من البريد العشوائي.","conta_confirmar":"تسجيل الدخول","conta_outro_email":"استخدام بريد آخر","conta_sessao":"مسجّل الدخول باسم","conta_sair":"تسجيل الخروج","conta_plano_t":"الخطة","conta_gratis":"مجانية","conta_pro":"Pro","conta_pro_ate":"نشطة حتى %s","conta_pag_t":"الدفع والفواتير","conta_pag_x":"غيّر طريقة الدفع، واعرض الفواتير ونزّلها، أو غيّر الخطة.","conta_pag_botao":"إدارة الدفع","conta_pag_breve":"الدفع قادم قريبًا. لا يوجد ما تدفعه حاليًا.","conta_aparelhos_t":"الأجهزة","conta_aparelhos_x":"الأجهزة المسجّل دخولها في هذا الحساب. عند إزالة جهاز يُسجَّل خروجه.","conta_aparelhos_vazio":"لا توجد أجهزة بعد. سجّل الدخول إلى Elo على جهاز Mac أو iPhone أو iPad.","conta_este":"هذا الجهاز","conta_remover":"إزالة","conta_visto":"آخر استخدام: %s","conta_dados_t":"بيانات الفوترة","conta_dados_x":"تظهر في فواتيرك.","conta_nome":"الاسم","conta_empresa":"الشركة (اختياري)","conta_nif":"الرقم الضريبي","conta_morada":"العنوان","conta_cp":"الرمز البريدي","conta_cidade":"المدينة","conta_pais":"البلد","conta_guardar":"حفظ","conta_guardado":"تم الحفظ","conta_email_t":"بريد الحساب","conta_email_mudar":"تغيير البريد","conta_email_enviado":"أرسلنا تأكيدًا إلى البريد الجديد. لن يتم التغيير إلا بعد تأكيده.","conta_apagar_t":"حذف الحساب","conta_apagar_x":"يحذف الحساب وبيانات الفوترة وقائمة الأجهزة. تُلغى الاشتراكات النشطة. لا يمكن التراجع عن ذلك.","conta_apagar_botao":"حذف الحساب","conta_apagar_confirmar":"للتأكيد، اكتب بريدك الإلكتروني:","conta_cancelar":"إلغاء","conta_erro":"حدث خطأ ما. حاول مرة أخرى.","conta_erro_codigo":"الرمز خاطئ أو منتهي الصلاحية.","conta_erro_espera":"طلبات كثيرة جدًا. انتظر دقيقة ثم حاول مرة أخرى.","conta_a_carregar":"جارٍ التحميل…"}</script>
+<script src="/assets/js/conta.js?v=2" defer></script>
+
+    </article>
+  </main>
+
+  <footer class="rodape">
+    <span>© 2026 Elo · صُنع في البرتغال</span>
+    <nav aria-label="روابط">
+      <a href="https://github.com/mozuraa/elo-releases/releases">الجديد</a>
+      <a href="/ar/ajuda/">مساعدة</a>
+      <a href="/ar/guia/">الدليل</a>
+      <a href="/ar/contacto/">تواصل</a>
+      <a href="/ar/conta/">الحساب</a>
+      <a href="/ar/privacidade/">الخصوصية</a>
+      <a href="/ar/termos/">الشروط</a>
+      <a href="https://www.livroreclamacoes.pt/" rel="noopener">سجل الشكاوى (البرتغال)</a>
+    </nav>
+    <label><span class="visivel-so-leitor">اللغة</span><select data-linguas><option value="en">English</option><option value="ar" selected>العربية</option><option value="bn">বাংলা</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="hi">हिन्दी</option><option value="id">Bahasa Indonesia</option><option value="ja">日本語</option><option value="mr">मराठी</option><option value="pt">Português</option><option value="pt-br">Português (Brasil)</option><option value="ru">Русский</option><option value="ur">اردو</option><option value="zh-hans">简体中文</option></select></label>
+  </footer>
+</body>
+</html>
