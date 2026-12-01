@@ -85,6 +85,12 @@
     <section class="conta-cartao">
       <h2>Plan</h2>
       <p class="conta-plano"><strong data-plano></strong> <span data-plano-ate></span></p>
+      <p class="conta-nota" data-pago hidden>¡Gracias! Pro estará activo en unos segundos.</p>
+      <div class="conta-comprar" data-comprar hidden>
+        <button class="botao" type="button" data-subscrever="anual">Anual · 19,99 € · 7 días gratis</button>
+        <button class="botao botao--fantasma" type="button" data-subscrever="mensal">Mensual · 2,99 €</button>
+        <p class="conta-nota">Cuenta obligatoria: entra con tu email y completa los datos de facturación antes de pagar. Pago seguro con Stripe. Cancela cuando quieras. Pro empieza enseguida, así que el derecho de desistimiento de 14 días termina al activarse.</p>
+      </div>
     </section>
 
     <section class="conta-cartao" data-pagamento>
@@ -103,6 +109,7 @@
 
     <section class="conta-cartao">
       <h2>Datos de facturación</h2>
+      <p class="conta-aviso" data-dados-falta hidden role="alert">Para suscribirte, rellena y guarda tus datos de facturación: nombre, dirección, código postal, ciudad y país. El NIF es opcional.</p>
       <p>Aparecen en tus facturas.</p>
       <form class="conta-grelha" data-form="dados" novalidate>
         <label class="campo"><span>Nombre</span><input name="nome" autocomplete="name" maxlength="120"></label>
@@ -146,8 +153,8 @@
   </div>
   <p class="conta-nota" data-a-carregar>Cargando…</p>
 </div>
-<script type="application/json" id="conta-t">{"conta_titulo":"Mi cuenta","conta_nav":"Cuenta","conta_entrar_t":"Entra en tu cuenta","conta_entrar_x":"Escribe tu email. Te enviamos un código para entrar, sin contraseña.","conta_email":"Email","conta_enviar":"Enviar código","conta_codigo":"Código","conta_codigo_x":"Hemos enviado un código a %s. Si no lo encuentras, mira en spam.","conta_confirmar":"Entrar","conta_outro_email":"Usar otro email","conta_sessao":"Sesión iniciada como","conta_sair":"Cerrar sesión","conta_plano_t":"Plan","conta_gratis":"Gratis","conta_pro":"Pro","conta_pro_ate":"activo hasta el %s","conta_pag_t":"Pago y facturas","conta_pag_x":"Cambia la forma de pago, consulta y descarga facturas o cambia de plan.","conta_pag_botao":"Gestionar pago","conta_pag_breve":"Los pagos llegan pronto. Por ahora no hay nada que pagar.","conta_aparelhos_t":"Dispositivos","conta_aparelhos_x":"Dispositivos con sesión iniciada en esta cuenta. Al quitar uno, se cierra su sesión.","conta_aparelhos_vazio":"Aún no hay dispositivos. Inicia sesión en Elo en tu Mac, iPhone o iPad.","conta_este":"este dispositivo","conta_remover":"Quitar","conta_visto":"último uso: %s","conta_dados_t":"Datos de facturación","conta_dados_x":"Aparecen en tus facturas.","conta_nome":"Nombre","conta_empresa":"Empresa (opcional)","conta_nif":"NIF / número fiscal","conta_morada":"Dirección","conta_cp":"Código postal","conta_cidade":"Ciudad","conta_pais":"País","conta_guardar":"Guardar","conta_guardado":"Guardado","conta_email_t":"Email de la cuenta","conta_email_mudar":"Cambiar email","conta_email_enviado":"Hemos enviado una confirmación al nuevo email. El cambio solo se hace cuando lo confirmes.","conta_apagar_t":"Eliminar cuenta","conta_apagar_x":"Elimina la cuenta, los datos de facturación y la lista de dispositivos. Las suscripciones activas se cancelan. No se puede deshacer.","conta_apagar_botao":"Eliminar cuenta","conta_apagar_confirmar":"Para confirmar, escribe tu email:","conta_cancelar":"Cancelar","conta_erro":"Algo salió mal. Inténtalo de nuevo.","conta_erro_codigo":"Código incorrecto o caducado.","conta_erro_espera":"Demasiadas solicitudes. Espera un minuto e inténtalo de nuevo.","conta_a_carregar":"Cargando…"}</script>
-<script src="/assets/js/conta.js?v=2" defer></script>
+<script type="application/json" id="conta-t">{"conta_titulo":"Mi cuenta","conta_nav":"Cuenta","conta_entrar_t":"Entra en tu cuenta","conta_entrar_x":"Escribe tu email. Te enviamos un código para entrar, sin contraseña.","conta_email":"Email","conta_enviar":"Enviar código","conta_codigo":"Código","conta_codigo_x":"Hemos enviado un código a %s. Si no lo encuentras, mira en spam.","conta_confirmar":"Entrar","conta_outro_email":"Usar otro email","conta_sessao":"Sesión iniciada como","conta_sair":"Cerrar sesión","conta_plano_t":"Plan","conta_gratis":"Gratis","conta_pro":"Pro","conta_pro_ate":"activo hasta el %s","conta_pag_t":"Pago y facturas","conta_pag_x":"Cambia la forma de pago, consulta y descarga facturas o cambia de plan.","conta_pag_botao":"Gestionar pago","conta_pag_breve":"Los pagos llegan pronto. Por ahora no hay nada que pagar.","conta_aparelhos_t":"Dispositivos","conta_aparelhos_x":"Dispositivos con sesión iniciada en esta cuenta. Al quitar uno, se cierra su sesión.","conta_aparelhos_vazio":"Aún no hay dispositivos. Inicia sesión en Elo en tu Mac, iPhone o iPad.","conta_este":"este dispositivo","conta_remover":"Quitar","conta_visto":"último uso: %s","conta_dados_t":"Datos de facturación","conta_dados_x":"Aparecen en tus facturas.","conta_nome":"Nombre","conta_empresa":"Empresa (opcional)","conta_nif":"NIF / número fiscal","conta_morada":"Dirección","conta_cp":"Código postal","conta_cidade":"Ciudad","conta_pais":"País","conta_guardar":"Guardar","conta_guardado":"Guardado","conta_email_t":"Email de la cuenta","conta_email_mudar":"Cambiar email","conta_email_enviado":"Hemos enviado una confirmación al nuevo email. El cambio solo se hace cuando lo confirmes.","conta_apagar_t":"Eliminar cuenta","conta_apagar_x":"Elimina la cuenta, los datos de facturación y la lista de dispositivos. Las suscripciones activas se cancelan. No se puede deshacer.","conta_apagar_botao":"Eliminar cuenta","conta_apagar_confirmar":"Para confirmar, escribe tu email:","conta_cancelar":"Cancelar","conta_erro":"Algo salió mal. Inténtalo de nuevo.","conta_erro_codigo":"Código incorrecto o caducado.","conta_erro_espera":"Demasiadas solicitudes. Espera un minuto e inténtalo de nuevo.","conta_a_carregar":"Cargando…","conta_pago":"¡Gracias! Pro estará activo en unos segundos.","conta_dados_falta":"Para suscribirte, rellena y guarda tus datos de facturación: nombre, dirección, código postal, ciudad y país. El NIF es opcional."}</script>
+<script src="/assets/js/conta.js?v=3" defer></script>
 
     </article>
   </main>

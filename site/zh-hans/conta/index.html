@@ -85,6 +85,12 @@
     <section class="conta-cartao">
       <h2>方案</h2>
       <p class="conta-plano"><strong data-plano></strong> <span data-plano-ate></span></p>
+      <p class="conta-nota" data-pago hidden>谢谢！Pro 将在几秒内启用。</p>
+      <div class="conta-comprar" data-comprar hidden>
+        <button class="botao" type="button" data-subscrever="anual">按年 · €19.99 · 免费 7 天</button>
+        <button class="botao botao--fantasma" type="button" data-subscrever="mensal">按月 · €2.99</button>
+        <p class="conta-nota">需要 Elo 账户：请用邮箱登录，并在付款前填写账单信息。 由 Stripe 安全付款，可随时取消。Pro 立即生效，因此 14 天撤回权在生效时结束。</p>
+      </div>
     </section>
 
     <section class="conta-cartao" data-pagamento>
@@ -103,6 +109,7 @@
 
     <section class="conta-cartao">
       <h2>账单信息</h2>
+      <p class="conta-aviso" data-dados-falta hidden role="alert">要订阅，请填写并保存账单信息：姓名、地址、邮编、城市和国家。税号可选。</p>
       <p>会显示在你的发票上。</p>
       <form class="conta-grelha" data-form="dados" novalidate>
         <label class="campo"><span>姓名</span><input name="nome" autocomplete="name" maxlength="120"></label>
@@ -146,8 +153,8 @@
   </div>
   <p class="conta-nota" data-a-carregar>正在加载…</p>
 </div>
-<script type="application/json" id="conta-t">{"conta_titulo":"我的账户","conta_nav":"账户","conta_entrar_t":"登录你的账户","conta_entrar_x":"输入你的邮箱。我们会发送验证码让你登录，无需密码。","conta_email":"邮箱","conta_enviar":"发送验证码","conta_codigo":"验证码","conta_codigo_x":"我们已向 %s 发送验证码。如果找不到，请查看垃圾邮件。","conta_confirmar":"登录","conta_outro_email":"使用其他邮箱","conta_sessao":"已登录：","conta_sair":"退出登录","conta_plano_t":"方案","conta_gratis":"免费","conta_pro":"Pro","conta_pro_ate":"有效期至 %s","conta_pag_t":"付款与发票","conta_pag_x":"更改付款方式、查看和下载发票，或更换方案。","conta_pag_botao":"管理付款","conta_pag_breve":"付款功能即将推出。目前无需付款。","conta_aparelhos_t":"设备","conta_aparelhos_x":"已登录此账户的设备。移除后，该设备将退出登录。","conta_aparelhos_vazio":"还没有设备。请在 Mac、iPhone 或 iPad 上的 Elo 中登录。","conta_este":"此设备","conta_remover":"移除","conta_visto":"上次使用：%s","conta_dados_t":"账单信息","conta_dados_x":"会显示在你的发票上。","conta_nome":"姓名","conta_empresa":"公司（可选）","conta_nif":"税号","conta_morada":"地址","conta_cp":"邮政编码","conta_cidade":"城市","conta_pais":"国家/地区","conta_guardar":"保存","conta_guardado":"已保存","conta_email_t":"账户邮箱","conta_email_mudar":"更改邮箱","conta_email_enviado":"我们已向新邮箱发送确认邮件。确认后才会更改。","conta_apagar_t":"删除账户","conta_apagar_x":"删除账户、账单信息和设备列表。有效订阅将被取消。此操作无法撤销。","conta_apagar_botao":"删除账户","conta_apagar_confirmar":"请输入你的邮箱以确认：","conta_cancelar":"取消","conta_erro":"出了点问题，请重试。","conta_erro_codigo":"验证码错误或已过期。","conta_erro_espera":"请求过多。请等一分钟后再试。","conta_a_carregar":"正在加载…"}</script>
-<script src="/assets/js/conta.js?v=2" defer></script>
+<script type="application/json" id="conta-t">{"conta_titulo":"我的账户","conta_nav":"账户","conta_entrar_t":"登录你的账户","conta_entrar_x":"输入你的邮箱。我们会发送验证码让你登录，无需密码。","conta_email":"邮箱","conta_enviar":"发送验证码","conta_codigo":"验证码","conta_codigo_x":"我们已向 %s 发送验证码。如果找不到，请查看垃圾邮件。","conta_confirmar":"登录","conta_outro_email":"使用其他邮箱","conta_sessao":"已登录：","conta_sair":"退出登录","conta_plano_t":"方案","conta_gratis":"免费","conta_pro":"Pro","conta_pro_ate":"有效期至 %s","conta_pag_t":"付款与发票","conta_pag_x":"更改付款方式、查看和下载发票，或更换方案。","conta_pag_botao":"管理付款","conta_pag_breve":"付款功能即将推出。目前无需付款。","conta_aparelhos_t":"设备","conta_aparelhos_x":"已登录此账户的设备。移除后，该设备将退出登录。","conta_aparelhos_vazio":"还没有设备。请在 Mac、iPhone 或 iPad 上的 Elo 中登录。","conta_este":"此设备","conta_remover":"移除","conta_visto":"上次使用：%s","conta_dados_t":"账单信息","conta_dados_x":"会显示在你的发票上。","conta_nome":"姓名","conta_empresa":"公司（可选）","conta_nif":"税号","conta_morada":"地址","conta_cp":"邮政编码","conta_cidade":"城市","conta_pais":"国家/地区","conta_guardar":"保存","conta_guardado":"已保存","conta_email_t":"账户邮箱","conta_email_mudar":"更改邮箱","conta_email_enviado":"我们已向新邮箱发送确认邮件。确认后才会更改。","conta_apagar_t":"删除账户","conta_apagar_x":"删除账户、账单信息和设备列表。有效订阅将被取消。此操作无法撤销。","conta_apagar_botao":"删除账户","conta_apagar_confirmar":"请输入你的邮箱以确认：","conta_cancelar":"取消","conta_erro":"出了点问题，请重试。","conta_erro_codigo":"验证码错误或已过期。","conta_erro_espera":"请求过多。请等一分钟后再试。","conta_a_carregar":"正在加载…","conta_pago":"谢谢！Pro 将在几秒内启用。","conta_dados_falta":"要订阅，请填写并保存账单信息：姓名、地址、邮编、城市和国家。税号可选。"}</script>
+<script src="/assets/js/conta.js?v=3" defer></script>
 
     </article>
   </main>

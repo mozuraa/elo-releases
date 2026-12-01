@@ -85,6 +85,12 @@
     <section class="conta-cartao">
       <h2>Plano</h2>
       <p class="conta-plano"><strong data-plano></strong> <span data-plano-ate></span></p>
+      <p class="conta-nota" data-pago hidden>Obrigado! O Pro será ativado em poucos segundos.</p>
+      <div class="conta-comprar" data-comprar hidden>
+        <button class="botao" type="button" data-subscrever="anual">Anual · 19,99 € · 7 dias grátis</button>
+        <button class="botao botao--fantasma" type="button" data-subscrever="mensal">Mensal · 2,99 €</button>
+        <p class="conta-nota">Conta obrigatória: entre com seu email e preencha os dados de faturamento antes de pagar. Pagamento seguro pelo Stripe. Cancele quando quiser. O Pro começa na hora, então o direito de desistência de 14 dias termina quando ele é ativado.</p>
+      </div>
     </section>
 
     <section class="conta-cartao" data-pagamento>
@@ -103,6 +109,7 @@
 
     <section class="conta-cartao">
       <h2>Dados de cobrança</h2>
+      <p class="conta-aviso" data-dados-falta hidden role="alert">Para assinar, preencha e salve seus dados de faturamento: nome, endereço, código postal, cidade e país. O NIF é opcional.</p>
       <p>Aparecem nas suas faturas.</p>
       <form class="conta-grelha" data-form="dados" novalidate>
         <label class="campo"><span>Nome</span><input name="nome" autocomplete="name" maxlength="120"></label>
@@ -146,8 +153,8 @@
   </div>
   <p class="conta-nota" data-a-carregar>Carregando…</p>
 </div>
-<script type="application/json" id="conta-t">{"conta_titulo":"Minha conta","conta_nav":"Conta","conta_entrar_t":"Entre na sua conta","conta_entrar_x":"Digite seu e-mail. Enviamos um código para você entrar, sem senha.","conta_email":"E-mail","conta_enviar":"Enviar código","conta_codigo":"Código","conta_codigo_x":"Enviamos um código para %s. Se não encontrar, veja no spam.","conta_confirmar":"Entrar","conta_outro_email":"Usar outro e-mail","conta_sessao":"Conectado como","conta_sair":"Sair","conta_plano_t":"Plano","conta_gratis":"Grátis","conta_pro":"Pro","conta_pro_ate":"ativo até %s","conta_pag_t":"Pagamento e notas fiscais","conta_pag_x":"Mude a forma de pagamento, veja e baixe as faturas ou mude de plano.","conta_pag_botao":"Gerenciar pagamento","conta_pag_breve":"Os pagamentos chegam em breve. Por enquanto não há nada a pagar.","conta_aparelhos_t":"Aparelhos","conta_aparelhos_x":"Aparelhos conectados a esta conta. Ao remover um, a sessão desse aparelho termina.","conta_aparelhos_vazio":"Ainda não há aparelhos. Entre no Elo do Mac, do iPhone ou do iPad.","conta_este":"este aparelho","conta_remover":"Remover","conta_visto":"último uso: %s","conta_dados_t":"Dados de cobrança","conta_dados_x":"Aparecem nas suas faturas.","conta_nome":"Nome","conta_empresa":"Empresa (opcional)","conta_nif":"CPF/CNPJ ou nº fiscal","conta_morada":"Endereço","conta_cp":"CEP","conta_cidade":"Cidade","conta_pais":"País","conta_guardar":"Salvar","conta_guardado":"Salvo","conta_email_t":"E-mail da conta","conta_email_mudar":"Mudar e-mail","conta_email_enviado":"Enviamos uma confirmação para o novo e-mail. A mudança só acontece depois que você confirmar.","conta_apagar_t":"Excluir conta","conta_apagar_x":"Exclui a conta, os dados de cobrança e a lista de aparelhos. As assinaturas ativas são canceladas. Não dá para desfazer.","conta_apagar_botao":"Excluir conta","conta_apagar_confirmar":"Para confirmar, digite seu e-mail:","conta_cancelar":"Cancelar","conta_erro":"Algo deu errado. Tente de novo.","conta_erro_codigo":"Código errado ou expirado.","conta_erro_espera":"Muitos pedidos. Espere um minuto e tente de novo.","conta_a_carregar":"Carregando…"}</script>
-<script src="/assets/js/conta.js?v=2" defer></script>
+<script type="application/json" id="conta-t">{"conta_titulo":"Minha conta","conta_nav":"Conta","conta_entrar_t":"Entre na sua conta","conta_entrar_x":"Digite seu e-mail. Enviamos um código para você entrar, sem senha.","conta_email":"E-mail","conta_enviar":"Enviar código","conta_codigo":"Código","conta_codigo_x":"Enviamos um código para %s. Se não encontrar, veja no spam.","conta_confirmar":"Entrar","conta_outro_email":"Usar outro e-mail","conta_sessao":"Conectado como","conta_sair":"Sair","conta_plano_t":"Plano","conta_gratis":"Grátis","conta_pro":"Pro","conta_pro_ate":"ativo até %s","conta_pag_t":"Pagamento e notas fiscais","conta_pag_x":"Mude a forma de pagamento, veja e baixe as faturas ou mude de plano.","conta_pag_botao":"Gerenciar pagamento","conta_pag_breve":"Os pagamentos chegam em breve. Por enquanto não há nada a pagar.","conta_aparelhos_t":"Aparelhos","conta_aparelhos_x":"Aparelhos conectados a esta conta. Ao remover um, a sessão desse aparelho termina.","conta_aparelhos_vazio":"Ainda não há aparelhos. Entre no Elo do Mac, do iPhone ou do iPad.","conta_este":"este aparelho","conta_remover":"Remover","conta_visto":"último uso: %s","conta_dados_t":"Dados de cobrança","conta_dados_x":"Aparecem nas suas faturas.","conta_nome":"Nome","conta_empresa":"Empresa (opcional)","conta_nif":"CPF/CNPJ ou nº fiscal","conta_morada":"Endereço","conta_cp":"CEP","conta_cidade":"Cidade","conta_pais":"País","conta_guardar":"Salvar","conta_guardado":"Salvo","conta_email_t":"E-mail da conta","conta_email_mudar":"Mudar e-mail","conta_email_enviado":"Enviamos uma confirmação para o novo e-mail. A mudança só acontece depois que você confirmar.","conta_apagar_t":"Excluir conta","conta_apagar_x":"Exclui a conta, os dados de cobrança e a lista de aparelhos. As assinaturas ativas são canceladas. Não dá para desfazer.","conta_apagar_botao":"Excluir conta","conta_apagar_confirmar":"Para confirmar, digite seu e-mail:","conta_cancelar":"Cancelar","conta_erro":"Algo deu errado. Tente de novo.","conta_erro_codigo":"Código errado ou expirado.","conta_erro_espera":"Muitos pedidos. Espere um minuto e tente de novo.","conta_a_carregar":"Carregando…","conta_pago":"Obrigado! O Pro será ativado em poucos segundos.","conta_dados_falta":"Para assinar, preencha e salve seus dados de faturamento: nome, endereço, código postal, cidade e país. O NIF é opcional."}</script>
+<script src="/assets/js/conta.js?v=3" defer></script>
 
     </article>
   </main>

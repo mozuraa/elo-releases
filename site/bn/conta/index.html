@@ -85,6 +85,12 @@
     <section class="conta-cartao">
       <h2>প্ল্যান</h2>
       <p class="conta-plano"><strong data-plano></strong> <span data-plano-ate></span></p>
+      <p class="conta-nota" data-pago hidden>ধন্যবাদ! কয়েক সেকেন্ডের মধ্যে Pro চালু হবে।</p>
+      <div class="conta-comprar" data-comprar hidden>
+        <button class="botao" type="button" data-subscrever="anual">বার্ষিক · €19.99 · ৭ দিন ফ্রি</button>
+        <button class="botao botao--fantasma" type="button" data-subscrever="mensal">মাসিক · €2.99</button>
+        <p class="conta-nota">Elo অ্যাকাউন্ট দরকার: ইমেল দিয়ে সাইন ইন করে পেমেন্টের আগে বিলিং তথ্য দিন। Stripe-এ নিরাপদ পেমেন্ট। যখন খুশি বাতিল করুন। Pro সঙ্গে সঙ্গে শুরু হয়, তাই চালু হলেই ১৪ দিনের প্রত্যাহারের অধিকার শেষ হয়।</p>
+      </div>
     </section>
 
     <section class="conta-cartao" data-pagamento>
@@ -103,6 +109,7 @@
 
     <section class="conta-cartao">
       <h2>বিলিং তথ্য</h2>
+      <p class="conta-aviso" data-dados-falta hidden role="alert">সাবস্ক্রাইব করতে বিলিং তথ্য পূরণ করে সেভ করুন: নাম, ঠিকানা, পোস্টকোড, শহর ও দেশ। ট্যাক্স ID ঐচ্ছিক।</p>
       <p>এগুলো আপনার ইনভয়েসে দেখা যায়।</p>
       <form class="conta-grelha" data-form="dados" novalidate>
         <label class="campo"><span>নাম</span><input name="nome" autocomplete="name" maxlength="120"></label>
@@ -146,8 +153,8 @@
   </div>
   <p class="conta-nota" data-a-carregar>লোড হচ্ছে…</p>
 </div>
-<script type="application/json" id="conta-t">{"conta_titulo":"আমার অ্যাকাউন্ট","conta_nav":"অ্যাকাউন্ট","conta_entrar_t":"আপনার অ্যাকাউন্টে সাইন ইন করুন","conta_entrar_x":"আপনার ইমেল লিখুন। সাইন ইন করার জন্য আমরা একটি কোড পাঠাব — পাসওয়ার্ড লাগবে না।","conta_email":"ইমেল","conta_enviar":"কোড পাঠান","conta_codigo":"কোড","conta_codigo_x":"আমরা %s-এ একটি কোড পাঠিয়েছি। খুঁজে না পেলে স্প্যাম দেখুন।","conta_confirmar":"সাইন ইন","conta_outro_email":"অন্য ইমেল ব্যবহার করুন","conta_sessao":"সাইন ইন করা আছে:","conta_sair":"সাইন আউট","conta_plano_t":"প্ল্যান","conta_gratis":"ফ্রি","conta_pro":"Pro","conta_pro_ate":"%s পর্যন্ত সক্রিয়","conta_pag_t":"পেমেন্ট ও ইনভয়েস","conta_pag_x":"পেমেন্টের পদ্ধতি বদলান, ইনভয়েস দেখুন ও ডাউনলোড করুন, বা প্ল্যান বদলান।","conta_pag_botao":"পেমেন্ট পরিচালনা","conta_pag_breve":"পেমেন্ট শীঘ্রই আসছে। আপাতত কিছু দিতে হবে না।","conta_aparelhos_t":"ডিভাইস","conta_aparelhos_x":"এই অ্যাকাউন্টে সাইন ইন করা ডিভাইস। কোনোটি সরালে সেই ডিভাইস সাইন আউট হয়।","conta_aparelhos_vazio":"এখনও কোনো ডিভাইস নেই। আপনার Mac, iPhone বা iPad-এ Elo-তে সাইন ইন করুন।","conta_este":"এই ডিভাইস","conta_remover":"সরান","conta_visto":"শেষ ব্যবহার: %s","conta_dados_t":"বিলিং তথ্য","conta_dados_x":"এগুলো আপনার ইনভয়েসে দেখা যায়।","conta_nome":"নাম","conta_empresa":"কোম্পানি (ঐচ্ছিক)","conta_nif":"ট্যাক্স আইডি","conta_morada":"ঠিকানা","conta_cp":"পোস্টাল কোড","conta_cidade":"শহর","conta_pais":"দেশ","conta_guardar":"সংরক্ষণ","conta_guardado":"সংরক্ষিত","conta_email_t":"অ্যাকাউন্টের ইমেল","conta_email_mudar":"ইমেল বদলান","conta_email_enviado":"আমরা নতুন ইমেলে একটি নিশ্চিতকরণ পাঠিয়েছি। নিশ্চিত করার পরই পরিবর্তন হবে।","conta_apagar_t":"অ্যাকাউন্ট মুছুন","conta_apagar_x":"অ্যাকাউন্ট, বিলিং তথ্য ও ডিভাইসের তালিকা মুছে যায়। সক্রিয় সাবস্ক্রিপশন বাতিল হয়। এটি ফেরানো যায় না।","conta_apagar_botao":"অ্যাকাউন্ট মুছুন","conta_apagar_confirmar":"নিশ্চিত করতে আপনার ইমেল লিখুন:","conta_cancelar":"বাতিল","conta_erro":"কিছু ভুল হয়েছে। আবার চেষ্টা করুন।","conta_erro_codigo":"কোড ভুল বা মেয়াদোত্তীর্ণ।","conta_erro_espera":"অনেক বেশি অনুরোধ। এক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।","conta_a_carregar":"লোড হচ্ছে…"}</script>
-<script src="/assets/js/conta.js?v=2" defer></script>
+<script type="application/json" id="conta-t">{"conta_titulo":"আমার অ্যাকাউন্ট","conta_nav":"অ্যাকাউন্ট","conta_entrar_t":"আপনার অ্যাকাউন্টে সাইন ইন করুন","conta_entrar_x":"আপনার ইমেল লিখুন। সাইন ইন করার জন্য আমরা একটি কোড পাঠাব — পাসওয়ার্ড লাগবে না।","conta_email":"ইমেল","conta_enviar":"কোড পাঠান","conta_codigo":"কোড","conta_codigo_x":"আমরা %s-এ একটি কোড পাঠিয়েছি। খুঁজে না পেলে স্প্যাম দেখুন।","conta_confirmar":"সাইন ইন","conta_outro_email":"অন্য ইমেল ব্যবহার করুন","conta_sessao":"সাইন ইন করা আছে:","conta_sair":"সাইন আউট","conta_plano_t":"প্ল্যান","conta_gratis":"ফ্রি","conta_pro":"Pro","conta_pro_ate":"%s পর্যন্ত সক্রিয়","conta_pag_t":"পেমেন্ট ও ইনভয়েস","conta_pag_x":"পেমেন্টের পদ্ধতি বদলান, ইনভয়েস দেখুন ও ডাউনলোড করুন, বা প্ল্যান বদলান।","conta_pag_botao":"পেমেন্ট পরিচালনা","conta_pag_breve":"পেমেন্ট শীঘ্রই আসছে। আপাতত কিছু দিতে হবে না।","conta_aparelhos_t":"ডিভাইস","conta_aparelhos_x":"এই অ্যাকাউন্টে সাইন ইন করা ডিভাইস। কোনোটি সরালে সেই ডিভাইস সাইন আউট হয়।","conta_aparelhos_vazio":"এখনও কোনো ডিভাইস নেই। আপনার Mac, iPhone বা iPad-এ Elo-তে সাইন ইন করুন।","conta_este":"এই ডিভাইস","conta_remover":"সরান","conta_visto":"শেষ ব্যবহার: %s","conta_dados_t":"বিলিং তথ্য","conta_dados_x":"এগুলো আপনার ইনভয়েসে দেখা যায়।","conta_nome":"নাম","conta_empresa":"কোম্পানি (ঐচ্ছিক)","conta_nif":"ট্যাক্স আইডি","conta_morada":"ঠিকানা","conta_cp":"পোস্টাল কোড","conta_cidade":"শহর","conta_pais":"দেশ","conta_guardar":"সংরক্ষণ","conta_guardado":"সংরক্ষিত","conta_email_t":"অ্যাকাউন্টের ইমেল","conta_email_mudar":"ইমেল বদলান","conta_email_enviado":"আমরা নতুন ইমেলে একটি নিশ্চিতকরণ পাঠিয়েছি। নিশ্চিত করার পরই পরিবর্তন হবে।","conta_apagar_t":"অ্যাকাউন্ট মুছুন","conta_apagar_x":"অ্যাকাউন্ট, বিলিং তথ্য ও ডিভাইসের তালিকা মুছে যায়। সক্রিয় সাবস্ক্রিপশন বাতিল হয়। এটি ফেরানো যায় না।","conta_apagar_botao":"অ্যাকাউন্ট মুছুন","conta_apagar_confirmar":"নিশ্চিত করতে আপনার ইমেল লিখুন:","conta_cancelar":"বাতিল","conta_erro":"কিছু ভুল হয়েছে। আবার চেষ্টা করুন।","conta_erro_codigo":"কোড ভুল বা মেয়াদোত্তীর্ণ।","conta_erro_espera":"অনেক বেশি অনুরোধ। এক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।","conta_a_carregar":"লোড হচ্ছে…","conta_pago":"ধন্যবাদ! কয়েক সেকেন্ডের মধ্যে Pro চালু হবে।","conta_dados_falta":"সাবস্ক্রাইব করতে বিলিং তথ্য পূরণ করে সেভ করুন: নাম, ঠিকানা, পোস্টকোড, শহর ও দেশ। ট্যাক্স ID ঐচ্ছিক।"}</script>
+<script src="/assets/js/conta.js?v=3" defer></script>
 
     </article>
   </main>

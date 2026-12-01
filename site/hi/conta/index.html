@@ -85,6 +85,12 @@
     <section class="conta-cartao">
       <h2>प्लान</h2>
       <p class="conta-plano"><strong data-plano></strong> <span data-plano-ate></span></p>
+      <p class="conta-nota" data-pago hidden>धन्यवाद! Pro कुछ ही सेकंड में सक्रिय होगा।</p>
+      <div class="conta-comprar" data-comprar hidden>
+        <button class="botao" type="button" data-subscrever="anual">वार्षिक · €19.99 · 7 दिन मुफ़्त</button>
+        <button class="botao botao--fantasma" type="button" data-subscrever="mensal">मासिक · €2.99</button>
+        <p class="conta-nota">Elo खाता ज़रूरी है: अपने ईमेल से साइन इन करें और भुगतान से पहले बिलिंग विवरण भरें। Stripe से सुरक्षित भुगतान। कभी भी रद्द करें। Pro तुरंत शुरू होता है, इसलिए सक्रिय होते ही 14 दिन का वापसी अधिकार समाप्त हो जाता है।</p>
+      </div>
     </section>
 
     <section class="conta-cartao" data-pagamento>
@@ -103,6 +109,7 @@
 
     <section class="conta-cartao">
       <h2>बिलिंग विवरण</h2>
+      <p class="conta-aviso" data-dados-falta hidden role="alert">सदस्यता के लिए अपना बिलिंग विवरण भरें और सहेजें: नाम, पता, पिन कोड, शहर और देश। टैक्स ID वैकल्पिक है।</p>
       <p>ये आपके इनवॉइस पर दिखते हैं।</p>
       <form class="conta-grelha" data-form="dados" novalidate>
         <label class="campo"><span>नाम</span><input name="nome" autocomplete="name" maxlength="120"></label>
@@ -146,8 +153,8 @@
   </div>
   <p class="conta-nota" data-a-carregar>लोड हो रहा है…</p>
 </div>
-<script type="application/json" id="conta-t">{"conta_titulo":"मेरा खाता","conta_nav":"खाता","conta_entrar_t":"अपने खाते में साइन इन करें","conta_entrar_x":"अपना ईमेल लिखें। हम साइन इन के लिए एक कोड भेजेंगे — पासवर्ड की ज़रूरत नहीं।","conta_email":"ईमेल","conta_enviar":"कोड भेजें","conta_codigo":"कोड","conta_codigo_x":"हमने %s पर कोड भेजा है। न मिले तो स्पैम देखें।","conta_confirmar":"साइन इन करें","conta_outro_email":"दूसरा ईमेल इस्तेमाल करें","conta_sessao":"इस रूप में साइन इन:","conta_sair":"साइन आउट","conta_plano_t":"प्लान","conta_gratis":"मुफ़्त","conta_pro":"Pro","conta_pro_ate":"%s तक सक्रिय","conta_pag_t":"भुगतान और इनवॉइस","conta_pag_x":"भुगतान का तरीका बदलें, इनवॉइस देखें और डाउनलोड करें, या प्लान बदलें।","conta_pag_botao":"भुगतान प्रबंधित करें","conta_pag_breve":"भुगतान जल्द आ रहे हैं। अभी कुछ भी भुगतान नहीं करना है।","conta_aparelhos_t":"डिवाइस","conta_aparelhos_x":"इस खाते में साइन इन किए गए डिवाइस। किसी को हटाने पर वह डिवाइस साइन आउट हो जाता है।","conta_aparelhos_vazio":"अभी कोई डिवाइस नहीं। अपने Mac, iPhone या iPad पर Elo में साइन इन करें।","conta_este":"यह डिवाइस","conta_remover":"हटाएँ","conta_visto":"आख़िरी उपयोग: %s","conta_dados_t":"बिलिंग विवरण","conta_dados_x":"ये आपके इनवॉइस पर दिखते हैं।","conta_nome":"नाम","conta_empresa":"कंपनी (वैकल्पिक)","conta_nif":"टैक्स आईडी / GSTIN","conta_morada":"पता","conta_cp":"पिन कोड","conta_cidade":"शहर","conta_pais":"देश","conta_guardar":"सहेजें","conta_guardado":"सहेजा गया","conta_email_t":"खाते का ईमेल","conta_email_mudar":"ईमेल बदलें","conta_email_enviado":"हमने नए ईमेल पर पुष्टि भेजी है। पुष्टि करने के बाद ही बदलाव होगा।","conta_apagar_t":"खाता हटाएँ","conta_apagar_x":"खाता, बिलिंग विवरण और डिवाइस सूची हट जाती है। सक्रिय सदस्यताएँ रद्द हो जाती हैं। इसे वापस नहीं किया जा सकता।","conta_apagar_botao":"खाता हटाएँ","conta_apagar_confirmar":"पुष्टि के लिए अपना ईमेल लिखें:","conta_cancelar":"रद्द करें","conta_erro":"कुछ गलत हो गया। फिर से कोशिश करें।","conta_erro_codigo":"कोड गलत है या समाप्त हो गया है।","conta_erro_espera":"बहुत ज़्यादा अनुरोध। एक मिनट रुककर फिर कोशिश करें।","conta_a_carregar":"लोड हो रहा है…"}</script>
-<script src="/assets/js/conta.js?v=2" defer></script>
+<script type="application/json" id="conta-t">{"conta_titulo":"मेरा खाता","conta_nav":"खाता","conta_entrar_t":"अपने खाते में साइन इन करें","conta_entrar_x":"अपना ईमेल लिखें। हम साइन इन के लिए एक कोड भेजेंगे — पासवर्ड की ज़रूरत नहीं।","conta_email":"ईमेल","conta_enviar":"कोड भेजें","conta_codigo":"कोड","conta_codigo_x":"हमने %s पर कोड भेजा है। न मिले तो स्पैम देखें।","conta_confirmar":"साइन इन करें","conta_outro_email":"दूसरा ईमेल इस्तेमाल करें","conta_sessao":"इस रूप में साइन इन:","conta_sair":"साइन आउट","conta_plano_t":"प्लान","conta_gratis":"मुफ़्त","conta_pro":"Pro","conta_pro_ate":"%s तक सक्रिय","conta_pag_t":"भुगतान और इनवॉइस","conta_pag_x":"भुगतान का तरीका बदलें, इनवॉइस देखें और डाउनलोड करें, या प्लान बदलें।","conta_pag_botao":"भुगतान प्रबंधित करें","conta_pag_breve":"भुगतान जल्द आ रहे हैं। अभी कुछ भी भुगतान नहीं करना है।","conta_aparelhos_t":"डिवाइस","conta_aparelhos_x":"इस खाते में साइन इन किए गए डिवाइस। किसी को हटाने पर वह डिवाइस साइन आउट हो जाता है।","conta_aparelhos_vazio":"अभी कोई डिवाइस नहीं। अपने Mac, iPhone या iPad पर Elo में साइन इन करें।","conta_este":"यह डिवाइस","conta_remover":"हटाएँ","conta_visto":"आख़िरी उपयोग: %s","conta_dados_t":"बिलिंग विवरण","conta_dados_x":"ये आपके इनवॉइस पर दिखते हैं।","conta_nome":"नाम","conta_empresa":"कंपनी (वैकल्पिक)","conta_nif":"टैक्स आईडी / GSTIN","conta_morada":"पता","conta_cp":"पिन कोड","conta_cidade":"शहर","conta_pais":"देश","conta_guardar":"सहेजें","conta_guardado":"सहेजा गया","conta_email_t":"खाते का ईमेल","conta_email_mudar":"ईमेल बदलें","conta_email_enviado":"हमने नए ईमेल पर पुष्टि भेजी है। पुष्टि करने के बाद ही बदलाव होगा।","conta_apagar_t":"खाता हटाएँ","conta_apagar_x":"खाता, बिलिंग विवरण और डिवाइस सूची हट जाती है। सक्रिय सदस्यताएँ रद्द हो जाती हैं। इसे वापस नहीं किया जा सकता।","conta_apagar_botao":"खाता हटाएँ","conta_apagar_confirmar":"पुष्टि के लिए अपना ईमेल लिखें:","conta_cancelar":"रद्द करें","conta_erro":"कुछ गलत हो गया। फिर से कोशिश करें।","conta_erro_codigo":"कोड गलत है या समाप्त हो गया है।","conta_erro_espera":"बहुत ज़्यादा अनुरोध। एक मिनट रुककर फिर कोशिश करें।","conta_a_carregar":"लोड हो रहा है…","conta_pago":"धन्यवाद! Pro कुछ ही सेकंड में सक्रिय होगा।","conta_dados_falta":"सदस्यता के लिए अपना बिलिंग विवरण भरें और सहेजें: नाम, पता, पिन कोड, शहर और देश। टैक्स ID वैकल्पिक है।"}</script>
+<script src="/assets/js/conta.js?v=3" defer></script>
 
     </article>
   </main>

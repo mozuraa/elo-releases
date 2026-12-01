@@ -85,6 +85,12 @@
     <section class="conta-cartao">
       <h2>پلان</h2>
       <p class="conta-plano"><strong data-plano></strong> <span data-plano-ate></span></p>
+      <p class="conta-nota" data-pago hidden>شکریہ! Pro چند سیکنڈ میں فعال ہو جائے گا۔</p>
+      <div class="conta-comprar" data-comprar hidden>
+        <button class="botao" type="button" data-subscrever="anual">سالانہ · €19.99 · 7 دن مفت</button>
+        <button class="botao botao--fantasma" type="button" data-subscrever="mensal">ماہانہ · €2.99</button>
+        <p class="conta-nota">Elo اکاؤنٹ ضروری ہے: ای میل سے سائن اِن کریں اور ادائیگی سے پہلے بلنگ کی تفصیل بھریں۔ Stripe کے ذریعے محفوظ ادائیگی۔ جب چاہیں منسوخ کریں۔ Pro فوراً شروع ہوتا ہے، اس لیے فعال ہوتے ہی 14 دن کا واپسی کا حق ختم ہو جاتا ہے۔</p>
+      </div>
     </section>
 
     <section class="conta-cartao" data-pagamento>
@@ -103,6 +109,7 @@
 
     <section class="conta-cartao">
       <h2>بلنگ کی تفصیلات</h2>
+      <p class="conta-aviso" data-dados-falta hidden role="alert">سبسکرائب کرنے کے لیے بلنگ کی تفصیل بھر کر محفوظ کریں: نام، پتا، پوسٹ کوڈ، شہر اور ملک۔ ٹیکس ID اختیاری ہے۔</p>
       <p>یہ آپ کی انوائسز پر ظاہر ہوتی ہیں۔</p>
       <form class="conta-grelha" data-form="dados" novalidate>
         <label class="campo"><span>نام</span><input name="nome" autocomplete="name" maxlength="120"></label>
@@ -146,8 +153,8 @@
   </div>
   <p class="conta-nota" data-a-carregar>لوڈ ہو رہا ہے…</p>
 </div>
-<script type="application/json" id="conta-t">{"conta_titulo":"میرا اکاؤنٹ","conta_nav":"اکاؤنٹ","conta_entrar_t":"اپنے اکاؤنٹ میں سائن ان کریں","conta_entrar_x":"اپنا ای میل لکھیں۔ ہم سائن ان کے لیے ایک کوڈ بھیجیں گے، پاس ورڈ کے بغیر۔","conta_email":"ای میل","conta_enviar":"کوڈ بھیجیں","conta_codigo":"کوڈ","conta_codigo_x":"ہم نے %s پر کوڈ بھیجا ہے۔ نہ ملے تو اسپام دیکھیں۔","conta_confirmar":"سائن ان","conta_outro_email":"دوسرا ای میل استعمال کریں","conta_sessao":"بطور سائن ان:","conta_sair":"سائن آؤٹ","conta_plano_t":"پلان","conta_gratis":"مفت","conta_pro":"Pro","conta_pro_ate":"%s تک فعال","conta_pag_t":"ادائیگی اور انوائسز","conta_pag_x":"ادائیگی کا طریقہ بدلیں، انوائسز دیکھیں اور ڈاؤن لوڈ کریں، یا پلان بدلیں۔","conta_pag_botao":"ادائیگی کا انتظام","conta_pag_breve":"ادائیگیاں جلد آ رہی ہیں۔ فی الحال کچھ ادا نہیں کرنا۔","conta_aparelhos_t":"آلات","conta_aparelhos_x":"اس اکاؤنٹ میں سائن ان آلات۔ کسی کو ہٹانے پر وہ آلہ سائن آؤٹ ہو جاتا ہے۔","conta_aparelhos_vazio":"ابھی کوئی آلہ نہیں۔ اپنے Mac، iPhone یا iPad پر Elo میں سائن ان کریں۔","conta_este":"یہ آلہ","conta_remover":"ہٹائیں","conta_visto":"آخری استعمال: %s","conta_dados_t":"بلنگ کی تفصیلات","conta_dados_x":"یہ آپ کی انوائسز پر ظاہر ہوتی ہیں۔","conta_nome":"نام","conta_empresa":"کمپنی (اختیاری)","conta_nif":"ٹیکس نمبر","conta_morada":"پتا","conta_cp":"پوسٹل کوڈ","conta_cidade":"شہر","conta_pais":"ملک","conta_guardar":"محفوظ کریں","conta_guardado":"محفوظ ہو گیا","conta_email_t":"اکاؤنٹ کا ای میل","conta_email_mudar":"ای میل بدلیں","conta_email_enviado":"ہم نے نئے ای میل پر تصدیق بھیجی ہے۔ تصدیق کے بعد ہی تبدیلی ہوگی۔","conta_apagar_t":"اکاؤنٹ حذف کریں","conta_apagar_x":"اکاؤنٹ، بلنگ کی تفصیلات اور آلات کی فہرست حذف ہو جاتی ہے۔ فعال سبسکرپشنز منسوخ ہو جاتی ہیں۔ اسے واپس نہیں کیا جا سکتا۔","conta_apagar_botao":"اکاؤنٹ حذف کریں","conta_apagar_confirmar":"تصدیق کے لیے اپنا ای میل لکھیں:","conta_cancelar":"منسوخ","conta_erro":"کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔","conta_erro_codigo":"کوڈ غلط ہے یا میعاد ختم ہو گئی ہے۔","conta_erro_espera":"بہت زیادہ درخواستیں۔ ایک منٹ رک کر دوبارہ کوشش کریں۔","conta_a_carregar":"لوڈ ہو رہا ہے…"}</script>
-<script src="/assets/js/conta.js?v=2" defer></script>
+<script type="application/json" id="conta-t">{"conta_titulo":"میرا اکاؤنٹ","conta_nav":"اکاؤنٹ","conta_entrar_t":"اپنے اکاؤنٹ میں سائن ان کریں","conta_entrar_x":"اپنا ای میل لکھیں۔ ہم سائن ان کے لیے ایک کوڈ بھیجیں گے، پاس ورڈ کے بغیر۔","conta_email":"ای میل","conta_enviar":"کوڈ بھیجیں","conta_codigo":"کوڈ","conta_codigo_x":"ہم نے %s پر کوڈ بھیجا ہے۔ نہ ملے تو اسپام دیکھیں۔","conta_confirmar":"سائن ان","conta_outro_email":"دوسرا ای میل استعمال کریں","conta_sessao":"بطور سائن ان:","conta_sair":"سائن آؤٹ","conta_plano_t":"پلان","conta_gratis":"مفت","conta_pro":"Pro","conta_pro_ate":"%s تک فعال","conta_pag_t":"ادائیگی اور انوائسز","conta_pag_x":"ادائیگی کا طریقہ بدلیں، انوائسز دیکھیں اور ڈاؤن لوڈ کریں، یا پلان بدلیں۔","conta_pag_botao":"ادائیگی کا انتظام","conta_pag_breve":"ادائیگیاں جلد آ رہی ہیں۔ فی الحال کچھ ادا نہیں کرنا۔","conta_aparelhos_t":"آلات","conta_aparelhos_x":"اس اکاؤنٹ میں سائن ان آلات۔ کسی کو ہٹانے پر وہ آلہ سائن آؤٹ ہو جاتا ہے۔","conta_aparelhos_vazio":"ابھی کوئی آلہ نہیں۔ اپنے Mac، iPhone یا iPad پر Elo میں سائن ان کریں۔","conta_este":"یہ آلہ","conta_remover":"ہٹائیں","conta_visto":"آخری استعمال: %s","conta_dados_t":"بلنگ کی تفصیلات","conta_dados_x":"یہ آپ کی انوائسز پر ظاہر ہوتی ہیں۔","conta_nome":"نام","conta_empresa":"کمپنی (اختیاری)","conta_nif":"ٹیکس نمبر","conta_morada":"پتا","conta_cp":"پوسٹل کوڈ","conta_cidade":"شہر","conta_pais":"ملک","conta_guardar":"محفوظ کریں","conta_guardado":"محفوظ ہو گیا","conta_email_t":"اکاؤنٹ کا ای میل","conta_email_mudar":"ای میل بدلیں","conta_email_enviado":"ہم نے نئے ای میل پر تصدیق بھیجی ہے۔ تصدیق کے بعد ہی تبدیلی ہوگی۔","conta_apagar_t":"اکاؤنٹ حذف کریں","conta_apagar_x":"اکاؤنٹ، بلنگ کی تفصیلات اور آلات کی فہرست حذف ہو جاتی ہے۔ فعال سبسکرپشنز منسوخ ہو جاتی ہیں۔ اسے واپس نہیں کیا جا سکتا۔","conta_apagar_botao":"اکاؤنٹ حذف کریں","conta_apagar_confirmar":"تصدیق کے لیے اپنا ای میل لکھیں:","conta_cancelar":"منسوخ","conta_erro":"کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔","conta_erro_codigo":"کوڈ غلط ہے یا میعاد ختم ہو گئی ہے۔","conta_erro_espera":"بہت زیادہ درخواستیں۔ ایک منٹ رک کر دوبارہ کوشش کریں۔","conta_a_carregar":"لوڈ ہو رہا ہے…","conta_pago":"شکریہ! Pro چند سیکنڈ میں فعال ہو جائے گا۔","conta_dados_falta":"سبسکرائب کرنے کے لیے بلنگ کی تفصیل بھر کر محفوظ کریں: نام، پتا، پوسٹ کوڈ، شہر اور ملک۔ ٹیکس ID اختیاری ہے۔"}</script>
+<script src="/assets/js/conta.js?v=3" defer></script>
 
     </article>
   </main>

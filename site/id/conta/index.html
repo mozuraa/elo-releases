@@ -85,6 +85,12 @@
     <section class="conta-cartao">
       <h2>Paket</h2>
       <p class="conta-plano"><strong data-plano></strong> <span data-plano-ate></span></p>
+      <p class="conta-nota" data-pago hidden>Terima kasih! Pro akan aktif dalam beberapa detik.</p>
+      <div class="conta-comprar" data-comprar hidden>
+        <button class="botao" type="button" data-subscrever="anual">Tahunan · €19,99 · 7 hari gratis</button>
+        <button class="botao botao--fantasma" type="button" data-subscrever="mensal">Bulanan · €2,99</button>
+        <p class="conta-nota">Akun Elo wajib: masuk dengan email dan lengkapi data tagihan sebelum membayar. Pembayaran aman lewat Stripe. Batalkan kapan saja. Pro langsung aktif, jadi hak pembatalan 14 hari berakhir saat aktif.</p>
+      </div>
     </section>
 
     <section class="conta-cartao" data-pagamento>
@@ -103,6 +109,7 @@
 
     <section class="conta-cartao">
       <h2>Data penagihan</h2>
+      <p class="conta-aviso" data-dados-falta hidden role="alert">Untuk berlangganan, isi dan simpan data tagihan: nama, alamat, kode pos, kota, dan negara. NPWP opsional.</p>
       <p>Muncul di fakturmu.</p>
       <form class="conta-grelha" data-form="dados" novalidate>
         <label class="campo"><span>Nama</span><input name="nome" autocomplete="name" maxlength="120"></label>
@@ -146,8 +153,8 @@
   </div>
   <p class="conta-nota" data-a-carregar>Memuat…</p>
 </div>
-<script type="application/json" id="conta-t">{"conta_titulo":"Akun saya","conta_nav":"Akun","conta_entrar_t":"Masuk ke akunmu","conta_entrar_x":"Tulis email-mu. Kami kirim kode untuk masuk — tanpa kata sandi.","conta_email":"Email","conta_enviar":"Kirim kode","conta_codigo":"Kode","conta_codigo_x":"Kami mengirim kode ke %s. Jika tidak ketemu, cek folder spam.","conta_confirmar":"Masuk","conta_outro_email":"Pakai email lain","conta_sessao":"Masuk sebagai","conta_sair":"Keluar","conta_plano_t":"Paket","conta_gratis":"Gratis","conta_pro":"Pro","conta_pro_ate":"aktif sampai %s","conta_pag_t":"Pembayaran dan faktur","conta_pag_x":"Ubah metode pembayaran, lihat dan unduh faktur, atau ganti paket.","conta_pag_botao":"Kelola pembayaran","conta_pag_breve":"Pembayaran segera hadir. Untuk saat ini tidak ada yang perlu dibayar.","conta_aparelhos_t":"Perangkat","conta_aparelhos_x":"Perangkat yang masuk ke akun ini. Menghapus satu perangkat akan mengeluarkannya.","conta_aparelhos_vazio":"Belum ada perangkat. Masuk ke Elo di Mac, iPhone, atau iPad-mu.","conta_este":"perangkat ini","conta_remover":"Hapus","conta_visto":"terakhir dipakai: %s","conta_dados_t":"Data penagihan","conta_dados_x":"Muncul di fakturmu.","conta_nome":"Nama","conta_empresa":"Perusahaan (opsional)","conta_nif":"NPWP / nomor pajak","conta_morada":"Alamat","conta_cp":"Kode pos","conta_cidade":"Kota","conta_pais":"Negara","conta_guardar":"Simpan","conta_guardado":"Tersimpan","conta_email_t":"Email akun","conta_email_mudar":"Ganti email","conta_email_enviado":"Kami mengirim konfirmasi ke email baru. Perubahan baru terjadi setelah kamu mengonfirmasi.","conta_apagar_t":"Hapus akun","conta_apagar_x":"Menghapus akun, data penagihan, dan daftar perangkat. Langganan aktif dibatalkan. Tidak bisa dibatalkan.","conta_apagar_botao":"Hapus akun","conta_apagar_confirmar":"Untuk konfirmasi, tulis email-mu:","conta_cancelar":"Batal","conta_erro":"Ada yang salah. Coba lagi.","conta_erro_codigo":"Kode salah atau kedaluwarsa.","conta_erro_espera":"Terlalu banyak permintaan. Tunggu semenit lalu coba lagi.","conta_a_carregar":"Memuat…"}</script>
-<script src="/assets/js/conta.js?v=2" defer></script>
+<script type="application/json" id="conta-t">{"conta_titulo":"Akun saya","conta_nav":"Akun","conta_entrar_t":"Masuk ke akunmu","conta_entrar_x":"Tulis email-mu. Kami kirim kode untuk masuk — tanpa kata sandi.","conta_email":"Email","conta_enviar":"Kirim kode","conta_codigo":"Kode","conta_codigo_x":"Kami mengirim kode ke %s. Jika tidak ketemu, cek folder spam.","conta_confirmar":"Masuk","conta_outro_email":"Pakai email lain","conta_sessao":"Masuk sebagai","conta_sair":"Keluar","conta_plano_t":"Paket","conta_gratis":"Gratis","conta_pro":"Pro","conta_pro_ate":"aktif sampai %s","conta_pag_t":"Pembayaran dan faktur","conta_pag_x":"Ubah metode pembayaran, lihat dan unduh faktur, atau ganti paket.","conta_pag_botao":"Kelola pembayaran","conta_pag_breve":"Pembayaran segera hadir. Untuk saat ini tidak ada yang perlu dibayar.","conta_aparelhos_t":"Perangkat","conta_aparelhos_x":"Perangkat yang masuk ke akun ini. Menghapus satu perangkat akan mengeluarkannya.","conta_aparelhos_vazio":"Belum ada perangkat. Masuk ke Elo di Mac, iPhone, atau iPad-mu.","conta_este":"perangkat ini","conta_remover":"Hapus","conta_visto":"terakhir dipakai: %s","conta_dados_t":"Data penagihan","conta_dados_x":"Muncul di fakturmu.","conta_nome":"Nama","conta_empresa":"Perusahaan (opsional)","conta_nif":"NPWP / nomor pajak","conta_morada":"Alamat","conta_cp":"Kode pos","conta_cidade":"Kota","conta_pais":"Negara","conta_guardar":"Simpan","conta_guardado":"Tersimpan","conta_email_t":"Email akun","conta_email_mudar":"Ganti email","conta_email_enviado":"Kami mengirim konfirmasi ke email baru. Perubahan baru terjadi setelah kamu mengonfirmasi.","conta_apagar_t":"Hapus akun","conta_apagar_x":"Menghapus akun, data penagihan, dan daftar perangkat. Langganan aktif dibatalkan. Tidak bisa dibatalkan.","conta_apagar_botao":"Hapus akun","conta_apagar_confirmar":"Untuk konfirmasi, tulis email-mu:","conta_cancelar":"Batal","conta_erro":"Ada yang salah. Coba lagi.","conta_erro_codigo":"Kode salah atau kedaluwarsa.","conta_erro_espera":"Terlalu banyak permintaan. Tunggu semenit lalu coba lagi.","conta_a_carregar":"Memuat…","conta_pago":"Terima kasih! Pro akan aktif dalam beberapa detik.","conta_dados_falta":"Untuk berlangganan, isi dan simpan data tagihan: nama, alamat, kode pos, kota, dan negara. NPWP opsional."}</script>
+<script src="/assets/js/conta.js?v=3" defer></script>
 
     </article>
   </main>

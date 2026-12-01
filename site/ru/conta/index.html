@@ -85,6 +85,12 @@
     <section class="conta-cartao">
       <h2>Тариф</h2>
       <p class="conta-plano"><strong data-plano></strong> <span data-plano-ate></span></p>
+      <p class="conta-nota" data-pago hidden>Спасибо! Pro включится через несколько секунд.</p>
+      <div class="conta-comprar" data-comprar hidden>
+        <button class="botao" type="button" data-subscrever="anual">Ежегодно · 19,99 € · 7 дней бесплатно</button>
+        <button class="botao botao--fantasma" type="button" data-subscrever="mensal">Ежемесячно · 2,99 €</button>
+        <p class="conta-nota">Нужна учётная запись Elo: войдите по email и заполните платёжные данные перед оплатой. Безопасная оплата через Stripe. Отмена в любой момент. Pro начинает работать сразу, поэтому право на отказ в течение 14 дней прекращается при активации.</p>
+      </div>
     </section>
 
     <section class="conta-cartao" data-pagamento>
@@ -103,6 +109,7 @@
 
     <section class="conta-cartao">
       <h2>Платёжные данные</h2>
+      <p class="conta-aviso" data-dados-falta hidden role="alert">Чтобы оформить подписку, заполните и сохраните платёжные данные: имя, адрес, индекс, город и страну. ИНН необязателен.</p>
       <p>Указываются в ваших счетах.</p>
       <form class="conta-grelha" data-form="dados" novalidate>
         <label class="campo"><span>Имя</span><input name="nome" autocomplete="name" maxlength="120"></label>
@@ -146,8 +153,8 @@
   </div>
   <p class="conta-nota" data-a-carregar>Загрузка…</p>
 </div>
-<script type="application/json" id="conta-t">{"conta_titulo":"Мой аккаунт","conta_nav":"Аккаунт","conta_entrar_t":"Вход в аккаунт","conta_entrar_x":"Введите email. Мы пришлём код для входа — без пароля.","conta_email":"Email","conta_enviar":"Отправить код","conta_codigo":"Код","conta_codigo_x":"Мы отправили код на %s. Если не нашли — проверьте спам.","conta_confirmar":"Войти","conta_outro_email":"Другой email","conta_sessao":"Вы вошли как","conta_sair":"Выйти","conta_plano_t":"Тариф","conta_gratis":"Бесплатно","conta_pro":"Pro","conta_pro_ate":"активен до %s","conta_pag_t":"Оплата и счета","conta_pag_x":"Смените способ оплаты, просматривайте и скачивайте счета или смените тариф.","conta_pag_botao":"Управлять оплатой","conta_pag_breve":"Оплата скоро появится. Пока платить ничего не нужно.","conta_aparelhos_t":"Устройства","conta_aparelhos_x":"Устройства, на которых выполнен вход в этот аккаунт. При удалении устройство выходит из аккаунта.","conta_aparelhos_vazio":"Устройств пока нет. Войдите в Elo на Mac, iPhone или iPad.","conta_este":"это устройство","conta_remover":"Удалить","conta_visto":"последнее использование: %s","conta_dados_t":"Платёжные данные","conta_dados_x":"Указываются в ваших счетах.","conta_nome":"Имя","conta_empresa":"Компания (необязательно)","conta_nif":"ИНН / налоговый номер","conta_morada":"Адрес","conta_cp":"Почтовый индекс","conta_cidade":"Город","conta_pais":"Страна","conta_guardar":"Сохранить","conta_guardado":"Сохранено","conta_email_t":"Email аккаунта","conta_email_mudar":"Сменить email","conta_email_enviado":"Мы отправили подтверждение на новый email. Смена произойдёт только после подтверждения.","conta_apagar_t":"Удалить аккаунт","conta_apagar_x":"Удаляет аккаунт, платёжные данные и список устройств. Активные подписки отменяются. Это нельзя отменить.","conta_apagar_botao":"Удалить аккаунт","conta_apagar_confirmar":"Для подтверждения введите ваш email:","conta_cancelar":"Отмена","conta_erro":"Что-то пошло не так. Попробуйте ещё раз.","conta_erro_codigo":"Неверный или просроченный код.","conta_erro_espera":"Слишком много запросов. Подождите минуту и попробуйте снова.","conta_a_carregar":"Загрузка…"}</script>
-<script src="/assets/js/conta.js?v=2" defer></script>
+<script type="application/json" id="conta-t">{"conta_titulo":"Мой аккаунт","conta_nav":"Аккаунт","conta_entrar_t":"Вход в аккаунт","conta_entrar_x":"Введите email. Мы пришлём код для входа — без пароля.","conta_email":"Email","conta_enviar":"Отправить код","conta_codigo":"Код","conta_codigo_x":"Мы отправили код на %s. Если не нашли — проверьте спам.","conta_confirmar":"Войти","conta_outro_email":"Другой email","conta_sessao":"Вы вошли как","conta_sair":"Выйти","conta_plano_t":"Тариф","conta_gratis":"Бесплатно","conta_pro":"Pro","conta_pro_ate":"активен до %s","conta_pag_t":"Оплата и счета","conta_pag_x":"Смените способ оплаты, просматривайте и скачивайте счета или смените тариф.","conta_pag_botao":"Управлять оплатой","conta_pag_breve":"Оплата скоро появится. Пока платить ничего не нужно.","conta_aparelhos_t":"Устройства","conta_aparelhos_x":"Устройства, на которых выполнен вход в этот аккаунт. При удалении устройство выходит из аккаунта.","conta_aparelhos_vazio":"Устройств пока нет. Войдите в Elo на Mac, iPhone или iPad.","conta_este":"это устройство","conta_remover":"Удалить","conta_visto":"последнее использование: %s","conta_dados_t":"Платёжные данные","conta_dados_x":"Указываются в ваших счетах.","conta_nome":"Имя","conta_empresa":"Компания (необязательно)","conta_nif":"ИНН / налоговый номер","conta_morada":"Адрес","conta_cp":"Почтовый индекс","conta_cidade":"Город","conta_pais":"Страна","conta_guardar":"Сохранить","conta_guardado":"Сохранено","conta_email_t":"Email аккаунта","conta_email_mudar":"Сменить email","conta_email_enviado":"Мы отправили подтверждение на новый email. Смена произойдёт только после подтверждения.","conta_apagar_t":"Удалить аккаунт","conta_apagar_x":"Удаляет аккаунт, платёжные данные и список устройств. Активные подписки отменяются. Это нельзя отменить.","conta_apagar_botao":"Удалить аккаунт","conta_apagar_confirmar":"Для подтверждения введите ваш email:","conta_cancelar":"Отмена","conta_erro":"Что-то пошло не так. Попробуйте ещё раз.","conta_erro_codigo":"Неверный или просроченный код.","conta_erro_espera":"Слишком много запросов. Подождите минуту и попробуйте снова.","conta_a_carregar":"Загрузка…","conta_pago":"Спасибо! Pro включится через несколько секунд.","conta_dados_falta":"Чтобы оформить подписку, заполните и сохраните платёжные данные: имя, адрес, индекс, город и страну. ИНН необязателен."}</script>
+<script src="/assets/js/conta.js?v=3" defer></script>
 
     </article>
   </main>

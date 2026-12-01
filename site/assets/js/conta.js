@@ -44,7 +44,7 @@
     const r = await fetch(SB + caminho, { method: metodo, headers: h, body: corpo ? JSON.stringify(corpo) : undefined });
     const j = r.status === 204 ? null : await r.json().catch(() => null);
     if (r.status === 401) { guardar(null); mostrar(); }
-    if (!r.ok) throw Object.assign(new Error(j?.erro || j?.message || "erro"), { estado: r.status, erro: j?.erro });
+    if (!r.ok) throw Object.assign(new Error(j?.erro || j?.message || "erro"), { estado: r.status, erro: j?.erro, faltam: j?.faltam });
     return j;
   }
 
@@ -86,8 +86,40 @@
     } catch (e) { if (sessao) erro("[data-erro-conta]", e); }
   }
 
+  let vigiasPago = 0, tentouComprar = false, planoPendente = null;
+  const COMPRAR = ["anual", "mensal"].includes(new URLSearchParams(location.search).get("comprar")) ? new URLSearchParams(location.search).get("comprar") : null;
+
+  /// Subscrever o Pro: o servidor só cria o pagamento se os dados de faturação estiverem preenchidos.
+  async function subscrever(plano) {
+    const botoes = document.querySelectorAll("[data-subscrever]"); botoes.forEach(b => b.disabled = true);
+    try {
+      const { url } = await api("/functions/v1/conta/checkout", { metodo: "POST", corpo: { plano, lingua: LINGUA } });
+      location.href = url;
+    } catch (e) {
+      botoes.forEach(b => b.disabled = false);
+      if (e.erro === "dados_em_falta") {
+        planoPendente = plano;
+        const f = $("[data-form=dados]"), aviso = $("[data-dados-falta]");
+        aviso.hidden = false;
+        for (const k of ["nome", "morada", "codigo_postal", "cidade", "pais"]) f.elements[k].removeAttribute("aria-invalid");
+        for (const k of e.faltam || []) f.elements[k]?.setAttribute("aria-invalid", "true");
+        f.scrollIntoView({ behavior: "smooth", block: "center" });
+        f.elements[(e.faltam || ["nome"])[0]]?.focus({ preventScroll: true });
+      } else erro("[data-erro-conta]", e);
+    }
+  }
+  document.querySelectorAll("[data-subscrever]").forEach(b => b.addEventListener("click", () => subscrever(b.dataset.subscrever)));
   function preencherPerfil(p) {
     const pro = p.plano !== "gratis" && (!p.pro_ate || new Date(p.pro_ate) > new Date());
+    // Sem Pro: comprar já ligado a esta conta (o email e a conta vão no link do Stripe). No iPhone não (regras da Apple).
+    const comprar = $("[data-comprar]");
+    comprar.hidden = pro || DE === "ios";
+    // Veio de "Obter Pro" (site ou Mac): segue para o pagamento logo que os dados estejam preenchidos.
+    if (COMPRAR && !pro && DE !== "ios" && !tentouComprar) { tentouComprar = true; setTimeout(() => subscrever(COMPRAR), 300); }
+    // Voltou do pagamento: o Stripe avisa o servidor em segundos; volta a ler o plano até o Pro aparecer.
+    const pago = new URLSearchParams(location.search).get("pago");
+    $("[data-pago]").hidden = !pago || pro;
+    if (pago && !pro && vigiasPago++ < 10) setTimeout(mostrar, 3000);
     $("[data-plano]").textContent = pro ? T.conta_pro : T.conta_gratis;
     $("[data-plano-ate]").textContent = pro && p.pro_ate ? fmt(T.conta_pro_ate, new Date(p.pro_ate).toLocaleDateString(LINGUA)) : "";
     const f = $("[data-form=dados]");
@@ -187,7 +219,13 @@
     for (const k of ["nome", "empresa", "nif", "morada", "codigo_postal", "cidade", "pais"]) corpo[k] = f.elements[k].value.trim() || null;
     corpo.pais = corpo.pais || "PT"; corpo.nif = corpo.nif && corpo.nif.replace(/\s+/g, "").toUpperCase();
     f.querySelector("button").disabled = true;
-    try { await api("/rest/v1/perfis?id=eq." + sessao.id, { metodo: "PATCH", corpo, prefer: "return=minimal" }); ok.textContent = T.conta_guardado; }
+    try {
+      await api("/rest/v1/perfis?id=eq." + sessao.id, { metodo: "PATCH", corpo, prefer: "return=minimal" }); ok.textContent = T.conta_guardado;
+      $("[data-dados-falta]").hidden = true;
+      for (const k of ["nome", "morada", "codigo_postal", "cidade", "pais"]) f.elements[k].removeAttribute("aria-invalid");
+      // Estava a meio de subscrever: com os dados guardados, segue para o pagamento.
+      if (planoPendente) { const p = planoPendente; planoPendente = null; subscrever(p); }
+    }
     catch (e) { erro("[data-erro-conta]", e); }
     f.querySelector("button").disabled = false;
   });

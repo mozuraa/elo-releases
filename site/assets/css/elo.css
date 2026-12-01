@@ -414,3 +414,11 @@ h1 { margin: 0; font-family: var(--letra-titulo); font-weight: 700; line-height:
 @media (max-width: 560px) { .mac--macbook i { width: 84px; height: 54px; } .mac--macbook b { width: 106px; margin-left: -11px; } .mac--imac i { width: 90px; height: 60px; } .mac--mini i { width: 58px; } .mac--studio i { width: 50px; height: 30px; } }
 .barra__nav { margin-inline-start: 14px; }
 .vivo-ecra .mini-ecra, .vivo-browser .mini-browser { width: auto; height: 82%; }
+
+/* Pro: comprar (site e A minha conta) */
+.preco__botoes { display: flex; flex-direction: column; gap: 10px; margin-top: auto; }
+.preco__botoes .botao { justify-content: center; text-align: center; }
+.preco__nota { font-size: 12px; line-height: 1.45; color: var(--suave, #8a8f98); margin: 12px 0 0; }
+.conta-comprar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+.conta-comprar .conta-nota { flex-basis: 100%; margin: 4px 0 0; }
+.conta-aviso { background: rgb(217 58 58 / .08); border: 1px solid rgb(217 58 58 / .35); border-radius: 12px; padding: 10px 14px; margin: 0 0 14px; font-size: 14px; }

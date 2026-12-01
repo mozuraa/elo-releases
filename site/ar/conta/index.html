@@ -85,6 +85,12 @@
     <section class="conta-cartao">
       <h2>الخطة</h2>
       <p class="conta-plano"><strong data-plano></strong> <span data-plano-ate></span></p>
+      <p class="conta-nota" data-pago hidden>شكرًا! سيُفعَّل Pro خلال ثوانٍ.</p>
+      <div class="conta-comprar" data-comprar hidden>
+        <button class="botao" type="button" data-subscrever="anual">سنوي · 19.99 € · 7 أيام مجانًا</button>
+        <button class="botao botao--fantasma" type="button" data-subscrever="mensal">شهري · 2.99 €</button>
+        <p class="conta-nota">الحساب مطلوب: سجّل الدخول ببريدك وأكمل بيانات الفوترة قبل الدفع. دفع آمن عبر Stripe. ألغِ متى شئت. يبدأ Pro فورًا، لذا ينتهي حق الانسحاب لمدة 14 يومًا عند تفعيله.</p>
+      </div>
     </section>
 
     <section class="conta-cartao" data-pagamento>
@@ -103,6 +109,7 @@
 
     <section class="conta-cartao">
       <h2>بيانات الفوترة</h2>
+      <p class="conta-aviso" data-dados-falta hidden role="alert">للاشتراك، املأ بيانات الفوترة واحفظها: الاسم والعنوان والرمز البريدي والمدينة والبلد. الرقم الضريبي اختياري.</p>
       <p>تظهر في فواتيرك.</p>
       <form class="conta-grelha" data-form="dados" novalidate>
         <label class="campo"><span>الاسم</span><input name="nome" autocomplete="name" maxlength="120"></label>
@@ -146,8 +153,8 @@
   </div>
   <p class="conta-nota" data-a-carregar>جارٍ التحميل…</p>
 </div>
-<script type="application/json" id="conta-t">{"conta_titulo":"حسابي","conta_nav":"الحساب","conta_entrar_t":"سجّل الدخول إلى حسابك","conta_entrar_x":"اكتب بريدك الإلكتروني. سنرسل لك رمزًا لتسجيل الدخول، بدون كلمة مرور.","conta_email":"البريد الإلكتروني","conta_enviar":"إرسال الرمز","conta_codigo":"الرمز","conta_codigo_x":"أرسلنا رمزًا إلى %s. إن لم تجده، فتحقق من البريد العشوائي.","conta_confirmar":"تسجيل الدخول","conta_outro_email":"استخدام بريد آخر","conta_sessao":"مسجّل الدخول باسم","conta_sair":"تسجيل الخروج","conta_plano_t":"الخطة","conta_gratis":"مجانية","conta_pro":"Pro","conta_pro_ate":"نشطة حتى %s","conta_pag_t":"الدفع والفواتير","conta_pag_x":"غيّر طريقة الدفع، واعرض الفواتير ونزّلها، أو غيّر الخطة.","conta_pag_botao":"إدارة الدفع","conta_pag_breve":"الدفع قادم قريبًا. لا يوجد ما تدفعه حاليًا.","conta_aparelhos_t":"الأجهزة","conta_aparelhos_x":"الأجهزة المسجّل دخولها في هذا الحساب. عند إزالة جهاز يُسجَّل خروجه.","conta_aparelhos_vazio":"لا توجد أجهزة بعد. سجّل الدخول إلى Elo على جهاز Mac أو iPhone أو iPad.","conta_este":"هذا الجهاز","conta_remover":"إزالة","conta_visto":"آخر استخدام: %s","conta_dados_t":"بيانات الفوترة","conta_dados_x":"تظهر في فواتيرك.","conta_nome":"الاسم","conta_empresa":"الشركة (اختياري)","conta_nif":"الرقم الضريبي","conta_morada":"العنوان","conta_cp":"الرمز البريدي","conta_cidade":"المدينة","conta_pais":"البلد","conta_guardar":"حفظ","conta_guardado":"تم الحفظ","conta_email_t":"بريد الحساب","conta_email_mudar":"تغيير البريد","conta_email_enviado":"أرسلنا تأكيدًا إلى البريد الجديد. لن يتم التغيير إلا بعد تأكيده.","conta_apagar_t":"حذف الحساب","conta_apagar_x":"يحذف الحساب وبيانات الفوترة وقائمة الأجهزة. تُلغى الاشتراكات النشطة. لا يمكن التراجع عن ذلك.","conta_apagar_botao":"حذف الحساب","conta_apagar_confirmar":"للتأكيد، اكتب بريدك الإلكتروني:","conta_cancelar":"إلغاء","conta_erro":"حدث خطأ ما. حاول مرة أخرى.","conta_erro_codigo":"الرمز خاطئ أو منتهي الصلاحية.","conta_erro_espera":"طلبات كثيرة جدًا. انتظر دقيقة ثم حاول مرة أخرى.","conta_a_carregar":"جارٍ التحميل…"}</script>
-<script src="/assets/js/conta.js?v=2" defer></script>
+<script type="application/json" id="conta-t">{"conta_titulo":"حسابي","conta_nav":"الحساب","conta_entrar_t":"سجّل الدخول إلى حسابك","conta_entrar_x":"اكتب بريدك الإلكتروني. سنرسل لك رمزًا لتسجيل الدخول، بدون كلمة مرور.","conta_email":"البريد الإلكتروني","conta_enviar":"إرسال الرمز","conta_codigo":"الرمز","conta_codigo_x":"أرسلنا رمزًا إلى %s. إن لم تجده، فتحقق من البريد العشوائي.","conta_confirmar":"تسجيل الدخول","conta_outro_email":"استخدام بريد آخر","conta_sessao":"مسجّل الدخول باسم","conta_sair":"تسجيل الخروج","conta_plano_t":"الخطة","conta_gratis":"مجانية","conta_pro":"Pro","conta_pro_ate":"نشطة حتى %s","conta_pag_t":"الدفع والفواتير","conta_pag_x":"غيّر طريقة الدفع، واعرض الفواتير ونزّلها، أو غيّر الخطة.","conta_pag_botao":"إدارة الدفع","conta_pag_breve":"الدفع قادم قريبًا. لا يوجد ما تدفعه حاليًا.","conta_aparelhos_t":"الأجهزة","conta_aparelhos_x":"الأجهزة المسجّل دخولها في هذا الحساب. عند إزالة جهاز يُسجَّل خروجه.","conta_aparelhos_vazio":"لا توجد أجهزة بعد. سجّل الدخول إلى Elo على جهاز Mac أو iPhone أو iPad.","conta_este":"هذا الجهاز","conta_remover":"إزالة","conta_visto":"آخر استخدام: %s","conta_dados_t":"بيانات الفوترة","conta_dados_x":"تظهر في فواتيرك.","conta_nome":"الاسم","conta_empresa":"الشركة (اختياري)","conta_nif":"الرقم الضريبي","conta_morada":"العنوان","conta_cp":"الرمز البريدي","conta_cidade":"المدينة","conta_pais":"البلد","conta_guardar":"حفظ","conta_guardado":"تم الحفظ","conta_email_t":"بريد الحساب","conta_email_mudar":"تغيير البريد","conta_email_enviado":"أرسلنا تأكيدًا إلى البريد الجديد. لن يتم التغيير إلا بعد تأكيده.","conta_apagar_t":"حذف الحساب","conta_apagar_x":"يحذف الحساب وبيانات الفوترة وقائمة الأجهزة. تُلغى الاشتراكات النشطة. لا يمكن التراجع عن ذلك.","conta_apagar_botao":"حذف الحساب","conta_apagar_confirmar":"للتأكيد، اكتب بريدك الإلكتروني:","conta_cancelar":"إلغاء","conta_erro":"حدث خطأ ما. حاول مرة أخرى.","conta_erro_codigo":"الرمز خاطئ أو منتهي الصلاحية.","conta_erro_espera":"طلبات كثيرة جدًا. انتظر دقيقة ثم حاول مرة أخرى.","conta_a_carregar":"جارٍ التحميل…","conta_pago":"شكرًا! سيُفعَّل Pro خلال ثوانٍ.","conta_dados_falta":"للاشتراك، املأ بيانات الفوترة واحفظها: الاسم والعنوان والرمز البريدي والمدينة والبلد. الرقم الضريبي اختياري."}</script>
+<script src="/assets/js/conta.js?v=3" defer></script>
 
     </article>
   </main>

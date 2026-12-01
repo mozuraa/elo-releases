@@ -85,6 +85,12 @@
     <section class="conta-cartao">
       <h2>Plano</h2>
       <p class="conta-plano"><strong data-plano></strong> <span data-plano-ate></span></p>
+      <p class="conta-nota" data-pago hidden>Obrigado! O Pro fica ativo em poucos segundos.</p>
+      <div class="conta-comprar" data-comprar hidden>
+        <button class="botao" type="button" data-subscrever="anual">Anual · 19,99 € · 7 dias grátis</button>
+        <button class="botao botao--fantasma" type="button" data-subscrever="mensal">Mensal · 2,99 €</button>
+        <p class="conta-nota">Conta obrigatória: entra com o teu email e preenche os dados de faturação antes de pagar. Pagamento seguro pelo Stripe. Cancela quando quiseres. O Pro começa logo, por isso o direito de desistência de 14 dias termina quando fica ativo.</p>
+      </div>
     </section>
 
     <section class="conta-cartao" data-pagamento>
@@ -103,6 +109,7 @@
 
     <section class="conta-cartao">
       <h2>Dados de faturação</h2>
+      <p class="conta-aviso" data-dados-falta hidden role="alert">Para subscrever, preenche e guarda os teus dados de faturação: nome, morada, código postal, cidade e país. O NIF é opcional.</p>
       <p>Aparecem nas tuas faturas.</p>
       <form class="conta-grelha" data-form="dados" novalidate>
         <label class="campo"><span>Nome</span><input name="nome" autocomplete="name" maxlength="120"></label>
@@ -146,8 +153,8 @@
   </div>
   <p class="conta-nota" data-a-carregar>A carregar…</p>
 </div>
-<script type="application/json" id="conta-t">{"conta_titulo":"A minha conta","conta_nav":"Conta","conta_entrar_t":"Entra na tua conta","conta_entrar_x":"Escreve o teu email. Enviamos-te um código para entrares, sem palavra-passe.","conta_email":"Email","conta_enviar":"Enviar código","conta_codigo":"Código","conta_codigo_x":"Enviámos um código para %s. Se não o encontrares, vê no spam.","conta_confirmar":"Entrar","conta_outro_email":"Usar outro email","conta_sessao":"Sessão iniciada como","conta_sair":"Terminar sessão","conta_plano_t":"Plano","conta_gratis":"Grátis","conta_pro":"Pro","conta_pro_ate":"ativo até %s","conta_pag_t":"Pagamento e faturas","conta_pag_x":"Muda a forma de pagamento, vê e descarrega as faturas ou muda de plano.","conta_pag_botao":"Gerir pagamento","conta_pag_breve":"Os pagamentos chegam em breve. Por agora não há nada a pagar.","conta_aparelhos_t":"Aparelhos","conta_aparelhos_x":"Aparelhos com sessão iniciada nesta conta. Ao remover um, a sessão desse aparelho termina.","conta_aparelhos_vazio":"Ainda não há aparelhos. Inicia sessão no Elo do Mac, do iPhone ou do iPad.","conta_este":"este aparelho","conta_remover":"Remover","conta_visto":"último uso: %s","conta_dados_t":"Dados de faturação","conta_dados_x":"Aparecem nas tuas faturas.","conta_nome":"Nome","conta_empresa":"Empresa (opcional)","conta_nif":"NIF","conta_morada":"Morada","conta_cp":"Código postal","conta_cidade":"Cidade","conta_pais":"País","conta_guardar":"Guardar","conta_guardado":"Guardado","conta_email_t":"Email da conta","conta_email_mudar":"Mudar email","conta_email_enviado":"Enviámos uma confirmação para o novo email. A mudança só acontece depois de a confirmares.","conta_apagar_t":"Apagar conta","conta_apagar_x":"Apaga a conta, os dados de faturação e a lista de aparelhos. As subscrições ativas são canceladas. Não dá para desfazer.","conta_apagar_botao":"Apagar conta","conta_apagar_confirmar":"Para confirmar, escreve o teu email:","conta_cancelar":"Cancelar","conta_erro":"Algo correu mal. Tenta outra vez.","conta_erro_codigo":"Código errado ou expirado.","conta_erro_espera":"Demasiados pedidos. Espera um minuto e tenta outra vez.","conta_a_carregar":"A carregar…"}</script>
-<script src="/assets/js/conta.js?v=2" defer></script>
+<script type="application/json" id="conta-t">{"conta_titulo":"A minha conta","conta_nav":"Conta","conta_entrar_t":"Entra na tua conta","conta_entrar_x":"Escreve o teu email. Enviamos-te um código para entrares, sem palavra-passe.","conta_email":"Email","conta_enviar":"Enviar código","conta_codigo":"Código","conta_codigo_x":"Enviámos um código para %s. Se não o encontrares, vê no spam.","conta_confirmar":"Entrar","conta_outro_email":"Usar outro email","conta_sessao":"Sessão iniciada como","conta_sair":"Terminar sessão","conta_plano_t":"Plano","conta_gratis":"Grátis","conta_pro":"Pro","conta_pro_ate":"ativo até %s","conta_pag_t":"Pagamento e faturas","conta_pag_x":"Muda a forma de pagamento, vê e descarrega as faturas ou muda de plano.","conta_pag_botao":"Gerir pagamento","conta_pag_breve":"Os pagamentos chegam em breve. Por agora não há nada a pagar.","conta_aparelhos_t":"Aparelhos","conta_aparelhos_x":"Aparelhos com sessão iniciada nesta conta. Ao remover um, a sessão desse aparelho termina.","conta_aparelhos_vazio":"Ainda não há aparelhos. Inicia sessão no Elo do Mac, do iPhone ou do iPad.","conta_este":"este aparelho","conta_remover":"Remover","conta_visto":"último uso: %s","conta_dados_t":"Dados de faturação","conta_dados_x":"Aparecem nas tuas faturas.","conta_nome":"Nome","conta_empresa":"Empresa (opcional)","conta_nif":"NIF","conta_morada":"Morada","conta_cp":"Código postal","conta_cidade":"Cidade","conta_pais":"País","conta_guardar":"Guardar","conta_guardado":"Guardado","conta_email_t":"Email da conta","conta_email_mudar":"Mudar email","conta_email_enviado":"Enviámos uma confirmação para o novo email. A mudança só acontece depois de a confirmares.","conta_apagar_t":"Apagar conta","conta_apagar_x":"Apaga a conta, os dados de faturação e a lista de aparelhos. As subscrições ativas são canceladas. Não dá para desfazer.","conta_apagar_botao":"Apagar conta","conta_apagar_confirmar":"Para confirmar, escreve o teu email:","conta_cancelar":"Cancelar","conta_erro":"Algo correu mal. Tenta outra vez.","conta_erro_codigo":"Código errado ou expirado.","conta_erro_espera":"Demasiados pedidos. Espera um minuto e tenta outra vez.","conta_a_carregar":"A carregar…","conta_pago":"Obrigado! O Pro fica ativo em poucos segundos.","conta_dados_falta":"Para subscrever, preenche e guarda os teus dados de faturação: nome, morada, código postal, cidade e país. O NIF é opcional."}</script>
+<script src="/assets/js/conta.js?v=3" defer></script>
 
     </article>
   </main>
