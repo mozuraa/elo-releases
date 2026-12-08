@@ -60,9 +60,10 @@
     const so = /iPhone/.test(u) ? "iPhone" : /iPad/.test(u) ? "iPad" : /Android/.test(u) ? "Android" : /Mac OS X/.test(u) ? "macOS" : /Windows/.test(u) ? "Windows" : /Linux/.test(u) ? "Linux" : "";
     return { nome: nav, sistema: so };
   }
-  const registarNavegador = () => { const n = nomeNavegador();
+  // entrada: como este navegador entrou na conta ("email" = código ou link do email, "app" = aberto a partir da app).
+  const registarNavegador = (entrada) => { const n = nomeNavegador();
     return api("/rest/v1/rpc/registar_dispositivo", { metodo: "POST", corpo: { p_id: idNavegador(), p_tipo: "navegador",
-      p_nome: n.nome, p_modelo: null, p_sistema: n.sistema, p_versao: null } }).catch(() => {}); };
+      p_nome: n.nome, p_modelo: null, p_sistema: n.sistema, p_versao: null, ...(entrada ? { p_entrada: entrada } : {}) } }).catch(() => {}); };
 
   // ---------- vistas ----------
   const vista = nome => raiz.querySelectorAll("[data-vista]").forEach(v => v.hidden = v.dataset.vista !== nome);
@@ -142,7 +143,8 @@
       const t = document.createElement("strong");
       t.textContent = `${ICONE[d.tipo] || "•"}  ${d.nome || d.tipo}${d.id === aqui ? " · " + T.conta_este : ""}`;
       const s = document.createElement("span");
-      s.textContent = [d.modelo, d.sistema, d.versao_app && "Elo " + d.versao_app, fmt(T.conta_visto, quando)].filter(Boolean).join(" · ");
+      const entrada = { email: T.conta_entrada_email, mac: T.conta_entrada_mac, app: T.conta_entrada_app }[d.entrada] || T.conta_entrada_conta;
+      s.textContent = [entrada, d.modelo, d.sistema, d.versao_app && "Elo " + d.versao_app, fmt(T.conta_visto, quando)].filter(Boolean).join(" · ");
       nome.append(t, s);
       const b = document.createElement("button");
       b.type = "button"; b.className = "conta-link conta-link--perigo"; b.textContent = T.conta_remover;
@@ -191,7 +193,7 @@
     f.querySelector("button[type=submit]").disabled = true;
     try {
       guardar(await auth("verify", { type: "email", email: emailPedido, token: codigo }));
-      await registarNavegador(); await mostrar();
+      await registarNavegador("email"); await mostrar();
     } catch (e) { erro("[data-erro]", e); }
     f.querySelector("button[type=submit]").disabled = false;
   });
@@ -271,12 +273,12 @@
     try {
       if (h.has("ligacao")) {               // vindo da app (Mac/iPhone): entra já com sessão
         guardar(await auth("verify", { type: "magiclink", token_hash: h.get("ligacao") }));
-        await registarNavegador();
+        await registarNavegador("app");
       } else if (h.has("access_token")) {   // vindo do link do email
         guardar({ access_token: h.get("access_token"), refresh_token: h.get("refresh_token"), expires_at: +h.get("expires_at") || 0,
           expires_in: +h.get("expires_in") || 3600 });
         const u = await auth("user", null, "GET", true); guardar({ ...sessao, expires_at: sessao.expira / 1000, user: u });
-        await registarNavegador();
+        await registarNavegador("email");
       }
     } catch (e) { guardar(null); }
     mostrar();
