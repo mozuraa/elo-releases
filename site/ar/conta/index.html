@@ -59,11 +59,32 @@
   <!-- Entrar -->
   <section class="conta-cartao" data-vista="entrar" hidden>
     <h2>سجّل الدخول إلى حسابك</h2>
-    <p>اكتب بريدك الإلكتروني. سنرسل لك رمزًا لتسجيل الدخول، بدون كلمة مرور.</p>
+    <p>سجّل الدخول ببريدك الإلكتروني وكلمة المرور، أو أنشئ حسابًا.</p>
+    <div class="conta-abas" role="tablist">
+      <button type="button" role="tab" class="conta-aba" data-aba="entrar" aria-selected="true">تسجيل الدخول</button>
+      <button type="button" role="tab" class="conta-aba" data-aba="criar" aria-selected="false">إنشاء حساب</button>
+    </div>
     <form data-form="email" novalidate>
       <label class="campo"><span>البريد الإلكتروني</span>
-        <input type="email" name="email" autocomplete="email" inputmode="email" required maxlength="200"></label>
-      <button class="botao" type="submit">إرسال الرمز</button>
+        <input type="email" name="email" autocomplete="username" inputmode="email" required maxlength="200"></label>
+      <label class="campo"><span>كلمة المرور</span>
+        <input type="password" name="palavra" autocomplete="current-password" required minlength="8" maxlength="200"></label>
+      <div class="conta-acoes">
+        <button class="botao" type="submit" data-botao-entrar>تسجيل الدخول</button>
+        <button class="conta-link" type="button" data-esqueci>نسيت كلمة المرور</button>
+        <button class="conta-link" type="button" data-com-codigo>تسجيل الدخول برمز عبر البريد</button>
+      </div>
+    </form>
+    <form data-form="recuperar" hidden novalidate>
+      <p data-recuperar-texto></p>
+      <label class="campo"><span>الرمز</span>
+        <input class="campo__codigo" type="text" name="codigo" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6,8}" maxlength="8"></label>
+      <label class="campo"><span>كلمة مرور جديدة</span>
+        <input type="password" name="palavra" autocomplete="new-password" required minlength="8" maxlength="200"></label>
+      <div class="conta-acoes">
+        <button class="botao" type="submit">حفظ وتسجيل الدخول</button>
+        <button class="botao botao--fantasma" type="button" data-outro-email>استخدام بريد آخر</button>
+      </div>
     </form>
     <form data-form="codigo" hidden novalidate>
       <p data-codigo-texto></p>
@@ -75,6 +96,17 @@
       </div>
     </form>
     <p class="conta-erro" data-erro role="alert"></p>
+  </section>
+
+  <!-- Vindo do link "repor palavra-passe" do email -->
+  <section class="conta-cartao" data-vista="nova" hidden>
+    <h2>كلمة مرور جديدة</h2>
+    <form data-form="nova" novalidate>
+      <label class="campo"><span>كلمة مرور جديدة</span>
+        <input type="password" name="palavra" autocomplete="new-password" required minlength="8" maxlength="200"></label>
+      <button class="botao" type="submit">حفظ وتسجيل الدخول</button>
+    </form>
+    <p class="conta-erro" data-erro-nova role="alert"></p>
   </section>
 
   <!-- Com sessão -->
@@ -153,7 +185,7 @@
   </div>
   <p class="conta-nota" data-a-carregar>جارٍ التحميل…</p>
 </div>
-<script type="application/json" id="conta-t">{"conta_titulo":"حسابي","conta_nav":"الحساب","conta_entrar_t":"سجّل الدخول إلى حسابك","conta_entrar_x":"اكتب بريدك الإلكتروني. سنرسل لك رمزًا لتسجيل الدخول، بدون كلمة مرور.","conta_email":"البريد الإلكتروني","conta_enviar":"إرسال الرمز","conta_codigo":"الرمز","conta_codigo_x":"أرسلنا رمزًا إلى %s. إن لم تجده، فتحقق من البريد العشوائي.","conta_confirmar":"تسجيل الدخول","conta_outro_email":"استخدام بريد آخر","conta_sessao":"مسجّل الدخول باسم","conta_sair":"تسجيل الخروج","conta_plano_t":"الخطة","conta_gratis":"مجانية","conta_pro":"Pro","conta_pro_ate":"نشطة حتى %s","conta_pag_t":"الدفع والفواتير","conta_pag_x":"غيّر طريقة الدفع، واعرض الفواتير ونزّلها، أو غيّر الخطة.","conta_pag_botao":"إدارة الدفع","conta_pag_breve":"الدفع قادم قريبًا. لا يوجد ما تدفعه حاليًا.","conta_aparelhos_t":"الجلسات في حساب Elo","conta_aparelhos_x":"أجهزة سجّلت الدخول بحساب Elo. إنهاء جلسة جهاز ينهيها أيضًا على الخادم. الأجهزة التي دخلت برمز QR موجودة في تطبيق الـ iPhone ضمن الإعدادات › الأجهزة، وفي قائمة موقع الكمبيوتر.","conta_aparelhos_vazio":"لا توجد أجهزة بعد. سجّل الدخول إلى Elo على جهاز Mac أو iPhone أو iPad.","conta_este":"هذا الجهاز","conta_remover":"إنهاء الجلسة","conta_visto":"آخر استخدام: %s","conta_dados_t":"بيانات الفوترة","conta_dados_x":"تظهر في فواتيرك.","conta_nome":"الاسم","conta_empresa":"الشركة (اختياري)","conta_nif":"الرقم الضريبي","conta_morada":"العنوان","conta_cp":"الرمز البريدي","conta_cidade":"المدينة","conta_pais":"البلد","conta_guardar":"حفظ","conta_guardado":"تم الحفظ","conta_email_t":"بريد الحساب","conta_email_mudar":"تغيير البريد","conta_email_enviado":"أرسلنا تأكيدًا إلى البريد الجديد. لن يتم التغيير إلا بعد تأكيده.","conta_apagar_t":"حذف الحساب","conta_apagar_x":"يحذف الحساب وبيانات الفوترة وقائمة الأجهزة. تُلغى الاشتراكات النشطة. لا يمكن التراجع عن ذلك.","conta_apagar_botao":"حذف الحساب","conta_apagar_confirmar":"للتأكيد، اكتب بريدك الإلكتروني:","conta_cancelar":"إلغاء","conta_erro":"حدث خطأ ما. حاول مرة أخرى.","conta_erro_codigo":"الرمز خاطئ أو منتهي الصلاحية.","conta_erro_espera":"طلبات كثيرة جدًا. انتظر دقيقة ثم حاول مرة أخرى.","conta_a_carregar":"جارٍ التحميل…","conta_pago":"شكرًا! سيُفعَّل Pro خلال ثوانٍ.","conta_dados_falta":"للاشتراك، املأ بيانات الفوترة واحفظها: الاسم والعنوان والرمز البريدي والمدينة والبلد. الرقم الضريبي اختياري.","conta_entrada_email":"رمز عبر البريد","conta_entrada_mac":"سمح به الـ Mac","conta_entrada_app":"من التطبيق","conta_entrada_conta":"حساب Elo"}</script>
+<script type="application/json" id="conta-t">{"conta_titulo":"حسابي","conta_nav":"الحساب","conta_entrar_t":"سجّل الدخول إلى حسابك","conta_entrar_x":"سجّل الدخول ببريدك الإلكتروني وكلمة المرور، أو أنشئ حسابًا.","conta_email":"البريد الإلكتروني","conta_enviar":"إرسال الرمز","conta_codigo":"الرمز","conta_codigo_x":"أرسلنا رمزًا إلى %s. إن لم تجده، فتحقق من البريد العشوائي.","conta_confirmar":"تسجيل الدخول","conta_outro_email":"استخدام بريد آخر","conta_sessao":"مسجّل الدخول باسم","conta_sair":"تسجيل الخروج","conta_plano_t":"الخطة","conta_gratis":"مجانية","conta_pro":"Pro","conta_pro_ate":"نشطة حتى %s","conta_pag_t":"الدفع والفواتير","conta_pag_x":"غيّر طريقة الدفع، واعرض الفواتير ونزّلها، أو غيّر الخطة.","conta_pag_botao":"إدارة الدفع","conta_pag_breve":"الدفع قادم قريبًا. لا يوجد ما تدفعه حاليًا.","conta_aparelhos_t":"الجلسات في حساب Elo","conta_aparelhos_x":"أجهزة سجّلت الدخول بحساب Elo. إنهاء جلسة جهاز ينهيها أيضًا على الخادم. الأجهزة التي دخلت برمز QR موجودة في تطبيق الـ iPhone ضمن الإعدادات › الأجهزة، وفي قائمة موقع الكمبيوتر.","conta_aparelhos_vazio":"لا توجد أجهزة بعد. سجّل الدخول إلى Elo على جهاز Mac أو iPhone أو iPad.","conta_este":"هذا الجهاز","conta_remover":"إنهاء الجلسة","conta_visto":"آخر استخدام: %s","conta_dados_t":"بيانات الفوترة","conta_dados_x":"تظهر في فواتيرك.","conta_nome":"الاسم","conta_empresa":"الشركة (اختياري)","conta_nif":"الرقم الضريبي","conta_morada":"العنوان","conta_cp":"الرمز البريدي","conta_cidade":"المدينة","conta_pais":"البلد","conta_guardar":"حفظ","conta_guardado":"تم الحفظ","conta_email_t":"بريد الحساب","conta_email_mudar":"تغيير البريد","conta_email_enviado":"أرسلنا تأكيدًا إلى البريد الجديد. لن يتم التغيير إلا بعد تأكيده.","conta_apagar_t":"حذف الحساب","conta_apagar_x":"يحذف الحساب وبيانات الفوترة وقائمة الأجهزة. تُلغى الاشتراكات النشطة. لا يمكن التراجع عن ذلك.","conta_apagar_botao":"حذف الحساب","conta_apagar_confirmar":"للتأكيد، اكتب بريدك الإلكتروني:","conta_cancelar":"إلغاء","conta_erro":"حدث خطأ ما. حاول مرة أخرى.","conta_erro_codigo":"الرمز خاطئ أو منتهي الصلاحية.","conta_erro_espera":"طلبات كثيرة جدًا. انتظر دقيقة ثم حاول مرة أخرى.","conta_a_carregar":"جارٍ التحميل…","conta_pago":"شكرًا! سيُفعَّل Pro خلال ثوانٍ.","conta_dados_falta":"للاشتراك، املأ بيانات الفوترة واحفظها: الاسم والعنوان والرمز البريدي والمدينة والبلد. الرقم الضريبي اختياري.","conta_entrada_email":"رمز عبر البريد","conta_entrada_mac":"سمح به الـ Mac","conta_entrada_app":"من التطبيق","conta_entrada_conta":"حساب Elo","conta_palavra":"كلمة المرور","conta_palavra_nova":"كلمة مرور جديدة","conta_criar":"إنشاء حساب","conta_esqueci":"نسيت كلمة المرور","conta_com_codigo":"تسجيل الدخول برمز عبر البريد","conta_confirmar_x":"أرسلنا رمزًا إلى %s لتأكيد البريد الإلكتروني.","conta_recuperar_x":"أرسلنا رمزًا إلى %s. أدخله واختر كلمة مرور جديدة (8 أحرف على الأقل).","conta_guardar_entrar":"حفظ وتسجيل الدخول","conta_erro_palavra":"البريد الإلكتروني أو كلمة المرور غير صحيحة.","conta_erro_fraca":"يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.","conta_erro_confirmar":"أكّد بريدك الإلكتروني أولًا: أرسلنا إليك رمزًا.","conta_nova_t":"كلمة مرور جديدة"}</script>
 <script src="/assets/js/conta.js?v=3" defer></script>
 
     </article>

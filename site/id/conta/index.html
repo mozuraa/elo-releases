@@ -59,11 +59,32 @@
   <!-- Entrar -->
   <section class="conta-cartao" data-vista="entrar" hidden>
     <h2>Masuk ke akunmu</h2>
-    <p>Tulis email-mu. Kami kirim kode untuk masuk — tanpa kata sandi.</p>
+    <p>Masuk dengan email dan kata sandi Anda, atau buat akun.</p>
+    <div class="conta-abas" role="tablist">
+      <button type="button" role="tab" class="conta-aba" data-aba="entrar" aria-selected="true">Masuk</button>
+      <button type="button" role="tab" class="conta-aba" data-aba="criar" aria-selected="false">Buat akun</button>
+    </div>
     <form data-form="email" novalidate>
       <label class="campo"><span>Email</span>
-        <input type="email" name="email" autocomplete="email" inputmode="email" required maxlength="200"></label>
-      <button class="botao" type="submit">Kirim kode</button>
+        <input type="email" name="email" autocomplete="username" inputmode="email" required maxlength="200"></label>
+      <label class="campo"><span>Kata sandi</span>
+        <input type="password" name="palavra" autocomplete="current-password" required minlength="8" maxlength="200"></label>
+      <div class="conta-acoes">
+        <button class="botao" type="submit" data-botao-entrar>Masuk</button>
+        <button class="conta-link" type="button" data-esqueci>Lupa kata sandi</button>
+        <button class="conta-link" type="button" data-com-codigo>Masuk dengan kode email</button>
+      </div>
+    </form>
+    <form data-form="recuperar" hidden novalidate>
+      <p data-recuperar-texto></p>
+      <label class="campo"><span>Kode</span>
+        <input class="campo__codigo" type="text" name="codigo" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6,8}" maxlength="8"></label>
+      <label class="campo"><span>Kata sandi baru</span>
+        <input type="password" name="palavra" autocomplete="new-password" required minlength="8" maxlength="200"></label>
+      <div class="conta-acoes">
+        <button class="botao" type="submit">Simpan dan masuk</button>
+        <button class="botao botao--fantasma" type="button" data-outro-email>Pakai email lain</button>
+      </div>
     </form>
     <form data-form="codigo" hidden novalidate>
       <p data-codigo-texto></p>
@@ -75,6 +96,17 @@
       </div>
     </form>
     <p class="conta-erro" data-erro role="alert"></p>
+  </section>
+
+  <!-- Vindo do link "repor palavra-passe" do email -->
+  <section class="conta-cartao" data-vista="nova" hidden>
+    <h2>Kata sandi baru</h2>
+    <form data-form="nova" novalidate>
+      <label class="campo"><span>Kata sandi baru</span>
+        <input type="password" name="palavra" autocomplete="new-password" required minlength="8" maxlength="200"></label>
+      <button class="botao" type="submit">Simpan dan masuk</button>
+    </form>
+    <p class="conta-erro" data-erro-nova role="alert"></p>
   </section>
 
   <!-- Com sessão -->
@@ -153,7 +185,7 @@
   </div>
   <p class="conta-nota" data-a-carregar>Memuat…</p>
 </div>
-<script type="application/json" id="conta-t">{"conta_titulo":"Akun saya","conta_nav":"Akun","conta_entrar_t":"Masuk ke akunmu","conta_entrar_x":"Tulis email-mu. Kami kirim kode untuk masuk — tanpa kata sandi.","conta_email":"Email","conta_enviar":"Kirim kode","conta_codigo":"Kode","conta_codigo_x":"Kami mengirim kode ke %s. Jika tidak ketemu, cek folder spam.","conta_confirmar":"Masuk","conta_outro_email":"Pakai email lain","conta_sessao":"Masuk sebagai","conta_sair":"Keluar","conta_plano_t":"Paket","conta_gratis":"Gratis","conta_pro":"Pro","conta_pro_ate":"aktif sampai %s","conta_pag_t":"Pembayaran dan faktur","conta_pag_x":"Ubah metode pembayaran, lihat dan unduh faktur, atau ganti paket.","conta_pag_botao":"Kelola pembayaran","conta_pag_breve":"Pembayaran segera hadir. Untuk saat ini tidak ada yang perlu dibayar.","conta_aparelhos_t":"Sesi di Akun Elo","conta_aparelhos_x":"Perangkat yang masuk dengan akun Elo. Mengakhiri sesi perangkat juga mengakhirinya di server. Perangkat yang masuk dengan kode QR ada di app iPhone, di Pengaturan › Perangkat, dan di menu situs komputer.","conta_aparelhos_vazio":"Belum ada perangkat. Masuk ke Elo di Mac, iPhone, atau iPad-mu.","conta_este":"perangkat ini","conta_remover":"Akhiri sesi","conta_visto":"terakhir dipakai: %s","conta_dados_t":"Data penagihan","conta_dados_x":"Muncul di fakturmu.","conta_nome":"Nama","conta_empresa":"Perusahaan (opsional)","conta_nif":"NPWP / nomor pajak","conta_morada":"Alamat","conta_cp":"Kode pos","conta_cidade":"Kota","conta_pais":"Negara","conta_guardar":"Simpan","conta_guardado":"Tersimpan","conta_email_t":"Email akun","conta_email_mudar":"Ganti email","conta_email_enviado":"Kami mengirim konfirmasi ke email baru. Perubahan baru terjadi setelah kamu mengonfirmasi.","conta_apagar_t":"Hapus akun","conta_apagar_x":"Menghapus akun, data penagihan, dan daftar perangkat. Langganan aktif dibatalkan. Tidak bisa dibatalkan.","conta_apagar_botao":"Hapus akun","conta_apagar_confirmar":"Untuk konfirmasi, tulis email-mu:","conta_cancelar":"Batal","conta_erro":"Ada yang salah. Coba lagi.","conta_erro_codigo":"Kode salah atau kedaluwarsa.","conta_erro_espera":"Terlalu banyak permintaan. Tunggu semenit lalu coba lagi.","conta_a_carregar":"Memuat…","conta_pago":"Terima kasih! Pro akan aktif dalam beberapa detik.","conta_dados_falta":"Untuk berlangganan, isi dan simpan data tagihan: nama, alamat, kode pos, kota, dan negara. NPWP opsional.","conta_entrada_email":"Kode email","conta_entrada_mac":"Diizinkan oleh Mac","conta_entrada_app":"Dari app","conta_entrada_conta":"Akun Elo"}</script>
+<script type="application/json" id="conta-t">{"conta_titulo":"Akun saya","conta_nav":"Akun","conta_entrar_t":"Masuk ke akunmu","conta_entrar_x":"Masuk dengan email dan kata sandi Anda, atau buat akun.","conta_email":"Email","conta_enviar":"Kirim kode","conta_codigo":"Kode","conta_codigo_x":"Kami mengirim kode ke %s. Jika tidak ketemu, cek folder spam.","conta_confirmar":"Masuk","conta_outro_email":"Pakai email lain","conta_sessao":"Masuk sebagai","conta_sair":"Keluar","conta_plano_t":"Paket","conta_gratis":"Gratis","conta_pro":"Pro","conta_pro_ate":"aktif sampai %s","conta_pag_t":"Pembayaran dan faktur","conta_pag_x":"Ubah metode pembayaran, lihat dan unduh faktur, atau ganti paket.","conta_pag_botao":"Kelola pembayaran","conta_pag_breve":"Pembayaran segera hadir. Untuk saat ini tidak ada yang perlu dibayar.","conta_aparelhos_t":"Sesi di Akun Elo","conta_aparelhos_x":"Perangkat yang masuk dengan akun Elo. Mengakhiri sesi perangkat juga mengakhirinya di server. Perangkat yang masuk dengan kode QR ada di app iPhone, di Pengaturan › Perangkat, dan di menu situs komputer.","conta_aparelhos_vazio":"Belum ada perangkat. Masuk ke Elo di Mac, iPhone, atau iPad-mu.","conta_este":"perangkat ini","conta_remover":"Akhiri sesi","conta_visto":"terakhir dipakai: %s","conta_dados_t":"Data penagihan","conta_dados_x":"Muncul di fakturmu.","conta_nome":"Nama","conta_empresa":"Perusahaan (opsional)","conta_nif":"NPWP / nomor pajak","conta_morada":"Alamat","conta_cp":"Kode pos","conta_cidade":"Kota","conta_pais":"Negara","conta_guardar":"Simpan","conta_guardado":"Tersimpan","conta_email_t":"Email akun","conta_email_mudar":"Ganti email","conta_email_enviado":"Kami mengirim konfirmasi ke email baru. Perubahan baru terjadi setelah kamu mengonfirmasi.","conta_apagar_t":"Hapus akun","conta_apagar_x":"Menghapus akun, data penagihan, dan daftar perangkat. Langganan aktif dibatalkan. Tidak bisa dibatalkan.","conta_apagar_botao":"Hapus akun","conta_apagar_confirmar":"Untuk konfirmasi, tulis email-mu:","conta_cancelar":"Batal","conta_erro":"Ada yang salah. Coba lagi.","conta_erro_codigo":"Kode salah atau kedaluwarsa.","conta_erro_espera":"Terlalu banyak permintaan. Tunggu semenit lalu coba lagi.","conta_a_carregar":"Memuat…","conta_pago":"Terima kasih! Pro akan aktif dalam beberapa detik.","conta_dados_falta":"Untuk berlangganan, isi dan simpan data tagihan: nama, alamat, kode pos, kota, dan negara. NPWP opsional.","conta_entrada_email":"Kode email","conta_entrada_mac":"Diizinkan oleh Mac","conta_entrada_app":"Dari app","conta_entrada_conta":"Akun Elo","conta_palavra":"Kata sandi","conta_palavra_nova":"Kata sandi baru","conta_criar":"Buat akun","conta_esqueci":"Lupa kata sandi","conta_com_codigo":"Masuk dengan kode email","conta_confirmar_x":"Kami mengirim kode ke %s untuk mengonfirmasi email.","conta_recuperar_x":"Kami mengirim kode ke %s. Masukkan kode itu dan pilih kata sandi baru (minimal 8 karakter).","conta_guardar_entrar":"Simpan dan masuk","conta_erro_palavra":"Email atau kata sandi salah.","conta_erro_fraca":"Kata sandi harus minimal 8 karakter.","conta_erro_confirmar":"Konfirmasi email Anda dulu: kami telah mengirimkan kode.","conta_nova_t":"Kata sandi baru"}</script>
 <script src="/assets/js/conta.js?v=3" defer></script>
 
     </article>

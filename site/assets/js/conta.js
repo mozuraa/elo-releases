@@ -69,12 +69,15 @@
   const vista = nome => raiz.querySelectorAll("[data-vista]").forEach(v => v.hidden = v.dataset.vista !== nome);
   const erro = (onde, e) => {
     const m = e?.estado === 429 || e?.codigo === "over_email_send_rate_limit" ? T.conta_erro_espera
+      : e?.codigo === "invalid_credentials" ? T.conta_erro_palavra
+      : e?.codigo === "weak_password" ? T.conta_erro_fraca
       : e?.codigo === "otp_expired" || e?.codigo === "otp_disabled" || e?.estado === 403 ? T.conta_erro_codigo : T.conta_erro;
     $(onde).textContent = m;
   };
   async function mostrar() {
     $("[data-a-carregar]").hidden = true;
-    if (!sessao) { vista("entrar"); $("[data-form=email]").hidden = false; $("[data-form=codigo]").hidden = true; return; }
+    if (!sessao) { vista("entrar"); mostrarForm("email"); return; }
+    if (novaPalavra) { vista("nova"); $("[data-form=nova]").elements.palavra.focus(); return; }
     vista("conta");
     $("[data-email]").textContent = sessao.email || "";
     if (DE === "ios") $("[data-pagamento]").hidden = true;
@@ -170,41 +173,110 @@
   })();
 
   // ---------- entrar ----------
-  let emailPedido = "";
+  // Email + palavra-passe (Entrar / Criar conta). Alternativas: código por email e "Esqueci-me da palavra-passe".
+  let emailPedido = "", tipoCodigo = "email", criar = false, novaPalavra = false;
+  const REDIR = `${location.origin}/${LINGUA}/conta/`;
+  const mostrarForm = nome => { for (const f of ["email", "codigo", "recuperar"]) $(`[data-form=${f}]`).hidden = f !== nome;
+    raiz.querySelector(".conta-abas").hidden = nome !== "email"; };
+  const emailDe = f => { const e = f.elements.email.value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) { f.elements.email.focus(); return null; } return e; };
+  const pedirCodigo = (email, tipo, texto) => {
+    emailPedido = email; tipoCodigo = tipo; mostrarForm("codigo");
+    $("[data-codigo-texto]").textContent = fmt(texto, email);
+    const c = $("[data-form=codigo]"); c.elements.codigo.value = ""; c.elements.codigo.focus();
+  };
+  const entrou = async s => { guardar(s); await registarNavegador("email"); await mostrar(); };
+
+  raiz.querySelectorAll("[data-aba]").forEach(b => b.addEventListener("click", () => {
+    criar = b.dataset.aba === "criar"; $("[data-erro]").textContent = "";
+    raiz.querySelectorAll("[data-aba]").forEach(x => x.setAttribute("aria-selected", String(x === b)));
+    const f = $("[data-form=email]");
+    f.elements.palavra.autocomplete = criar ? "new-password" : "current-password";
+    $("[data-botao-entrar]").textContent = criar ? T.conta_criar : T.conta_confirmar;
+    $("[data-esqueci]").hidden = $("[data-com-codigo]").hidden = criar;
+  }));
+
   $("[data-form=email]").addEventListener("submit", async ev => {
     ev.preventDefault(); $("[data-erro]").textContent = "";
-    const f = ev.currentTarget, email = f.elements.email.value.trim().toLowerCase();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { f.elements.email.focus(); return; }
-    f.querySelector("button").disabled = true;
+    const f = ev.currentTarget, email = emailDe(f), palavra = f.elements.palavra.value;
+    if (!email) return;
+    if (palavra.length < (criar ? 8 : 1)) { $("[data-erro]").textContent = criar ? T.conta_erro_fraca : ""; f.elements.palavra.focus(); return; }
+    f.querySelector("button[type=submit]").disabled = true;
     try {
-      await auth("otp", { email, create_user: true, data: { lingua: LINGUA } });
-      emailPedido = email;
-      f.hidden = true;
-      const c = $("[data-form=codigo]"); c.hidden = false;
-      $("[data-codigo-texto]").textContent = fmt(T.conta_codigo_x, email);
-      c.elements.codigo.value = ""; c.elements.codigo.focus();
+      if (criar) {
+        const j = await auth("signup?redirect_to=" + encodeURIComponent(REDIR), { email, password: palavra, data: { lingua: LINGUA } });
+        if (j.access_token) await entrou(j); else pedirCodigo(email, "signup", T.conta_confirmar_x);
+      } else await entrou(await auth("token?grant_type=password", { email, password: palavra }));
+    } catch (e) {
+      if (e.codigo === "email_not_confirmed") {
+        await auth("resend", { type: "signup", email }).catch(() => {});
+        pedirCodigo(email, "signup", T.conta_confirmar_x); $("[data-erro]").textContent = T.conta_erro_confirmar;
+      } else erro("[data-erro]", e);
+    }
+    f.querySelector("button[type=submit]").disabled = false;
+  });
+
+  $("[data-com-codigo]").addEventListener("click", async ev => {
+    const f = $("[data-form=email]"), email = emailDe(f); if (!email) return;
+    $("[data-erro]").textContent = ""; ev.currentTarget.disabled = true;
+    try { await auth("otp", { email, create_user: true, data: { lingua: LINGUA } }); pedirCodigo(email, "email", T.conta_codigo_x); }
+    catch (e) { erro("[data-erro]", e); }
+    ev.currentTarget.disabled = false;
+  });
+
+  $("[data-esqueci]").addEventListener("click", async ev => {
+    const f = $("[data-form=email]"), email = emailDe(f); if (!email) return;
+    $("[data-erro]").textContent = ""; ev.currentTarget.disabled = true;
+    try {
+      await auth("recover?redirect_to=" + encodeURIComponent(REDIR), { email });
+      emailPedido = email; mostrarForm("recuperar");
+      $("[data-recuperar-texto]").textContent = fmt(T.conta_recuperar_x, email);
+      $("[data-form=recuperar]").elements.codigo.focus();
     } catch (e) { erro("[data-erro]", e); }
+    ev.currentTarget.disabled = false;
+  });
+
+  $("[data-form=recuperar]").addEventListener("submit", async ev => {
+    ev.preventDefault(); $("[data-erro]").textContent = "";
+    const f = ev.currentTarget, codigo = f.elements.codigo.value.replace(/\D/g, ""), palavra = f.elements.palavra.value;
+    if (codigo.length < 6) { f.elements.codigo.focus(); return; }
+    if (palavra.length < 8) { $("[data-erro]").textContent = T.conta_erro_fraca; f.elements.palavra.focus(); return; }
+    f.querySelector("button[type=submit]").disabled = true;
+    try {
+      guardar(await auth("verify", { type: "recovery", email: emailPedido, token: codigo }));
+      await auth("user", { password: palavra }, "PUT", true);
+      await registarNavegador("email"); await mostrar();
+    } catch (e) { erro("[data-erro]", e); }
+    f.querySelector("button[type=submit]").disabled = false;
+  });
+
+  $("[data-form=nova]").addEventListener("submit", async ev => {
+    ev.preventDefault(); $("[data-erro-nova]").textContent = "";
+    const f = ev.currentTarget, palavra = f.elements.palavra.value;
+    if (palavra.length < 8) { $("[data-erro-nova]").textContent = T.conta_erro_fraca; f.elements.palavra.focus(); return; }
+    f.querySelector("button").disabled = true;
+    try { await token(); await auth("user", { password: palavra }, "PUT", true); novaPalavra = false; await mostrar(); }
+    catch (e) { erro("[data-erro-nova]", e); }
     f.querySelector("button").disabled = false;
   });
+
   $("[data-form=codigo]").addEventListener("submit", async ev => {
     ev.preventDefault(); $("[data-erro]").textContent = "";
     const f = ev.currentTarget, codigo = f.elements.codigo.value.replace(/\D/g, "");
     if (codigo.length < 6) { f.elements.codigo.focus(); return; }
     f.querySelector("button[type=submit]").disabled = true;
-    try {
-      guardar(await auth("verify", { type: "email", email: emailPedido, token: codigo }));
-      await registarNavegador("email"); await mostrar();
-    } catch (e) { erro("[data-erro]", e); }
+    try { await entrou(await auth("verify", { type: tipoCodigo, email: emailPedido, token: codigo })); }
+    catch (e) { erro("[data-erro]", e); }
     f.querySelector("button[type=submit]").disabled = false;
   });
   $("[data-form=codigo]").elements.codigo.addEventListener("input", ev => {
     const v = ev.target.value.replace(/\D/g, ""); ev.target.value = v;
     if (v.length === 6 || v.length === 8) ev.target.form.requestSubmit();   // entra sozinho ao completar
   });
-  $("[data-outro-email]").addEventListener("click", () => {
-    $("[data-form=codigo]").hidden = true; $("[data-form=email]").hidden = false; $("[data-erro]").textContent = "";
+  raiz.querySelectorAll("[data-outro-email]").forEach(b => b.addEventListener("click", () => {
+    mostrarForm("email"); $("[data-erro]").textContent = "";
     $("[data-form=email]").elements.email.focus();
-  });
+  }));
 
   $("[data-sair]").addEventListener("click", async () => {
     // Remover este navegador já termina a sessão dele; se falhar, termina-a diretamente.
@@ -274,7 +346,8 @@
       if (h.has("ligacao")) {               // vindo da app (Mac/iPhone): entra já com sessão
         guardar(await auth("verify", { type: "magiclink", token_hash: h.get("ligacao") }));
         await registarNavegador("app");
-      } else if (h.has("access_token")) {   // vindo do link do email
+      } else if (h.has("access_token")) {   // vindo do link do email (entrar, confirmar a conta ou repor a palavra-passe)
+        novaPalavra = h.get("type") === "recovery";
         guardar({ access_token: h.get("access_token"), refresh_token: h.get("refresh_token"), expires_at: +h.get("expires_at") || 0,
           expires_in: +h.get("expires_in") || 3600 });
         const u = await auth("user", null, "GET", true); guardar({ ...sessao, expires_at: sessao.expira / 1000, user: u });

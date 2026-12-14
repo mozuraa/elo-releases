@@ -422,3 +422,8 @@ h1 { margin: 0; font-family: var(--letra-titulo); font-weight: 700; line-height:
 .conta-comprar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
 .conta-comprar .conta-nota { flex-basis: 100%; margin: 4px 0 0; }
 .conta-aviso { background: rgb(217 58 58 / .08); border: 1px solid rgb(217 58 58 / .35); border-radius: 12px; padding: 10px 14px; margin: 0 0 14px; font-size: 14px; }
+/* Entrar / Criar conta: controlo segmentado discreto */
+.conta-abas { display: inline-flex; gap: 2px; padding: 3px; margin: 0 0 16px; border-radius: 11px; background: var(--fundo-2); }
+.conta-aba { font: inherit; font-size: 14px; font-weight: 600; border: 0; background: none; color: var(--suave); padding: 7px 16px; border-radius: 8px; cursor: pointer; transition: background .2s, color .2s; }
+.conta-aba[aria-selected="true"] { background: var(--superficie); color: var(--texto); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.conta-abas[hidden] { display: none; }

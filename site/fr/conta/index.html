@@ -59,11 +59,32 @@
   <!-- Entrar -->
   <section class="conta-cartao" data-vista="entrar" hidden>
     <h2>Connecte-toi à ton compte</h2>
-    <p>Saisis ton e-mail. On t’envoie un code pour te connecter, sans mot de passe.</p>
+    <p>Connectez-vous avec votre e-mail et votre mot de passe, ou créez un compte.</p>
+    <div class="conta-abas" role="tablist">
+      <button type="button" role="tab" class="conta-aba" data-aba="entrar" aria-selected="true">Se connecter</button>
+      <button type="button" role="tab" class="conta-aba" data-aba="criar" aria-selected="false">Créer un compte</button>
+    </div>
     <form data-form="email" novalidate>
       <label class="campo"><span>E-mail</span>
-        <input type="email" name="email" autocomplete="email" inputmode="email" required maxlength="200"></label>
-      <button class="botao" type="submit">Envoyer le code</button>
+        <input type="email" name="email" autocomplete="username" inputmode="email" required maxlength="200"></label>
+      <label class="campo"><span>Mot de passe</span>
+        <input type="password" name="palavra" autocomplete="current-password" required minlength="8" maxlength="200"></label>
+      <div class="conta-acoes">
+        <button class="botao" type="submit" data-botao-entrar>Se connecter</button>
+        <button class="conta-link" type="button" data-esqueci>Mot de passe oublié</button>
+        <button class="conta-link" type="button" data-com-codigo>Se connecter avec un code par e-mail</button>
+      </div>
+    </form>
+    <form data-form="recuperar" hidden novalidate>
+      <p data-recuperar-texto></p>
+      <label class="campo"><span>Code</span>
+        <input class="campo__codigo" type="text" name="codigo" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6,8}" maxlength="8"></label>
+      <label class="campo"><span>Nouveau mot de passe</span>
+        <input type="password" name="palavra" autocomplete="new-password" required minlength="8" maxlength="200"></label>
+      <div class="conta-acoes">
+        <button class="botao" type="submit">Enregistrer et se connecter</button>
+        <button class="botao botao--fantasma" type="button" data-outro-email>Utiliser un autre e-mail</button>
+      </div>
     </form>
     <form data-form="codigo" hidden novalidate>
       <p data-codigo-texto></p>
@@ -75,6 +96,17 @@
       </div>
     </form>
     <p class="conta-erro" data-erro role="alert"></p>
+  </section>
+
+  <!-- Vindo do link "repor palavra-passe" do email -->
+  <section class="conta-cartao" data-vista="nova" hidden>
+    <h2>Nouveau mot de passe</h2>
+    <form data-form="nova" novalidate>
+      <label class="campo"><span>Nouveau mot de passe</span>
+        <input type="password" name="palavra" autocomplete="new-password" required minlength="8" maxlength="200"></label>
+      <button class="botao" type="submit">Enregistrer et se connecter</button>
+    </form>
+    <p class="conta-erro" data-erro-nova role="alert"></p>
   </section>
 
   <!-- Com sessão -->
@@ -153,7 +185,7 @@
   </div>
   <p class="conta-nota" data-a-carregar>Chargement…</p>
 </div>
-<script type="application/json" id="conta-t">{"conta_titulo":"Mon compte","conta_nav":"Compte","conta_entrar_t":"Connecte-toi à ton compte","conta_entrar_x":"Saisis ton e-mail. On t’envoie un code pour te connecter, sans mot de passe.","conta_email":"E-mail","conta_enviar":"Envoyer le code","conta_codigo":"Code","conta_codigo_x":"Nous avons envoyé un code à %s. Si tu ne le trouves pas, regarde dans les spams.","conta_confirmar":"Se connecter","conta_outro_email":"Utiliser un autre e-mail","conta_sessao":"Connecté en tant que","conta_sair":"Se déconnecter","conta_plano_t":"Formule","conta_gratis":"Gratuit","conta_pro":"Pro","conta_pro_ate":"active jusqu’au %s","conta_pag_t":"Paiement et factures","conta_pag_x":"Change de moyen de paiement, consulte et télécharge tes factures ou change de formule.","conta_pag_botao":"Gérer le paiement","conta_pag_breve":"Les paiements arrivent bientôt. Pour l’instant, il n’y a rien à payer.","conta_aparelhos_t":"Sessions du compte Elo","conta_aparelhos_x":"Appareils connectés avec votre compte Elo. Fermer la session d’un appareil la ferme aussi sur le serveur. Les appareils connectés par code QR sont dans l’app iPhone, dans Réglages › Appareils, et dans le menu du site pour ordinateur.","conta_aparelhos_vazio":"Aucun appareil pour l’instant. Connecte-toi à Elo sur ton Mac, iPhone ou iPad.","conta_este":"cet appareil","conta_remover":"Fermer la session","conta_visto":"dernière utilisation : %s","conta_dados_t":"Informations de facturation","conta_dados_x":"Elles apparaissent sur tes factures.","conta_nome":"Nom","conta_empresa":"Entreprise (facultatif)","conta_nif":"N° de TVA / n° fiscal","conta_morada":"Adresse","conta_cp":"Code postal","conta_cidade":"Ville","conta_pais":"Pays","conta_guardar":"Enregistrer","conta_guardado":"Enregistré","conta_email_t":"E-mail du compte","conta_email_mudar":"Changer d’e-mail","conta_email_enviado":"Nous avons envoyé une confirmation au nouvel e-mail. Le changement n’a lieu qu’après confirmation.","conta_apagar_t":"Supprimer le compte","conta_apagar_x":"Supprime le compte, les informations de facturation et la liste des appareils. Les abonnements actifs sont résiliés. Action irréversible.","conta_apagar_botao":"Supprimer le compte","conta_apagar_confirmar":"Pour confirmer, saisis ton e-mail :","conta_cancelar":"Annuler","conta_erro":"Une erreur s’est produite. Réessaie.","conta_erro_codigo":"Code erroné ou expiré.","conta_erro_espera":"Trop de demandes. Attends une minute et réessaie.","conta_a_carregar":"Chargement…","conta_pago":"Merci ! Pro sera actif dans quelques secondes.","conta_dados_falta":"Pour vous abonner, renseignez et enregistrez vos coordonnées de facturation : nom, adresse, code postal, ville et pays. Le numéro fiscal est facultatif.","conta_entrada_email":"Code par e-mail","conta_entrada_mac":"Autorisé par le Mac","conta_entrada_app":"Depuis l’app","conta_entrada_conta":"Compte Elo"}</script>
+<script type="application/json" id="conta-t">{"conta_titulo":"Mon compte","conta_nav":"Compte","conta_entrar_t":"Connecte-toi à ton compte","conta_entrar_x":"Connectez-vous avec votre e-mail et votre mot de passe, ou créez un compte.","conta_email":"E-mail","conta_enviar":"Envoyer le code","conta_codigo":"Code","conta_codigo_x":"Nous avons envoyé un code à %s. Si tu ne le trouves pas, regarde dans les spams.","conta_confirmar":"Se connecter","conta_outro_email":"Utiliser un autre e-mail","conta_sessao":"Connecté en tant que","conta_sair":"Se déconnecter","conta_plano_t":"Formule","conta_gratis":"Gratuit","conta_pro":"Pro","conta_pro_ate":"active jusqu’au %s","conta_pag_t":"Paiement et factures","conta_pag_x":"Change de moyen de paiement, consulte et télécharge tes factures ou change de formule.","conta_pag_botao":"Gérer le paiement","conta_pag_breve":"Les paiements arrivent bientôt. Pour l’instant, il n’y a rien à payer.","conta_aparelhos_t":"Sessions du compte Elo","conta_aparelhos_x":"Appareils connectés avec votre compte Elo. Fermer la session d’un appareil la ferme aussi sur le serveur. Les appareils connectés par code QR sont dans l’app iPhone, dans Réglages › Appareils, et dans le menu du site pour ordinateur.","conta_aparelhos_vazio":"Aucun appareil pour l’instant. Connecte-toi à Elo sur ton Mac, iPhone ou iPad.","conta_este":"cet appareil","conta_remover":"Fermer la session","conta_visto":"dernière utilisation : %s","conta_dados_t":"Informations de facturation","conta_dados_x":"Elles apparaissent sur tes factures.","conta_nome":"Nom","conta_empresa":"Entreprise (facultatif)","conta_nif":"N° de TVA / n° fiscal","conta_morada":"Adresse","conta_cp":"Code postal","conta_cidade":"Ville","conta_pais":"Pays","conta_guardar":"Enregistrer","conta_guardado":"Enregistré","conta_email_t":"E-mail du compte","conta_email_mudar":"Changer d’e-mail","conta_email_enviado":"Nous avons envoyé une confirmation au nouvel e-mail. Le changement n’a lieu qu’après confirmation.","conta_apagar_t":"Supprimer le compte","conta_apagar_x":"Supprime le compte, les informations de facturation et la liste des appareils. Les abonnements actifs sont résiliés. Action irréversible.","conta_apagar_botao":"Supprimer le compte","conta_apagar_confirmar":"Pour confirmer, saisis ton e-mail :","conta_cancelar":"Annuler","conta_erro":"Une erreur s’est produite. Réessaie.","conta_erro_codigo":"Code erroné ou expiré.","conta_erro_espera":"Trop de demandes. Attends une minute et réessaie.","conta_a_carregar":"Chargement…","conta_pago":"Merci ! Pro sera actif dans quelques secondes.","conta_dados_falta":"Pour vous abonner, renseignez et enregistrez vos coordonnées de facturation : nom, adresse, code postal, ville et pays. Le numéro fiscal est facultatif.","conta_entrada_email":"Code par e-mail","conta_entrada_mac":"Autorisé par le Mac","conta_entrada_app":"Depuis l’app","conta_entrada_conta":"Compte Elo","conta_palavra":"Mot de passe","conta_palavra_nova":"Nouveau mot de passe","conta_criar":"Créer un compte","conta_esqueci":"Mot de passe oublié","conta_com_codigo":"Se connecter avec un code par e-mail","conta_confirmar_x":"Nous avons envoyé un code à %s pour confirmer l’e-mail.","conta_recuperar_x":"Nous avons envoyé un code à %s. Saisissez-le et choisissez un nouveau mot de passe (8 caractères minimum).","conta_guardar_entrar":"Enregistrer et se connecter","conta_erro_palavra":"E-mail ou mot de passe incorrect.","conta_erro_fraca":"Le mot de passe doit contenir au moins 8 caractères.","conta_erro_confirmar":"Confirmez d’abord votre e-mail : nous vous avons envoyé un code.","conta_nova_t":"Nouveau mot de passe"}</script>
 <script src="/assets/js/conta.js?v=3" defer></script>
 
     </article>

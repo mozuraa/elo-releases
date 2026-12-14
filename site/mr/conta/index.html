@@ -59,11 +59,32 @@
   <!-- Entrar -->
   <section class="conta-cartao" data-vista="entrar" hidden>
     <h2>तुमच्या खात्यात साइन इन करा</h2>
-    <p>तुमचा ईमेल लिहा. साइन इनसाठी आम्ही कोड पाठवू — पासवर्डची गरज नाही.</p>
+    <p>तुमचा ईमेल आणि पासवर्ड वापरून साइन इन करा, किंवा खाते तयार करा.</p>
+    <div class="conta-abas" role="tablist">
+      <button type="button" role="tab" class="conta-aba" data-aba="entrar" aria-selected="true">साइन इन</button>
+      <button type="button" role="tab" class="conta-aba" data-aba="criar" aria-selected="false">खाते तयार करा</button>
+    </div>
     <form data-form="email" novalidate>
       <label class="campo"><span>ईमेल</span>
-        <input type="email" name="email" autocomplete="email" inputmode="email" required maxlength="200"></label>
-      <button class="botao" type="submit">कोड पाठवा</button>
+        <input type="email" name="email" autocomplete="username" inputmode="email" required maxlength="200"></label>
+      <label class="campo"><span>पासवर्ड</span>
+        <input type="password" name="palavra" autocomplete="current-password" required minlength="8" maxlength="200"></label>
+      <div class="conta-acoes">
+        <button class="botao" type="submit" data-botao-entrar>साइन इन</button>
+        <button class="conta-link" type="button" data-esqueci>पासवर्ड विसरलात</button>
+        <button class="conta-link" type="button" data-com-codigo>ईमेल कोडने साइन इन करा</button>
+      </div>
+    </form>
+    <form data-form="recuperar" hidden novalidate>
+      <p data-recuperar-texto></p>
+      <label class="campo"><span>कोड</span>
+        <input class="campo__codigo" type="text" name="codigo" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6,8}" maxlength="8"></label>
+      <label class="campo"><span>नवीन पासवर्ड</span>
+        <input type="password" name="palavra" autocomplete="new-password" required minlength="8" maxlength="200"></label>
+      <div class="conta-acoes">
+        <button class="botao" type="submit">जतन करा आणि साइन इन करा</button>
+        <button class="botao botao--fantasma" type="button" data-outro-email>दुसरा ईमेल वापरा</button>
+      </div>
     </form>
     <form data-form="codigo" hidden novalidate>
       <p data-codigo-texto></p>
@@ -75,6 +96,17 @@
       </div>
     </form>
     <p class="conta-erro" data-erro role="alert"></p>
+  </section>
+
+  <!-- Vindo do link "repor palavra-passe" do email -->
+  <section class="conta-cartao" data-vista="nova" hidden>
+    <h2>नवीन पासवर्ड</h2>
+    <form data-form="nova" novalidate>
+      <label class="campo"><span>नवीन पासवर्ड</span>
+        <input type="password" name="palavra" autocomplete="new-password" required minlength="8" maxlength="200"></label>
+      <button class="botao" type="submit">जतन करा आणि साइन इन करा</button>
+    </form>
+    <p class="conta-erro" data-erro-nova role="alert"></p>
   </section>
 
   <!-- Com sessão -->
@@ -153,7 +185,7 @@
   </div>
   <p class="conta-nota" data-a-carregar>लोड होत आहे…</p>
 </div>
-<script type="application/json" id="conta-t">{"conta_titulo":"माझे खाते","conta_nav":"खाते","conta_entrar_t":"तुमच्या खात्यात साइन इन करा","conta_entrar_x":"तुमचा ईमेल लिहा. साइन इनसाठी आम्ही कोड पाठवू — पासवर्डची गरज नाही.","conta_email":"ईमेल","conta_enviar":"कोड पाठवा","conta_codigo":"कोड","conta_codigo_x":"आम्ही %s वर कोड पाठवला आहे. सापडला नाही तर स्पॅम पाहा.","conta_confirmar":"साइन इन","conta_outro_email":"दुसरा ईमेल वापरा","conta_sessao":"यानुसार साइन इन:","conta_sair":"साइन आउट","conta_plano_t":"प्लॅन","conta_gratis":"मोफत","conta_pro":"Pro","conta_pro_ate":"%s पर्यंत सक्रिय","conta_pag_t":"पेमेंट आणि इनव्हॉइस","conta_pag_x":"पेमेंटची पद्धत बदला, इनव्हॉइस पाहा व डाउनलोड करा, किंवा प्लॅन बदला.","conta_pag_botao":"पेमेंट व्यवस्थापित करा","conta_pag_breve":"पेमेंट लवकरच येत आहे. सध्या काहीही भरायचे नाही.","conta_aparelhos_t":"Elo खात्यातील सत्रे","conta_aparelhos_x":"Elo खात्याने साइन इन केलेली डिव्हाइस. एखाद्याचे सत्र संपवल्याने ते सर्व्हरवरही संपते. QR कोडने साइन इन केलेली डिव्हाइस iPhone ॲपमध्ये सेटिंग्ज › डिव्हाइस आणि कॉम्प्युटर साइटच्या मेनूमध्ये आहेत.","conta_aparelhos_vazio":"अजून कोणतेही डिव्हाइस नाही. तुमच्या Mac, iPhone किंवा iPad वरील Elo मध्ये साइन इन करा.","conta_este":"हे डिव्हाइस","conta_remover":"सत्र संपवा","conta_visto":"शेवटचा वापर: %s","conta_dados_t":"बिलिंग तपशील","conta_dados_x":"हे तुमच्या इनव्हॉइसवर दिसतात.","conta_nome":"नाव","conta_empresa":"कंपनी (ऐच्छिक)","conta_nif":"कर क्रमांक / GSTIN","conta_morada":"पत्ता","conta_cp":"पिन कोड","conta_cidade":"शहर","conta_pais":"देश","conta_guardar":"जतन करा","conta_guardado":"जतन केले","conta_email_t":"खात्याचा ईमेल","conta_email_mudar":"ईमेल बदला","conta_email_enviado":"आम्ही नवीन ईमेलवर पुष्टीकरण पाठवले आहे. पुष्टी केल्यानंतरच बदल होईल.","conta_apagar_t":"खाते हटवा","conta_apagar_x":"खाते, बिलिंग तपशील आणि डिव्हाइस यादी हटवली जाते. सक्रिय सदस्यता रद्द होतात. हे पूर्ववत करता येत नाही.","conta_apagar_botao":"खाते हटवा","conta_apagar_confirmar":"पुष्टी करण्यासाठी तुमचा ईमेल लिहा:","conta_cancelar":"रद्द करा","conta_erro":"काहीतरी चुकले. पुन्हा प्रयत्न करा.","conta_erro_codigo":"कोड चुकीचा आहे किंवा कालबाह्य झाला आहे.","conta_erro_espera":"खूप जास्त विनंत्या. एक मिनिट थांबून पुन्हा प्रयत्न करा.","conta_a_carregar":"लोड होत आहे…","conta_pago":"धन्यवाद! काही सेकंदांत Pro सुरू होईल.","conta_dados_falta":"सदस्यत्वासाठी बिलिंग तपशील भरून जतन करा: नाव, पत्ता, पिन कोड, शहर आणि देश. कर ID ऐच्छिक आहे.","conta_entrada_email":"ईमेल कोड","conta_entrada_mac":"Mac ने परवानगी दिली","conta_entrada_app":"ॲपमधून","conta_entrada_conta":"Elo खाते"}</script>
+<script type="application/json" id="conta-t">{"conta_titulo":"माझे खाते","conta_nav":"खाते","conta_entrar_t":"तुमच्या खात्यात साइन इन करा","conta_entrar_x":"तुमचा ईमेल आणि पासवर्ड वापरून साइन इन करा, किंवा खाते तयार करा.","conta_email":"ईमेल","conta_enviar":"कोड पाठवा","conta_codigo":"कोड","conta_codigo_x":"आम्ही %s वर कोड पाठवला आहे. सापडला नाही तर स्पॅम पाहा.","conta_confirmar":"साइन इन","conta_outro_email":"दुसरा ईमेल वापरा","conta_sessao":"यानुसार साइन इन:","conta_sair":"साइन आउट","conta_plano_t":"प्लॅन","conta_gratis":"मोफत","conta_pro":"Pro","conta_pro_ate":"%s पर्यंत सक्रिय","conta_pag_t":"पेमेंट आणि इनव्हॉइस","conta_pag_x":"पेमेंटची पद्धत बदला, इनव्हॉइस पाहा व डाउनलोड करा, किंवा प्लॅन बदला.","conta_pag_botao":"पेमेंट व्यवस्थापित करा","conta_pag_breve":"पेमेंट लवकरच येत आहे. सध्या काहीही भरायचे नाही.","conta_aparelhos_t":"Elo खात्यातील सत्रे","conta_aparelhos_x":"Elo खात्याने साइन इन केलेली डिव्हाइस. एखाद्याचे सत्र संपवल्याने ते सर्व्हरवरही संपते. QR कोडने साइन इन केलेली डिव्हाइस iPhone ॲपमध्ये सेटिंग्ज › डिव्हाइस आणि कॉम्प्युटर साइटच्या मेनूमध्ये आहेत.","conta_aparelhos_vazio":"अजून कोणतेही डिव्हाइस नाही. तुमच्या Mac, iPhone किंवा iPad वरील Elo मध्ये साइन इन करा.","conta_este":"हे डिव्हाइस","conta_remover":"सत्र संपवा","conta_visto":"शेवटचा वापर: %s","conta_dados_t":"बिलिंग तपशील","conta_dados_x":"हे तुमच्या इनव्हॉइसवर दिसतात.","conta_nome":"नाव","conta_empresa":"कंपनी (ऐच्छिक)","conta_nif":"कर क्रमांक / GSTIN","conta_morada":"पत्ता","conta_cp":"पिन कोड","conta_cidade":"शहर","conta_pais":"देश","conta_guardar":"जतन करा","conta_guardado":"जतन केले","conta_email_t":"खात्याचा ईमेल","conta_email_mudar":"ईमेल बदला","conta_email_enviado":"आम्ही नवीन ईमेलवर पुष्टीकरण पाठवले आहे. पुष्टी केल्यानंतरच बदल होईल.","conta_apagar_t":"खाते हटवा","conta_apagar_x":"खाते, बिलिंग तपशील आणि डिव्हाइस यादी हटवली जाते. सक्रिय सदस्यता रद्द होतात. हे पूर्ववत करता येत नाही.","conta_apagar_botao":"खाते हटवा","conta_apagar_confirmar":"पुष्टी करण्यासाठी तुमचा ईमेल लिहा:","conta_cancelar":"रद्द करा","conta_erro":"काहीतरी चुकले. पुन्हा प्रयत्न करा.","conta_erro_codigo":"कोड चुकीचा आहे किंवा कालबाह्य झाला आहे.","conta_erro_espera":"खूप जास्त विनंत्या. एक मिनिट थांबून पुन्हा प्रयत्न करा.","conta_a_carregar":"लोड होत आहे…","conta_pago":"धन्यवाद! काही सेकंदांत Pro सुरू होईल.","conta_dados_falta":"सदस्यत्वासाठी बिलिंग तपशील भरून जतन करा: नाव, पत्ता, पिन कोड, शहर आणि देश. कर ID ऐच्छिक आहे.","conta_entrada_email":"ईमेल कोड","conta_entrada_mac":"Mac ने परवानगी दिली","conta_entrada_app":"ॲपमधून","conta_entrada_conta":"Elo खाते","conta_palavra":"पासवर्ड","conta_palavra_nova":"नवीन पासवर्ड","conta_criar":"खाते तयार करा","conta_esqueci":"पासवर्ड विसरलात","conta_com_codigo":"ईमेल कोडने साइन इन करा","conta_confirmar_x":"ईमेलची पुष्टी करण्यासाठी आम्ही %s वर कोड पाठवला आहे.","conta_recuperar_x":"आम्ही %s वर कोड पाठवला आहे. तो टाका आणि नवीन पासवर्ड निवडा (किमान 8 अक्षरे).","conta_guardar_entrar":"जतन करा आणि साइन इन करा","conta_erro_palavra":"ईमेल किंवा पासवर्ड चुकीचा आहे.","conta_erro_fraca":"पासवर्डमध्ये किमान 8 अक्षरे हवीत.","conta_erro_confirmar":"आधी तुमच्या ईमेलची पुष्टी करा: आम्ही तुम्हाला कोड पाठवला आहे.","conta_nova_t":"नवीन पासवर्ड"}</script>
 <script src="/assets/js/conta.js?v=3" defer></script>
 
     </article>

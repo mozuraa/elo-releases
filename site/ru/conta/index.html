@@ -59,11 +59,32 @@
   <!-- Entrar -->
   <section class="conta-cartao" data-vista="entrar" hidden>
     <h2>Вход в аккаунт</h2>
-    <p>Введите email. Мы пришлём код для входа — без пароля.</p>
+    <p>Войдите с почтой и паролем или создайте аккаунт.</p>
+    <div class="conta-abas" role="tablist">
+      <button type="button" role="tab" class="conta-aba" data-aba="entrar" aria-selected="true">Войти</button>
+      <button type="button" role="tab" class="conta-aba" data-aba="criar" aria-selected="false">Создать аккаунт</button>
+    </div>
     <form data-form="email" novalidate>
       <label class="campo"><span>Email</span>
-        <input type="email" name="email" autocomplete="email" inputmode="email" required maxlength="200"></label>
-      <button class="botao" type="submit">Отправить код</button>
+        <input type="email" name="email" autocomplete="username" inputmode="email" required maxlength="200"></label>
+      <label class="campo"><span>Пароль</span>
+        <input type="password" name="palavra" autocomplete="current-password" required minlength="8" maxlength="200"></label>
+      <div class="conta-acoes">
+        <button class="botao" type="submit" data-botao-entrar>Войти</button>
+        <button class="conta-link" type="button" data-esqueci>Забыли пароль</button>
+        <button class="conta-link" type="button" data-com-codigo>Войти по коду из письма</button>
+      </div>
+    </form>
+    <form data-form="recuperar" hidden novalidate>
+      <p data-recuperar-texto></p>
+      <label class="campo"><span>Код</span>
+        <input class="campo__codigo" type="text" name="codigo" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6,8}" maxlength="8"></label>
+      <label class="campo"><span>Новый пароль</span>
+        <input type="password" name="palavra" autocomplete="new-password" required minlength="8" maxlength="200"></label>
+      <div class="conta-acoes">
+        <button class="botao" type="submit">Сохранить и войти</button>
+        <button class="botao botao--fantasma" type="button" data-outro-email>Другой email</button>
+      </div>
     </form>
     <form data-form="codigo" hidden novalidate>
       <p data-codigo-texto></p>
@@ -75,6 +96,17 @@
       </div>
     </form>
     <p class="conta-erro" data-erro role="alert"></p>
+  </section>
+
+  <!-- Vindo do link "repor palavra-passe" do email -->
+  <section class="conta-cartao" data-vista="nova" hidden>
+    <h2>Новый пароль</h2>
+    <form data-form="nova" novalidate>
+      <label class="campo"><span>Новый пароль</span>
+        <input type="password" name="palavra" autocomplete="new-password" required minlength="8" maxlength="200"></label>
+      <button class="botao" type="submit">Сохранить и войти</button>
+    </form>
+    <p class="conta-erro" data-erro-nova role="alert"></p>
   </section>
 
   <!-- Com sessão -->
@@ -153,7 +185,7 @@
   </div>
   <p class="conta-nota" data-a-carregar>Загрузка…</p>
 </div>
-<script type="application/json" id="conta-t">{"conta_titulo":"Мой аккаунт","conta_nav":"Аккаунт","conta_entrar_t":"Вход в аккаунт","conta_entrar_x":"Введите email. Мы пришлём код для входа — без пароля.","conta_email":"Email","conta_enviar":"Отправить код","conta_codigo":"Код","conta_codigo_x":"Мы отправили код на %s. Если не нашли — проверьте спам.","conta_confirmar":"Войти","conta_outro_email":"Другой email","conta_sessao":"Вы вошли как","conta_sair":"Выйти","conta_plano_t":"Тариф","conta_gratis":"Бесплатно","conta_pro":"Pro","conta_pro_ate":"активен до %s","conta_pag_t":"Оплата и счета","conta_pag_x":"Смените способ оплаты, просматривайте и скачивайте счета или смените тариф.","conta_pag_botao":"Управлять оплатой","conta_pag_breve":"Оплата скоро появится. Пока платить ничего не нужно.","conta_aparelhos_t":"Сеансы в аккаунте Elo","conta_aparelhos_x":"Устройства, вошедшие через аккаунт Elo. Завершение сеанса также выводит устройство из аккаунта на сервере. Устройства, вошедшие по QR-коду, — в приложении для iPhone в «Настройки › Устройства» и в меню сайта для компьютера.","conta_aparelhos_vazio":"Устройств пока нет. Войдите в Elo на Mac, iPhone или iPad.","conta_este":"это устройство","conta_remover":"Завершить сеанс","conta_visto":"последнее использование: %s","conta_dados_t":"Платёжные данные","conta_dados_x":"Указываются в ваших счетах.","conta_nome":"Имя","conta_empresa":"Компания (необязательно)","conta_nif":"ИНН / налоговый номер","conta_morada":"Адрес","conta_cp":"Почтовый индекс","conta_cidade":"Город","conta_pais":"Страна","conta_guardar":"Сохранить","conta_guardado":"Сохранено","conta_email_t":"Email аккаунта","conta_email_mudar":"Сменить email","conta_email_enviado":"Мы отправили подтверждение на новый email. Смена произойдёт только после подтверждения.","conta_apagar_t":"Удалить аккаунт","conta_apagar_x":"Удаляет аккаунт, платёжные данные и список устройств. Активные подписки отменяются. Это нельзя отменить.","conta_apagar_botao":"Удалить аккаунт","conta_apagar_confirmar":"Для подтверждения введите ваш email:","conta_cancelar":"Отмена","conta_erro":"Что-то пошло не так. Попробуйте ещё раз.","conta_erro_codigo":"Неверный или просроченный код.","conta_erro_espera":"Слишком много запросов. Подождите минуту и попробуйте снова.","conta_a_carregar":"Загрузка…","conta_pago":"Спасибо! Pro включится через несколько секунд.","conta_dados_falta":"Чтобы оформить подписку, заполните и сохраните платёжные данные: имя, адрес, индекс, город и страну. ИНН необязателен.","conta_entrada_email":"Код по почте","conta_entrada_mac":"Разрешено Mac","conta_entrada_app":"Из приложения","conta_entrada_conta":"Аккаунт Elo"}</script>
+<script type="application/json" id="conta-t">{"conta_titulo":"Мой аккаунт","conta_nav":"Аккаунт","conta_entrar_t":"Вход в аккаунт","conta_entrar_x":"Войдите с почтой и паролем или создайте аккаунт.","conta_email":"Email","conta_enviar":"Отправить код","conta_codigo":"Код","conta_codigo_x":"Мы отправили код на %s. Если не нашли — проверьте спам.","conta_confirmar":"Войти","conta_outro_email":"Другой email","conta_sessao":"Вы вошли как","conta_sair":"Выйти","conta_plano_t":"Тариф","conta_gratis":"Бесплатно","conta_pro":"Pro","conta_pro_ate":"активен до %s","conta_pag_t":"Оплата и счета","conta_pag_x":"Смените способ оплаты, просматривайте и скачивайте счета или смените тариф.","conta_pag_botao":"Управлять оплатой","conta_pag_breve":"Оплата скоро появится. Пока платить ничего не нужно.","conta_aparelhos_t":"Сеансы в аккаунте Elo","conta_aparelhos_x":"Устройства, вошедшие через аккаунт Elo. Завершение сеанса также выводит устройство из аккаунта на сервере. Устройства, вошедшие по QR-коду, — в приложении для iPhone в «Настройки › Устройства» и в меню сайта для компьютера.","conta_aparelhos_vazio":"Устройств пока нет. Войдите в Elo на Mac, iPhone или iPad.","conta_este":"это устройство","conta_remover":"Завершить сеанс","conta_visto":"последнее использование: %s","conta_dados_t":"Платёжные данные","conta_dados_x":"Указываются в ваших счетах.","conta_nome":"Имя","conta_empresa":"Компания (необязательно)","conta_nif":"ИНН / налоговый номер","conta_morada":"Адрес","conta_cp":"Почтовый индекс","conta_cidade":"Город","conta_pais":"Страна","conta_guardar":"Сохранить","conta_guardado":"Сохранено","conta_email_t":"Email аккаунта","conta_email_mudar":"Сменить email","conta_email_enviado":"Мы отправили подтверждение на новый email. Смена произойдёт только после подтверждения.","conta_apagar_t":"Удалить аккаунт","conta_apagar_x":"Удаляет аккаунт, платёжные данные и список устройств. Активные подписки отменяются. Это нельзя отменить.","conta_apagar_botao":"Удалить аккаунт","conta_apagar_confirmar":"Для подтверждения введите ваш email:","conta_cancelar":"Отмена","conta_erro":"Что-то пошло не так. Попробуйте ещё раз.","conta_erro_codigo":"Неверный или просроченный код.","conta_erro_espera":"Слишком много запросов. Подождите минуту и попробуйте снова.","conta_a_carregar":"Загрузка…","conta_pago":"Спасибо! Pro включится через несколько секунд.","conta_dados_falta":"Чтобы оформить подписку, заполните и сохраните платёжные данные: имя, адрес, индекс, город и страну. ИНН необязателен.","conta_entrada_email":"Код по почте","conta_entrada_mac":"Разрешено Mac","conta_entrada_app":"Из приложения","conta_entrada_conta":"Аккаунт Elo","conta_palavra":"Пароль","conta_palavra_nova":"Новый пароль","conta_criar":"Создать аккаунт","conta_esqueci":"Забыли пароль","conta_com_codigo":"Войти по коду из письма","conta_confirmar_x":"Мы отправили код на %s для подтверждения почты.","conta_recuperar_x":"Мы отправили код на %s. Введите его и выберите новый пароль (не менее 8 символов).","conta_guardar_entrar":"Сохранить и войти","conta_erro_palavra":"Неверная почта или пароль.","conta_erro_fraca":"Пароль должен содержать не менее 8 символов.","conta_erro_confirmar":"Сначала подтвердите почту: мы отправили вам код.","conta_nova_t":"Новый пароль"}</script>
 <script src="/assets/js/conta.js?v=3" defer></script>
 
     </article>
