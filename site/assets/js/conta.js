@@ -124,6 +124,10 @@
     const pago = new URLSearchParams(location.search).get("pago");
     $("[data-pago]").hidden = !pago || pro;
     if (pago && !pro && vigiasPago++ < 10) setTimeout(mostrar, 3000);
+    // Pago pela App Store: gere-se no iPhone; o portal do Stripe só aparece se também houver pagamentos no site.
+    const apple = !!p.apple_ate && new Date(p.apple_ate) > new Date();
+    $("[data-apple]").hidden = !apple;
+    $("[data-portal]").hidden = apple && !p.stripe_cliente;
     $("[data-plano]").textContent = pro ? T.conta_pro : T.conta_gratis;
     $("[data-plano-ate]").textContent = pro && p.pro_ate ? fmt(T.conta_pro_ate, new Date(p.pro_ate).toLocaleDateString(LINGUA)) : "";
     const f = $("[data-form=dados]");
