@@ -1,0 +1,62 @@
+/* Elo — topo, rodapé e botões partilhados por todas as páginas (dezembro de 2026).
+   As variáveis têm o prefixo --s- para não chocarem com o elo.css das páginas de texto. */
+:root {
+  --s-fundo: #fbfbfd; --s-fundo-2: #f5f5f7; --s-cartao: #fff; --s-cartao-2: #f0f0f2; --s-linha: rgba(0, 0, 0, .08);
+  --s-texto: #1d1d1f; --s-texto-2: #5f5f64; --s-texto-3: #86868b;
+  --s-verde: #16b862; --s-verde-texto: #fff; --s-verde-link: #0f8a48;
+  --s-letra: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --s-letra-titulo: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --s-max: 1120px; --s-raio: 22px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --s-fundo: #000; --s-fundo-2: #0b0c0d; --s-cartao: #141516; --s-cartao-2: #1d1e20; --s-linha: rgba(255, 255, 255, .09);
+    --s-texto: #f5f5f7; --s-texto-2: #a1a1a6; --s-texto-3: #76767b;
+    --s-verde: #3ddc84; --s-verde-texto: #04210f; --s-verde-link: #3ddc84;
+  }
+}
+
+.s-contentor { max-width: var(--s-max); margin: 0 auto; padding: 0 24px; }
+
+/* Botões */
+.s-botao { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 22px; border-radius: 999px;
+  background: var(--s-verde); color: var(--s-verde-texto); font: 600 16px/1 var(--s-letra); text-decoration: none; border: 0; cursor: pointer;
+  transition: transform .15s, filter .2s; }
+.s-botao:hover { filter: brightness(1.06); }
+.s-botao:active { transform: scale(.97); }
+.s-botao:focus-visible, .topo a:focus-visible, .pe a:focus-visible { outline: 2px solid var(--s-verde); outline-offset: 3px; }
+.s-botao--pequeno { height: 32px; padding: 0 15px; font-size: 14px; }
+.s-botao--contorno { background: transparent; color: var(--s-texto); box-shadow: 0 0 0 1px var(--s-linha) inset; }
+.s-botao--texto { background: transparent; color: var(--s-verde-link); padding: 0 6px; }
+.s-botao--texto:hover { filter: none; text-decoration: underline; }
+
+/* Topo: transparente no início, vidro fosco depois de fazer scroll */
+.topo { position: fixed; inset: 0 0 auto; z-index: 50; height: 56px; display: flex; align-items: center; font-family: var(--s-letra);
+  border-bottom: 1px solid transparent; transition: background .3s, border-color .3s; }
+.topo.com-fundo { background: color-mix(in srgb, var(--s-fundo) 74%, transparent); border-color: var(--s-linha);
+  -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+.topo .s-contentor { width: 100%; display: flex; align-items: center; gap: 26px; }
+.topo__marca { display: flex; align-items: center; gap: 9px; margin-inline-end: auto; color: var(--s-texto); text-decoration: none; font-weight: 600; font-size: 17px; }
+.topo__marca img { width: 26px; height: 26px; border-radius: 7px; }
+.topo__ligacao { font-size: 14px; color: var(--s-texto-2); text-decoration: none; transition: color .2s; }
+.topo__ligacao:hover { color: var(--s-texto); }
+.topo__icone { position: relative; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; color: var(--s-texto-2); transition: background .2s, color .2s; }
+.topo__icone:hover { background: var(--s-cartao-2); color: var(--s-texto); }
+.topo__icone .dica { position: absolute; top: 42px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 12px; background: var(--s-cartao-2);
+  color: var(--s-texto); padding: 5px 9px; border-radius: 8px; border: 1px solid var(--s-linha); opacity: 0; pointer-events: none; transition: opacity .15s; }
+.topo__icone:hover .dica, .topo__icone:focus-visible .dica { opacity: 1; }
+@media (max-width: 640px) { .topo__ligacao, .topo__icone { display: none; } }
+
+/* Rodapé */
+.pe { border-top: 1px solid var(--s-linha); padding: 30px 0 46px; font: 13px/1.5 var(--s-letra); color: var(--s-texto-3); position: relative; z-index: 1; }
+.pe .s-contentor { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+.pe nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.pe a { color: inherit; text-decoration: none; }
+.pe a:hover { color: var(--s-texto); }
+.pe label { margin-inline-start: auto; }
+.pe select { font: inherit; color: var(--s-texto); background: var(--s-cartao); border: 1px solid var(--s-linha); border-radius: 9px; padding: 5px 9px; }
+
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.saltar-s { position: fixed; inset-inline-start: 8px; top: 8px; z-index: 60; background: var(--s-verde); color: var(--s-verde-texto); padding: 8px 14px; border-radius: 10px;
+  transform: translateY(-200%); transition: transform .2s; }
+.saltar-s:focus { transform: none; }

@@ -31,24 +31,24 @@
   <meta property="og:image" content="https://elo-remote.pages.dev/assets/img/elo-256.png">
   <link rel="icon" href="/assets/img/favicon-64.png" type="image/png">
   <link rel="apple-touch-icon" href="/assets/img/elo-256.png">
-  <link rel="stylesheet" href="/assets/css/elo.css?v=13">
-  <script src="/assets/js/elo.js?v=11" defer></script>
+  <link rel="stylesheet" href="/assets/css/elo.css?v=14">
+  <link rel="stylesheet" href="/assets/css/site.css?v=1">
+  <script src="/assets/js/site.js?v=1" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Elo","operatingSystem":"macOS 14+","applicationCategory":"UtilitiesApplication","url":"https://elo-remote.pages.dev/hi/","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
 </head>
 <body>
-  <canvas class="rasto" aria-hidden="true" data-rasto></canvas>
   <a class="saltar" href="#conteudo">सामग्री पर जाएँ</a>
 
-  <header class="barra">
-    <a class="marca" href="/hi/" aria-label="Elo — होम"><img src="/assets/img/favicon-64.png" alt="" width="28" height="28"><span>Elo</span></a>
-    <button class="barra__menu" type="button" aria-expanded="false" aria-controls="nav-principal" aria-label="मुख्य" data-menu><span></span><span></span></button>
-    <nav class="barra__nav" id="nav-principal" aria-label="मुख्य">
-      <a href="/hi/#remoto">रिमोट कंट्रोल</a>
-      <a href="/hi/contacto/">संपर्क</a>
-      <a href="/hi/#precos">कीमतें</a>
-      <a href="https://login-elo-remote.pages.dev/">ब्राउज़र में खोलें</a>
-    </nav>
-    <a class="botao botao--pequeno iman" href="https://github.com/mozuraa/elo-releases/releases/latest" data-descarregar>डाउनलोड</a>
+  <header class="topo">
+    <div class="s-contentor">
+      <a class="topo__marca" href="/hi/" aria-label="Elo — होम"><img src="/assets/img/favicon-64.png" alt="" width="26" height="26">Elo</a>
+      <a class="topo__ligacao" href="/hi/#precos">कीमतें</a>
+      <a class="topo__icone" href="https://login-elo-remote.pages.dev/" aria-label="ब्राउज़र में खोलें">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg>
+        <span class="dica" aria-hidden="true">ब्राउज़र में खोलें</span>
+      </a>
+      <a class="s-botao s-botao--pequeno" href="https://github.com/mozuraa/elo-releases/releases/latest" data-descarregar>डाउनलोड</a>
+    </div>
   </header>
 
   <main id="conteudo" class="pagina">
@@ -59,19 +59,21 @@
     </article>
   </main>
 
-  <footer class="rodape">
-    <span>© 2026 Elo · पुर्तगाल में बना</span>
-    <nav aria-label="लिंक">
-      <a href="https://github.com/mozuraa/elo-releases/releases">नया क्या है</a>
-      <a href="/hi/ajuda/">सहायता</a>
-      <a href="/hi/guia/">गाइड</a>
-      <a href="/hi/contacto/">संपर्क</a>
-      <a href="/hi/conta/">खाता</a>
-      <a href="/hi/privacidade/">गोपनीयता</a>
-      <a href="/hi/termos/">शर्तें</a>
-      <a href="https://www.livroreclamacoes.pt/" rel="noopener">शिकायत पुस्तिका (PT)</a>
-    </nav>
-    <label><span class="visivel-so-leitor">भाषा</span><select data-linguas><option value="en">English</option><option value="ar">العربية</option><option value="bn">বাংলা</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="hi" selected>हिन्दी</option><option value="id">Bahasa Indonesia</option><option value="ja">日本語</option><option value="mr">मराठी</option><option value="pt">Português</option><option value="pt-br">Português (Brasil)</option><option value="ru">Русский</option><option value="ur">اردو</option><option value="zh-hans">简体中文</option></select></label>
+  <footer class="pe">
+    <div class="s-contentor">
+      <span>© 2026 Elo · पुर्तगाल में बना</span>
+      <nav aria-label="लिंक">
+        <a href="https://github.com/mozuraa/elo-releases/releases">नया क्या है</a>
+        <a href="/hi/guia/">गाइड</a>
+        <a href="/hi/contacto/">संपर्क</a>
+        <a href="/hi/conta/">खाता</a>
+        <a href="https://login-elo-remote.pages.dev/">ब्राउज़र में खोलें</a>
+        <a href="/hi/privacidade/">गोपनीयता</a>
+        <a href="/hi/termos/">शर्तें</a>
+        <a href="https://www.livroreclamacoes.pt/" rel="noopener">शिकायत पुस्तिका (PT)</a>
+      </nav>
+      <label><span class="so-leitor">भाषा</span><select data-linguas><option value="en">English</option><option value="ar">العربية</option><option value="bn">বাংলা</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="hi" selected>हिन्दी</option><option value="id">Bahasa Indonesia</option><option value="ja">日本語</option><option value="mr">मराठी</option><option value="pt">Português</option><option value="pt-br">Português (Brasil)</option><option value="ru">Русский</option><option value="ur">اردو</option><option value="zh-hans">简体中文</option></select></label>
+    </div>
   </footer>
 </body>
 </html>
