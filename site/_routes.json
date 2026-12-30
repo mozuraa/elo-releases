@@ -1,1 +1,1 @@
-{"version":1,"include":["/*"],"exclude":["/assets/*","/appcast.xml","/versao.json","/robots.txt"]}
+{"version":1,"include":["/*"],"exclude":["/assets/*","/appcast.xml","/versao.json","/robots.txt","/favicon.ico","/apple-touch-icon.png"]}
