@@ -8,6 +8,6 @@ Aqui ficam as **versões públicas mais recentes** do Palmside para Mac (antes c
 
 ## O que é o Palmside
 Protege a bateria do Mac com o cabo sempre ligado (pára a carga no valor que escolhes) e mantém o Mac a trabalhar
-com a tampa fechada — o *modo mochila*. Em breve: controlo a partir do iPhone e do iPad.
+com a tampa fechada — o *modo mochila*. Controla-o também a partir do iPhone, do iPad ou do navegador.
 
 Requer macOS 14 ou mais recente.
