@@ -278,7 +278,7 @@ h1 { margin: 0; font-family: var(--letra-titulo); font-weight: 700; line-height:
 .pagina__corpo h2 { font: 700 26px/1.2 var(--letra-titulo); letter-spacing: -.02em; margin: 44px 0 10px; }
 .pagina__corpo p, .pagina__corpo li { color: var(--suave); }
 .pagina__corpo strong { color: var(--texto); }
-.pagina__corpo a { color: var(--acao); }
+.pagina__corpo a:not(.botao) { color: var(--acao); }
 .pagina__corpo .atualizado { font-size: 14px; color: var(--suave); margin-bottom: 32px; }
 .aviso-lingua { background: var(--fundo-2); border: 1px solid var(--linha); border-radius: 14px; padding: 12px 16px; font-size: 15px; color: var(--suave); }
 .guia-sec { background: var(--superficie); border: 1px solid var(--linha); border-radius: 22px; padding: 6px 26px 18px; margin: 16px 0; }

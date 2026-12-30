@@ -13,5 +13,5 @@
   Cache-Control: no-cache
 /assets/*
   Cache-Control: public, max-age=86400
-/app/*
+/login/*
   Cache-Control: no-cache

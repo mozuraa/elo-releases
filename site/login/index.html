@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Palmside — o teu Mac no navegador</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="/assets/img/palmside-64.png">
+<link rel="stylesheet" href="estilo.css?v=4">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+
+<!-- Emparelhar este computador -->
+<section id="emparelhar" hidden>
+  <div class="cartao-emp">
+    <header class="cabeca-emp">
+      <img src="/assets/img/palmside-256.png" alt="" class="logo-emp" width="64" height="64">
+      <h1 data-t="emp.titulo"></h1>
+    </header>
+    <div class="caminhos">
+      <!-- Caminho principal: o código que o iPhone mostra -->
+      <div class="caminho caminho--principal">
+        <span class="passo-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
+        <p class="sub-emp" data-t="emp.iphone"></p>
+        <form id="formCodigo" autocomplete="off">
+          <input id="codigo" inputmode="text" maxlength="9" spellcheck="false" autocapitalize="characters" placeholder="XXXX-XXXX" aria-label="">
+          <button type="submit" class="primario" data-t="emp.ligar"></button>
+        </form>
+        <p id="erroEmp" class="erro" role="alert"></p>
+      </div>
+      <div class="ou"><span data-t="emp.ou"></span></div>
+      <!-- Caminho alternativo: este computador mostra um código e escreve-se no iPhone -->
+      <div class="caminho">
+        <span class="passo-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+        <p class="sub-emp" data-t="emp.computador"></p>
+        <div id="meuCodigo" class="meu-codigo" aria-live="polite">····-····</div>
+        <div id="qrCodigo" class="qr-codigo" role="img"></div>
+        <p class="sub-qr" data-t="emp.qr"></p>
+        <p class="espera"><span class="roda-peq"></span><span data-t="emp.espera"></span></p>
+      </div>
+    </div>
+    <p class="nota"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span data-t="emp.seguro"></span></p>
+  </div>
+</section>
+
+<!-- App -->
+<div id="app" hidden>
+  <aside id="menu" aria-label="Menu">
+    <header class="topo-menu">
+      <div class="titulo-menu">
+        <span class="nome-mac" id="nomeMac">Mac</span>
+        <span class="sub"><span class="ponto-estado" aria-hidden="true"></span><span id="subEstado"></span></span>
+      </div>
+      <div class="opcoes-menu">
+        <button id="trancarMenu" class="icone cadeado-menu" aria-pressed="false"></button>
+        <button id="fixar" class="icone" aria-pressed="false" data-ti="menu.fixar">
+          <svg viewBox="0 0 24 24"><path d="M15 3l6 6-3 1-4 4 1 5-2 2-4-4-5 5-1-1 5-5-4-4 2-2 5 1 4-4z"/></svg>
+        </button>
+      </div>
+    </header>
+    <div id="conteudoMenu" class="conteudo-menu"></div>
+  </aside>
+
+  <main id="palco" tabindex="0" aria-label="">
+    <button id="botaoMenu" class="botao-flutuante" aria-expanded="false" data-ti="menu.abrir">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <button id="cadeadoEcra" class="cadeado-ecra" hidden></button>
+    <nav id="barraEcra" class="barra-ecra">
+      <button data-barra="apps" aria-expanded="false"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.6"/><rect x="14" y="4" width="6" height="6" rx="1.6"/><rect x="4" y="14" width="6" height="6" rx="1.6"/><rect x="14" y="14" width="6" height="6" rx="1.6"/></svg></button>
+      <button data-barra="spotlight"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></button>
+      <button data-barra="trocar"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="11" rx="2"/><path d="M8 4h11a2 2 0 0 1 2 2v9"/></svg></button>
+      <button data-barra="link" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+      <button data-barra="inteiro" hidden><svg viewBox="0 0 24 24"><path class="abrir" d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/><path class="fechar" d="M19 11h-6V5M13 11l7-7M5 13h6v6M11 13l-7 7"/></svg></button>
+    </nav>
+    <div id="painelApps" class="painel-apps" hidden>
+      <input class="pesquisa" id="pApps" type="search" autocomplete="off" spellcheck="false">
+      <div class="lista apps" id="listaApps"></div>
+    </div>
+    <form id="painelLink" class="painel-apps painel-link" autocomplete="off" hidden>
+      <div class="linha-link">
+        <input class="pesquisa" id="campoLink" type="text" inputmode="url" autocapitalize="off" spellcheck="false">
+        <button class="primario" type="submit" data-t="l.abrir"></button>
+      </div>
+      <p class="nota-link" id="notaLink"></p>
+    </form>
+    <div id="pilula" class="pilula"><span class="ponto"></span><span id="pilulaTexto"></span></div>
+    <div id="teclado" class="teclado-ativo" data-t="ecra.teclado"></div>
+    <canvas id="ecra" width="16" height="10"></canvas>
+    <div id="avisoEcra" class="aviso-ecra" hidden></div>
+  </main>
+</div>
+
+</body>
+</html>
