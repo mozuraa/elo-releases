@@ -179,7 +179,8 @@
   // ---------- entrar ----------
   // Email + palavra-passe (Entrar / Criar conta). Alternativas: código por email e "Esqueci-me da palavra-passe".
   let emailPedido = "", tipoCodigo = "email", criar = false, novaPalavra = false;
-  const REDIR = `${location.origin}/${LINGUA}/conta/`;
+  // Os emails da conta voltam pelo endereço antigo (o autorizado no Supabase), que reencaminha para este e mantém o acesso no #.
+  const REDIR = `${location.hostname === "palmside.cloudlabsdev.com" ? "https://elo-remote.pages.dev" : location.origin}/${LINGUA}/conta/`;
   const mostrarForm = nome => { for (const f of ["email", "codigo", "recuperar"]) $(`[data-form=${f}]`).hidden = f !== nome;
     raiz.querySelector(".conta-abas").hidden = nome !== "email"; };
   const emailDe = f => { const e = f.elements.email.value.trim().toLowerCase();
