@@ -151,7 +151,7 @@
       t.textContent = `${ICONE[d.tipo] || "•"}  ${d.nome || d.tipo}${d.id === aqui ? " · " + T.conta_este : ""}`;
       const s = document.createElement("span");
       const entrada = { email: T.conta_entrada_email, mac: T.conta_entrada_mac, app: T.conta_entrada_app }[d.entrada] || T.conta_entrada_conta;
-      s.textContent = [entrada, d.modelo, d.sistema, d.versao_app && "Elo " + d.versao_app, fmt(T.conta_visto, quando)].filter(Boolean).join(" · ");
+      s.textContent = [entrada, d.modelo, d.sistema, d.versao_app && "Palmside " + d.versao_app, fmt(T.conta_visto, quando)].filter(Boolean).join(" · ");
       nome.append(t, s);
       const b = document.createElement("button");
       b.type = "button"; b.className = "conta-link conta-link--perigo"; b.textContent = T.conta_remover;
