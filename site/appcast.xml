@@ -12,14 +12,5 @@
             <sparkle:releaseNotesLink>https://elo-remote.pages.dev/Palmside-0.5.33.txt</sparkle:releaseNotesLink>
             <enclosure url="https://github.com/mozuraa/elo-releases/releases/download/v0.5.33/Palmside-0.5.33.zip" length="7881368" type="application/octet-stream" sparkle:edSignature="h4jxtoFW9m8+5h+26L28rox7k+pfde0kwRitOIQeG14wZC7YLFE723bZgmwc6B/2JNBkhdUkEVaDupQGl8GvAw=="/>
         </item>
-        <item>
-            <title>0.5.32</title>
-            <pubDate>Wed, 30 Dec 2026 14:27:44 +0000</pubDate>
-            <sparkle:version>52</sparkle:version>
-            <sparkle:shortVersionString>0.5.32</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://elo-remote.pages.dev/Palmside-0.5.32.txt</sparkle:releaseNotesLink>
-            <enclosure url="https://github.com/mozuraa/elo-releases/releases/download/v0.5.32/Palmside-0.5.32.zip" length="7808529" type="application/octet-stream" sparkle:edSignature="hyqSAP6tsBgmuztH0F9bmWpp+Fnop/uuuHIVHDebtTfiLBPfwVOY07wPV6sTwr/FecE8SZRkOW4g434K8l1jDQ=="/>
-        </item>
     </channel>
 </rss>
